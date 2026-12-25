@@ -4,210 +4,1223 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About Us - Gurukul School Dhankoli</title>
-    
+    <meta name="description" content="About Gurukul Senior Secondary School Dhankoli (GSSS) - Leadership, Vision, Facilities & Safe Transport.">
+
+    <!-- Premium Fonts (Bold Editorial & Crisp Devanagari/English) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Noto+Sans+Devanagari:wght@500;600;700;800;900&family=Outfit:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    <script>
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('sw.js');
+      }
+    </script>
+
     <style>
-        /* --- 1. COMMON SETTINGS (Home Page Jaisa) --- */
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; background-color: #f4f7f6; color: #333; overflow-x: hidden; }
-
-        /* --- 2. 3D CUBE LOADER (Vaisa hi jaisa Home par hai) --- */
-        #loader-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #fff; z-index: 10000; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: opacity 0.8s ease-out; }
-        .spinner { width: 60px; height: 60px; background-color: #23a6d5; animation: rotateCube 1.2s infinite ease-in-out; }
-        @keyframes rotateCube { 0% { transform: perspective(120px) rotateX(0deg) rotateY(0deg); background-color: #23a6d5; } 50% { transform: perspective(120px) rotateX(-180.1deg) rotateY(0deg); background-color: #e73c7e; } 100% { transform: perspective(120px) rotateX(-180deg) rotateY(-179.9deg); background-color: #ee7752; } }
-        .loading-text { margin-top: 20px; font-weight: bold; color: #555; letter-spacing: 2px; animation: blink 1.5s infinite; }
-        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
-
-        /* --- 3. RAINBOW HEADER --- */
-        @keyframes waveAnimation { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
-        
-        .rainbow-header {
-            height: 120px;
-            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
-            background-size: 400% 400%;
-            animation: waveAnimation 10s ease infinite;
-            display: flex; align-items: center; justify-content: center;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-            border-bottom: 3px solid white;
+        /* --- DYNAMIC THEME VARIABLES (11 AUTO-CHANGING THEMES) --- */
+        :root {
+            --bg-color: #f1f5f9;
+            --text-color: #0f172a;
+            --text-soft: #1e293b;
+            --card-bg: #ffffff;
+            --soft-bg: #f8fafc;
+            --quote-bg: #fef9c3;
+            --quote-border: #eab308;
+            --badge-bg: #dbeafe;
+            --badge-text: #1e3a8a;
+            --nav-bg: #111827;
+            --header-bg: linear-gradient(-45deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3);
+            --btn-grad: linear-gradient(45deg, #1e3a8a, #9333ea);
+            --btn-text: #ffffff;
+            --btn-shadow: rgba(30, 58, 138, 0.35);
+            --border-color: #cbd5e1;
+            --notice-accent: #e91e63;
+            --heading-color: #0f172a;
+            --icon-color: #16a34a;
         }
 
-        .header-content { display: flex; flex-direction: column; align-items: center; color: white; }
-        .logo-img { width: 75px; height: 75px; border-radius: 50%; border: 3px solid white; background: white; margin-bottom: 5px; object-fit: cover; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
-        .school-name { font-size: 22px; font-weight: 700; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); letter-spacing: 0.5px; }
+        /* --- GLOBAL & PREMIUM DARK TYPOGRAPHY --- */
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Outfit', 'Noto Sans Devanagari', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-weight: 600;
+            letter-spacing: 0.15px;
+            transition: background-color 0.6s ease, color 0.6s ease;
+            overflow-x: hidden;
+            width: 100%;
+            -webkit-font-smoothing: antialiased;
+        }
+        a { text-decoration: none; }
 
-        /* --- 4. NAVIGATION --- */
-        nav { background: #1a1a1a; display: flex; overflow-x: auto; white-space: nowrap; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
-        nav a { color: white; padding: 15px 25px; text-decoration: none; font-weight: 600; font-size: 14px; text-transform: uppercase; transition: 0.3s; }
-        nav a:hover { background: #333; }
-        .active-link { color: #ffcc00; border-bottom: 3px solid #ffcc00; background: #222; }
+        /* =========================================================
+           NAVI UPI STYLE OFFICIAL 3D COIN SWIPE SCHOOL LOADER
+        ========================================================= */
+        #loader-overlay {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 50% 42%, #132145 0%, #070d1f 70%, #030712 100%);
+            z-index: 999999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            transition: opacity 0.7s ease, visibility 0.7s ease;
+            overflow: hidden;
+        }
+        #loader-overlay.hide-loader {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
 
-        /* --- 5. MAIN CONTENT --- */
-        .container { padding: 25px; max-width: 800px; margin: auto; }
-        .card { background: white; border-radius: 16px; padding: 25px; margin-bottom: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 1px solid #fff; position: relative; overflow: hidden; }
-        
-        /* Decoration for Cards */
-        .card::before { content: ""; position: absolute; top: 0; left: 0; width: 5px; height: 100%; background: linear-gradient(to bottom, #23a6d5, #23d5ab); }
-
-        h2 { color: #2c3e50; font-size: 24px; font-weight: 800; margin-bottom: 20px; }
-        p { font-size: 16px; color: #555; line-height: 1.7; margin-bottom: 15px; }
-
-        .highlight-badge { background: #e3f2fd; color: #1565c0; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; text-transform: uppercase; display: inline-block; margin-bottom: 10px; }
-
-        /* Vision Quote Box */
-        .vision-box {
-            background: #fff8e1;
-            border-left: 5px solid #ffc107;
-            padding: 20px;
-            margin: 20px 0;
-            border-radius: 0 10px 10px 0;
-            font-style: italic;
-            color: #444;
-            font-size: 17px;
+        /* Subtle Ambient Glow & Pulse Rings */
+        .coin-stage {
             position: relative;
+            width: 170px;
+            height: 170px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            perspective: 1000px;
         }
-        .vision-box::before { content: "❝"; font-size: 40px; color: #ffc107; position: absolute; top: -10px; left: 10px; opacity: 0.5; }
-
-        /* --- 6. VIP MANAGEMENT SECTION --- */
-        .mgmt-grid { display: grid; grid-template-columns: 1fr; gap: 15px; margin-top: 15px; }
-        
-        .mgmt-card {
-            display: flex; align-items: center;
-            background: linear-gradient(135deg, #ffffff, #f8f9fa);
-            padding: 15px;
-            border-radius: 12px;
-            border: 1px solid #eee;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-            transition: transform 0.2s;
-        }
-        .mgmt-card:hover { transform: translateY(-3px); border-color: #23a6d5; }
-
-        .mgmt-icon {
-            width: 50px; height: 50px;
-            background: #e1f5fe; color: #0288d1;
+        .pulse-ring {
+            position: absolute;
+            width: 128px;
+            height: 128px;
             border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 24px; margin-right: 15px;
-            border: 2px solid #b3e5fc;
+            border: 2px solid rgba(250, 204, 21, 0.55);
+            animation: naviPulse 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
         }
-        .mgmt-info h3 { margin: 0; font-size: 18px; color: #333; }
-        .mgmt-info span { font-size: 13px; color: #0288d1; font-weight: bold; text-transform: uppercase; }
+        .pulse-ring.ring-2 {
+            animation-delay: 0.6s;
+            border-color: rgba(56, 189, 248, 0.45);
+        }
 
-        /* Bus Image */
+        /* Coin Swipe-In + 3D Spin Animation (Navi UPI Style) */
+        .coin-swipe-track {
+            width: 118px;
+            height: 118px;
+            transform-style: preserve-3d;
+            animation: naviSwipeIn 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .school-coin {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            animation: naviCoinFlip 1.45s cubic-bezier(0.25, 0.9, 0.35, 1) infinite;
+        }
+        .coin-face {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 5px solid #facc15;
+            box-shadow:
+                0 0 0 3px #92400e,
+                0 0 32px rgba(250, 204, 21, 0.48),
+                inset 0 0 18px rgba(255, 255, 255, 0.4);
+        }
+        .coin-front {
+            background: #ffffff;
+        }
+        .coin-front img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+        .coin-back {
+            transform: rotateY(180deg);
+            background: linear-gradient(135deg, #fef08a 0%, #eab308 45%, #a16207 100%);
+            flex-direction: column;
+            color: #1e1b4b;
+        }
+        .coin-back-code {
+            font-family: 'Cinzel', serif;
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            line-height: 1;
+        }
+        .coin-back-sub {
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            margin-top: 4px;
+            text-transform: uppercase;
+        }
+
+        /* Metallic Shimmer Swipe Across Coin */
+        .coin-face::after {
+            content: "";
+            position: absolute;
+            top: -20%;
+            left: -130%;
+            width: 70%;
+            height: 140%;
+            background: linear-gradient(110deg, transparent 0%, rgba(255,255,255,0.75) 50%, transparent 100%);
+            transform: skewX(-22deg);
+            animation: coinShimmer 1.45s ease-in-out infinite;
+        }
+
+        /* Official Loader Typography & Verified Bar */
+        .loader-brand-title {
+            margin-top: 22px;
+            font-family: 'Cinzel', 'Noto Sans Devanagari', serif;
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            color: #ffffff;
+            text-align: center;
+            text-shadow: 0 2px 12px rgba(0,0,0,0.6);
+        }
+        .loader-brand-sub {
+            margin-top: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2.2px;
+            text-transform: uppercase;
+            color: #fde047;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .loader-progress-wrap {
+            width: 210px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.14);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 18px;
+        }
+        .loader-progress-bar {
+            width: 45%;
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #38bdf8, #facc15, #22c55e);
+            animation: progressSweep 1.2s ease-in-out infinite;
+        }
+
+        @keyframes naviSwipeIn {
+            0% { transform: translateX(-95px) translateY(35px) scale(0.55); opacity: 0; }
+            35% { opacity: 1; }
+            70% { transform: translateX(10px) translateY(-6px) scale(1.06); opacity: 1; }
+            100% { transform: translateX(0) translateY(0) scale(1); opacity: 1; }
+        }
+        @keyframes naviCoinFlip {
+            0% { transform: rotateY(0deg); }
+            50% { transform: rotateY(360deg); }
+            85% { transform: rotateY(720deg); }
+            100% { transform: rotateY(720deg); }
+        }
+        @keyframes naviPulse {
+            0% { transform: scale(0.85); opacity: 0.9; }
+            100% { transform: scale(1.75); opacity: 0; }
+        }
+        @keyframes coinShimmer {
+            0% { left: -130%; }
+            60%, 100% { left: 160%; }
+        }
+        @keyframes progressSweep {
+            0% { transform: translateX(-110%); }
+            100% { transform: translateX(260%); }
+        }
+
+        /* =========================================================
+           OFFICIAL HEADER WITH 3 LEADERSHIP PHOTOS (SAME AS HOME)
+        ========================================================= */
+        .main-header {
+            background: var(--header-bg);
+            background-size: 400% 400%;
+            animation: rainbowFlow 8s ease infinite;
+            padding: 18px 14px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.22);
+            transition: background 0.6s ease;
+        }
+        @keyframes rainbowFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .header-inner {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+        .header-brand {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .logo-container img {
+            width: 78px;
+            height: 78px;
+            border-radius: 50%;
+            border: 3px solid #ffffff;
+            background: #ffffff;
+            object-fit: cover;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+        }
+        .logo-container img:hover { transform: scale(1.06); }
+        .school-title {
+            font-family: 'Cinzel', 'Noto Sans Devanagari', serif;
+            font-size: 22px;
+            font-weight: 800;
+            margin-top: 8px;
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.5);
+            letter-spacing: 0.4px;
+        }
+        .school-subtitle {
+            font-size: 12.5px;
+            font-weight: 700;
+            opacity: 0.96;
+            margin-top: 3px;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+        }
+
+        /* 3 Official Leadership Cards */
+        .officials-strip {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            gap: 10px;
+            width: 100%;
+            max-width: 440px;
+        }
+        .official-card {
+            flex: 1;
+            background: rgba(0, 0, 0, 0.32);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border: 1.5px solid rgba(255, 255, 255, 0.42);
+            border-radius: 12px;
+            padding: 8px 6px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.24);
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+        .official-card:hover {
+            transform: translateY(-3px);
+            background: rgba(0, 0, 0, 0.46);
+        }
+        .official-photo {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: top center;
+            border: 2.5px solid #ffffff;
+            background: #ffffff;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.32);
+            margin-bottom: 6px;
+        }
+        .official-role {
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: #fde047;
+            line-height: 1.2;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.65);
+        }
+        .official-name {
+            font-size: 11.5px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-top: 2px;
+            line-height: 1.2;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.65);
+        }
+
+        /* =========================================================
+           NAVBAR + LANGUAGE SWITCH + AUTO-THEME DROPDOWN
+        ========================================================= */
+        .navbar-wrapper {
+            background: var(--nav-bg);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.22);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: background 0.6s ease;
+            width: 100%;
+        }
+        .navbar {
+            overflow-x: auto;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            flex: 1;
+            scrollbar-width: none;
+        }
+        .navbar::-webkit-scrollbar { display: none; }
+        .navbar a {
+            color: #ffffff;
+            padding: 15px 16px;
+            display: block;
+            font-size: 13.5px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            transition: 0.3s;
+        }
+        .navbar a:hover { background: rgba(255,255,255,0.12); }
+        .navbar a.active {
+            color: #fde047;
+            border-bottom: 3px solid #fde047;
+        }
+        .navbar a.app-link {
+            background: var(--icon-color);
+            color: #ffffff;
+            transition: background 0.6s ease;
+        }
+
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0 10px 0 6px;
+            flex-shrink: 0;
+        }
+
+        /* Hindi / English Toggle Pill */
+        .lang-switch-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            border: 1.5px solid rgba(253, 224, 71, 0.75);
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-family: 'Outfit', 'Noto Sans Devanagari', sans-serif;
+            font-size: 12.5px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            white-space: nowrap;
+        }
+        .lang-switch-btn:hover {
+            background: #fde047;
+            color: #0f172a;
+            transform: translateY(-1px);
+        }
+        .lang-pill-tag {
+            background: #fde047;
+            color: #0f172a;
+            font-size: 10px;
+            font-weight: 900;
+            padding: 2px 6px;
+            border-radius: 999px;
+        }
+        .lang-switch-btn:hover .lang-pill-tag {
+            background: #0f172a;
+            color: #fde047;
+        }
+
+        /* Theme Dropdown */
+        .custom-theme-dropdown { position: relative; flex-shrink: 0; }
+        .theme-dropbtn {
+            background: var(--btn-grad);
+            color: var(--btn-text);
+            padding: 7px 11px;
+            font-size: 12.5px;
+            font-weight: 800;
+            border: 1px solid rgba(255,255,255,0.28);
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 2px 10px var(--btn-shadow);
+            transition: all 0.4s;
+            white-space: nowrap;
+        }
+        .theme-dropbtn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+        .theme-dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 115%;
+            background-color: var(--card-bg);
+            min-width: 195px;
+            box-shadow: 0px 10px 25px rgba(0,0,0,0.32);
+            z-index: 1001;
+            border-radius: 10px;
+            border: 2px solid var(--border-color);
+            overflow: hidden;
+            max-height: 340px;
+            overflow-y: auto;
+        }
+        .theme-dropdown-content.show { display: block; animation: dropFade 0.25s ease; }
+        .theme-dropdown-content a {
+            color: var(--text-color);
+            padding: 11px 15px;
+            display: block;
+            font-weight: 700;
+            font-size: 13.5px;
+            border-bottom: 1px solid var(--border-color);
+            transition: all 0.25s ease;
+        }
+        .theme-dropdown-content a:last-child { border-bottom: none; }
+        .theme-dropdown-content a:hover {
+            background: var(--btn-grad);
+            color: var(--btn-text);
+            padding-left: 20px;
+        }
+        @keyframes dropFade {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* =========================================================
+           MAIN CONTENT (DARK CRISP DESIGN FONTS + THEME SYNC)
+        ========================================================= */
+        .container {
+            padding: 24px 16px;
+            max-width: 840px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 18px;
+            padding: 26px 22px;
+            margin-bottom: 26px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border: 1.5px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+            transition: background 0.6s ease, border-color 0.6s ease, color 0.6s ease;
+        }
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 100%;
+            background: var(--btn-grad);
+            transition: background 0.6s ease;
+        }
+
+        .highlight-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 12px;
+            border: 1px solid var(--border-color);
+            transition: all 0.6s ease;
+        }
+
+        .card h2 {
+            font-family: 'Playfair Display', 'Noto Sans Devanagari', serif;
+            color: var(--heading-color);
+            font-size: 25px;
+            font-weight: 900;
+            margin: 0 0 16px 0;
+            line-height: 1.3;
+            letter-spacing: 0.2px;
+            transition: color 0.6s ease;
+        }
+
+        .card p {
+            font-family: 'Outfit', 'Noto Sans Devanagari', sans-serif;
+            font-size: 16.5px;
+            font-weight: 700;
+            color: var(--text-soft);
+            line-height: 1.8;
+            margin: 0 0 15px 0;
+            transition: color 0.6s ease;
+        }
+        .card p strong, .card p b {
+            color: var(--text-color);
+            font-weight: 900;
+        }
+
+        /* Editorial Vision Quote Box */
+        .vision-box {
+            background: var(--quote-bg);
+            border-left: 6px solid var(--quote-border);
+            padding: 22px 20px 22px 24px;
+            margin: 22px 0 4px 0;
+            border-radius: 0 14px 14px 0;
+            font-family: 'Playfair Display', 'Tiro Devanagari Hindi', serif;
+            font-style: italic;
+            font-weight: 700;
+            color: var(--text-color);
+            font-size: 18px;
+            line-height: 1.75;
+            position: relative;
+            transition: all 0.6s ease;
+        }
+        .vision-box::before {
+            content: "❝";
+            font-size: 44px;
+            color: var(--quote-border);
+            position: absolute;
+            top: -8px;
+            left: 10px;
+            opacity: 0.45;
+            line-height: 1;
+        }
+
+        /* VIP Management Grid (With Official Photos) */
+        .mgmt-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-top: 16px;
+        }
+        .mgmt-card {
+            display: flex;
+            align-items: center;
+            background: var(--soft-bg);
+            padding: 14px 16px;
+            border-radius: 14px;
+            border: 1.5px solid var(--border-color);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            transition: transform 0.25s ease, border-color 0.4s ease, background 0.6s ease;
+        }
+        .mgmt-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--notice-accent);
+        }
+        .mgmt-avatar {
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: top center;
+            border: 3px solid var(--notice-accent);
+            background: #ffffff;
+            margin-right: 16px;
+            flex-shrink: 0;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.18);
+        }
+        .mgmt-info span {
+            font-size: 12px;
+            color: var(--notice-accent);
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.9px;
+            display: block;
+            margin-bottom: 3px;
+            transition: color 0.6s ease;
+        }
+        .mgmt-info h3 {
+            margin: 0;
+            font-family: 'Cinzel', 'Noto Sans Devanagari', serif;
+            font-size: 19px;
+            font-weight: 800;
+            color: var(--text-color);
+            transition: color 0.6s ease;
+        }
+
+        /* Bus Image & Facilities List */
         .bus-frame {
-            border: 5px solid white;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+            border: 4px solid var(--border-color);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.16);
+            border-radius: 14px;
+            width: 100%;
+            display: block;
+            transition: transform 0.3s ease, border-color 0.6s ease;
+        }
+        .bus-frame:hover { transform: scale(1.015); }
+
+        .other-facilities-box {
+            margin-top: 20px;
+            background: var(--soft-bg);
+            padding: 18px 20px;
+            border-radius: 12px;
+            border: 1.5px solid var(--border-color);
+            transition: all 0.6s ease;
+        }
+        .other-facilities-title {
+            font-size: 16px;
+            font-weight: 900;
+            color: var(--text-color);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .facility-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            gap: 9px;
+        }
+        .facility-list li {
+            font-size: 15.5px;
+            font-weight: 700;
+            color: var(--text-soft);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .facility-list li i {
+            color: var(--icon-color);
+            font-size: 16px;
+            transition: color 0.6s ease;
+        }
+
+        /* Next Button */
+        .next-btn {
+            background: var(--btn-grad);
+            color: var(--btn-text);
+            padding: 17px 20px;
             border-radius: 12px;
             width: 100%;
-            transition: transform 0.3s;
+            font-size: 16.5px;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-align: center;
+            box-shadow: 0 6px 20px var(--btn-shadow);
+            transition: all 0.4s ease;
         }
-        .bus-frame:hover { transform: scale(1.02); }
+        .next-btn:hover {
+            transform: translateY(-3px);
+            filter: brightness(1.08);
+        }
 
-        /* Footer & Button */
-        .next-btn { background: #1a1a1a; color: white; padding: 16px; border-radius: 10px; width: 100%; font-weight: bold; display: block; text-align: center; text-decoration: none; box-shadow: 0 5px 15px rgba(0,0,0,0.2); transition: 0.3s; }
-        .next-btn:hover { background: #333; transform: translateY(-2px); }
+        /* Footer */
+        footer {
+            background: var(--nav-bg);
+            color: #ffffff;
+            padding: 36px 20px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 700;
+            margin-top: 30px;
+            transition: background 0.6s ease;
+        }
+        footer p { margin: 0; }
+        .footer-sub { opacity: 0.78; margin-top: 8px; font-size: 12.5px; font-weight: 600; }
 
-        footer { background: #111; color: white; padding: 40px 20px; text-align: center; font-size: 13px; margin-top: 20px; }
+        /* --- DESKTOP RESPONSIVE --- */
+        @media (min-width: 768px) {
+            .main-header { padding: 26px 28px; text-align: left; }
+            .header-inner { flex-direction: row; justify-content: space-between; align-items: center; }
+            .header-brand { flex-direction: row; align-items: center; gap: 16px; }
+            .logo-container img { width: 92px; height: 92px; }
+            .school-title { font-size: 27px; margin-top: 0; }
+            .school-subtitle { font-size: 14px; }
+
+            .officials-strip { width: auto; max-width: none; gap: 14px; }
+            .official-card { width: 124px; flex: none; padding: 10px 8px; }
+            .official-photo { width: 70px; height: 70px; }
+            .official-role { font-size: 11px; }
+            .official-name { font-size: 13px; }
+
+            .navbar-wrapper { padding: 0 18px; }
+            .navbar { justify-content: center; }
+            .card { padding: 32px 30px; }
+            .card h2 { font-size: 28px; }
+            .mgmt-grid { grid-template-columns: repeat(3, 1fr); }
+            .mgmt-card { flex-direction: column; text-align: center; padding: 20px 14px; }
+            .mgmt-avatar { margin: 0 0 12px 0; width: 76px; height: 76px; }
+        }
     </style>
 </head>
 <body>
 
-    <div id="loader-overlay">
-        <div class="spinner"></div>
-        <div class="loading-text">ABOUT US...</div>
-    </div>
-
-    <div class="rainbow-header">
-        <div class="header-content">
-            <img src="https://i.ibb.co/HTjCh8gd/1000100841.jpg" class="logo-img" alt="Logo">
-            <div class="school-name">Gurukul School Dhankoli</div>
+    <!-- NAVI UPI STYLE OFFICIAL 3D SCHOOL COIN LOADER -->
+    <div id="loader-overlay" aria-label="Loading">
+        <div class="coin-stage">
+            <div class="pulse-ring"></div>
+            <div class="pulse-ring ring-2"></div>
+            <div class="coin-swipe-track">
+                <div class="school-coin">
+                    <div class="coin-face coin-front">
+                        <img src="https://gsssdhankoli.github.io/Logo.png/logo.png"
+                             onerror="this.onerror=null; this.src='https://i.ibb.co/HTjCh8gd/1000100841.jpg';"
+                             alt="Gurukul School Logo">
+                    </div>
+                    <div class="coin-face coin-back">
+                        <div class="coin-back-code">GSSS</div>
+                        <div class="coin-back-sub">DHANKOLI</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="loader-brand-title" data-i18n="loaderTitle">GURUKUL SCHOOL DHANKOLI</div>
+        <div class="loader-brand-sub">
+            <i class="fas fa-shield-halved"></i>
+            <span data-i18n="loaderSub">OFFICIAL PORTAL • LOADING</span>
+        </div>
+        <div class="loader-progress-wrap">
+            <div class="loader-progress-bar"></div>
         </div>
     </div>
 
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="about.html" class="active-link">About Us</a>
-        <a href="gallery.html">Gallery</a>
-        <a href="admission.html">Admission</a>
-        <a href="contact.html">Contact</a>
-    </nav>
+    <!-- OFFICIAL HEADER WITH 3 LEADERSHIP PHOTOS -->
+    <div class="main-header">
+        <div class="header-inner">
+            <div class="header-brand">
+                <div class="logo-container">
+                    <img src="https://gsssdhankoli.github.io/Logo.png/logo.png"
+                         onerror="this.onerror=null; this.src='https://i.ibb.co/HTjCh8gd/1000100841.jpg';"
+                         alt="School Logo">
+                </div>
+                <div>
+                    <div class="school-title" data-i18n="schoolTitle">Gurukul School Dhankoli</div>
+                    <div class="school-subtitle" data-i18n="schoolSubtitle">Gurukul Senior Secondary School, Dhankoli (Maulasar)</div>
+                </div>
+            </div>
 
+            <!-- 3 Official Leadership Photos -->
+            <div class="officials-strip">
+                <div class="official-card">
+                    <img class="official-photo"
+                         src="https://drive.google.com/thumbnail?id=16vpSxkijxjvgVOM7FVXf471B9zLNhM4u&sz=w400"
+                         onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/16vpSxkijxjvgVOM7FVXf471B9zLNhM4u';"
+                         referrerpolicy="no-referrer"
+                         alt="Director R.C. Royal">
+                    <div class="official-role" data-i18n="roleDirector">Director</div>
+                    <div class="official-name">R.C. Royal</div>
+                </div>
+
+                <div class="official-card">
+                    <img class="official-photo"
+                         src="https://drive.google.com/thumbnail?id=1iiPxkyFOgkrNAG7Df-PdWU9Tc5_FHt-M&sz=w400"
+                         onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1iiPxkyFOgkrNAG7Df-PdWU9Tc5_FHt-M';"
+                         referrerpolicy="no-referrer"
+                         alt="Chairman H.S. Royal">
+                    <div class="official-role" data-i18n="roleChairman">Chairman</div>
+                    <div class="official-name">H.S. Royal</div>
+                </div>
+
+                <div class="official-card">
+                    <img class="official-photo"
+                         src="https://drive.google.com/thumbnail?id=1WvXCqd5jBZq9gBFc3cAozAn6R6X9TS8s&sz=w400"
+                         onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1WvXCqd5jBZq9gBFc3cAozAn6R6X9TS8s';"
+                         referrerpolicy="no-referrer"
+                         alt="Treasurer O.P. Royal">
+                    <div class="official-role" data-i18n="roleTreasurer">Treasurer</div>
+                    <div class="official-name">O.P. Royal</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVBAR + HINDI/ENGLISH SWITCH + 11 AUTO THEMES -->
+    <div class="navbar-wrapper">
+        <div class="navbar">
+            <a href="index.html" data-i18n="navHome">HOME</a>
+            <a href="about.html" class="active" data-i18n="navAbout">ABOUT US</a>
+            <a href="gallery.html" data-i18n="navGallery">GALLERY</a>
+            <a href="admission.html" data-i18n="navAdmission">ADMISSION</a>
+            <a href="contact.html" data-i18n="navContact">CONTACT</a>
+            <a href="https://gurukulreciptnoreply-sudo.github.io/Gurukul-app/" target="_blank" rel="noopener noreferrer" class="app-link" data-i18n="navApp">DOWNLOAD APP</a>
+        </div>
+
+        <div class="nav-controls">
+            <!-- Hindi / English Language Switch Button -->
+            <button type="button" class="lang-switch-btn" id="langToggleBtn" onclick="toggleLanguage()" title="Switch Hindi / English">
+                <i class="fas fa-language"></i>
+                <span id="langSwitchLabel">English</span>
+                <span class="lang-pill-tag" id="langPillTag">HI/EN</span>
+            </button>
+
+            <!-- Custom 11 Theme Dropdown -->
+            <div class="custom-theme-dropdown">
+                <button type="button" class="theme-dropbtn" onclick="toggleThemeDropdown()">
+                    <span id="selectedThemeText">🟢 Default</span> <i class="fas fa-palette"></i>
+                </button>
+                <div class="theme-dropdown-content" id="themeDropdown">
+                    <a href="#" onclick="applyAndSaveTheme('default', '🟢 Default', event)">🟢 Default Theme</a>
+                    <a href="#" onclick="applyAndSaveTheme('dark', '🌙 Dark', event)">🌙 Dark Mode</a>
+                    <a href="#" onclick="applyAndSaveTheme('neon', '💫 Neon', event)">💫 Cyber Neon</a>
+                    <a href="#" onclick="applyAndSaveTheme('ocean', '🌊 Ocean', event)">🌊 Deep Ocean</a>
+                    <a href="#" onclick="applyAndSaveTheme('forest', '🌲 Forest', event)">🌲 Nature Forest</a>
+                    <a href="#" onclick="applyAndSaveTheme('sunset', '🌅 Sunset', event)">🌅 Sunset Glow</a>
+                    <a href="#" onclick="applyAndSaveTheme('royal', '👑 Royal', event)">👑 Royal Purple</a>
+                    <a href="#" onclick="applyAndSaveTheme('hacker', '💻 Matrix', event)">💻 Hacker Matrix</a>
+                    <a href="#" onclick="applyAndSaveTheme('rose', '🌹 Rose', event)">🌹 Rose Pink</a>
+                    <a href="#" onclick="applyAndSaveTheme('midnight', '🌃 Midnight', event)">🌃 Midnight City</a>
+                    <a href="#" onclick="applyAndSaveTheme('coffee', '☕ Coffee', event)">☕ Coffee Bean</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
     <div class="container">
-        
-        <div class="card">
-            <span class="highlight-badge">Estd. 2026</span>
-            <h2>🏫 हमारा परिचय</h2>
-            <p><b>गुरुकुल स्कूल (धनकोली)</b> की नींव एक ऐसे सपने के साथ रखी गई है जहाँ शिक्षा का मतलब केवल किताबें रटना नहीं, बल्कि जीवन को समझना है।</p>
-            <p>मौलासर क्षेत्र में स्थित यह विद्यालय आधुनिक सुविधाओं और पारंपरिक संस्कारों का एक अनूठा संगम है। यहाँ हम बच्चों को <b>Senior Secondary Level</b> तक की बेहतरीन शिक्षा प्रदान करते हैं।</p>
 
-            <div class="vision-box">
+        <!-- About / Introduction Card -->
+        <div class="card">
+            <span class="highlight-badge" data-i18n="estdBadge">Estd. 2026 • RBSE Affiliated</span>
+            <h2 data-i18n="introTitle">🏫 हमारा परिचय</h2>
+            <p data-i18n-html="introPara1"><b>गुरुकुल स्कूल (धनकोली)</b> की नींव एक ऐसे सपने के साथ रखी गई है जहाँ शिक्षा का मतलब केवल किताबें रटना नहीं, बल्कि जीवन को समझना है।</p>
+            <p data-i18n-html="introPara2">मौलासर क्षेत्र में स्थित यह विद्यालय आधुनिक सुविधाओं और पारंपरिक संस्कारों का एक अनूठा संगम है। यहाँ हम बच्चों को <b>Senior Secondary Level</b> तक की बेहतरीन शिक्षा प्रदान करते हैं।</p>
+
+            <div class="vision-box" data-i18n="visionQuote">
                 "हमारा उद्देश्य एक ऐसे समाज का निर्माण करना है जहाँ हमारे छात्र न केवल सफल प्रोफेशनल बनें, बल्कि एक अच्छे इंसान भी बनें।"
             </div>
         </div>
 
+        <!-- Management / Leadership Card -->
         <div class="card">
-            <h2>🤝 हमारा नेतृत्व (Management)</h2>
-            <p>विद्यालय का संचालन अनुभवी और समर्पित व्यक्तित्वों द्वारा किया जा रहा है:</p>
-            
+            <h2 data-i18n="mgmtTitle">🤝 हमारा नेतृत्व (Management)</h2>
+            <p data-i18n="mgmtSubtitle">विद्यालय का संचालन अनुभवी और समर्पित व्यक्तित्वों द्वारा किया जा रहा है:</p>
+
             <div class="mgmt-grid">
                 <div class="mgmt-card">
-                    <div class="mgmt-icon">👔</div>
+                    <img class="mgmt-avatar"
+                         src="https://drive.google.com/thumbnail?id=16vpSxkijxjvgVOM7FVXf471B9zLNhM4u&sz=w400"
+                         onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/16vpSxkijxjvgVOM7FVXf471B9zLNhM4u';"
+                         referrerpolicy="no-referrer"
+                         alt="Director R.C. Royal">
                     <div class="mgmt-info">
-                        <span>Chairman</span>
-                        <h3>Mr. H.S. Royal</h3>
+                        <span data-i18n="roleDirector">Director</span>
+                        <h3 data-i18n="nameDirector">Mr. R.C. Royal</h3>
                     </div>
                 </div>
 
                 <div class="mgmt-card">
-                    <div class="mgmt-icon">🎓</div>
+                    <img class="mgmt-avatar"
+                         src="https://drive.google.com/thumbnail?id=1iiPxkyFOgkrNAG7Df-PdWU9Tc5_FHt-M&sz=w400"
+                         onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1iiPxkyFOgkrNAG7Df-PdWU9Tc5_FHt-M';"
+                         referrerpolicy="no-referrer"
+                         alt="Chairman H.S. Royal">
                     <div class="mgmt-info">
-                        <span>Director</span>
-                        <h3>Mr. R.C. Royal</h3>
+                        <span data-i18n="roleChairman">Chairman</span>
+                        <h3 data-i18n="nameChairman">Mr. H.S. Royal</h3>
                     </div>
                 </div>
 
                 <div class="mgmt-card">
-                    <div class="mgmt-icon">💼</div>
+                    <img class="mgmt-avatar"
+                         src="https://drive.google.com/thumbnail?id=1WvXCqd5jBZq9gBFc3cAozAn6R6X9TS8s&sz=w400"
+                         onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1WvXCqd5jBZq9gBFc3cAozAn6R6X9TS8s';"
+                         referrerpolicy="no-referrer"
+                         alt="Treasurer O.P. Royal">
                     <div class="mgmt-info">
-                        <span>Treasurer</span>
-                        <h3>Mr. O.P. Royal</h3>
+                        <span data-i18n="roleTreasurer">Treasurer</span>
+                        <h3 data-i18n="nameTreasurer">Mr. O.P. Royal</h3>
                     </div>
                 </div>
             </div>
         </div>
 
+        <!-- Transport & Facilities Card -->
         <div class="card">
-            <span class="highlight-badge" style="background:#e8f5e9; color:#2e7d32;">Facilities</span>
-            <h2>🚌 सुरक्षित वाहन सुविधा</h2>
-            <p>छात्रों की सुरक्षा हमारे लिए सर्वोपरि है। स्कूल के पास अपनी खुद की बसें हैं जो आसपास के सभी गांवों से पिक-अप और ड्रॉप की सुविधा देती हैं।</p>
-            
-            <img src="https://i.ibb.co/kgx2W4sR/Screenshot-20251225-151046-Canva.jpg" class="bus-frame" alt="School Bus">
-            
-            <div style="margin-top:20px; background:#f9f9f9; padding:15px; border-radius:10px;">
-                <b>अन्य सुविधाएँ:</b>
-                <ul style="margin:10px 0 0 20px; color:#555;">
-                    <li>CCTV कैमरा से निगरानी</li>
-                    <li>शुद्ध RO पानी</li>
-                    <li>विशाल खेल का मैदान</li>
+            <span class="highlight-badge" data-i18n="facilitiesBadge">Facilities • सुविधाएँ</span>
+            <h2 data-i18n="transportTitle">🚌 सुरक्षित वाहन सुविधा</h2>
+            <p data-i18n="transportPara">छात्रों की सुरक्षा हमारे लिए सर्वोपरि है। स्कूल के पास अपनी खुद की बसें हैं जो आसपास के सभी गांवों से पिक-अप और ड्रॉप की सुविधा देती हैं।</p>
+
+            <img src="https://i.ibb.co/kgx2W4sR/Screenshot-20251225-151046-Canva.jpg" class="bus-frame" alt="Gurukul School Bus">
+
+            <div class="other-facilities-box">
+                <div class="other-facilities-title">
+                    <i class="fas fa-star" style="color: var(--quote-border);"></i>
+                    <span data-i18n="otherFacTitle">अन्य प्रमुख सुविधाएँ:</span>
+                </div>
+                <ul class="facility-list">
+                    <li><i class="fas fa-circle-check"></i> <span data-i18n="fac1">CCTV कैमरा से 24/7 निगरानी</span></li>
+                    <li><i class="fas fa-circle-check"></i> <span data-i18n="fac2">शुद्ध एवं शीतल RO पेयजल</span></li>
+                    <li><i class="fas fa-circle-check"></i> <span data-i18n="fac3">विशाल एवं सुरक्षित खेल का मैदान</span></li>
                 </ul>
             </div>
         </div>
 
-        <a href="gallery.html" class="next-btn">स्कूल की गैलरी देखें ➔</a>
+        <a href="gallery.html" class="next-btn">
+            <span data-i18n="nextBtnText">स्कूल की गैलरी देखें</span>
+            <i class="fas fa-arrow-right"></i>
+        </a>
     </div>
 
     <footer>
-        <p>© 2026 Gurukul School Dhankoli | All Rights Reserved</p>
-        <p style="opacity: 0.6; margin-top: 10px; font-size:11px;">Designed by Piyush Royal</p>
+        <p data-i18n="footerCopy">© 2026 Gurukul School Dhankoli | All Rights Reserved</p>
+        <p class="footer-sub" data-i18n="footerDev">Designed by Piyush Royal</p>
     </footer>
 
     <script>
-        window.addEventListener('load', function() {
-            setTimeout(function() {
-                document.getElementById('loader-overlay').style.opacity = '0';
-                setTimeout(function(){ 
-                    document.getElementById('loader-overlay').style.display = 'none';
-                }, 800);
-            }, 1000); // 1 second loader
+        /* =========================================================
+           1. 11 AUTO-CHANGING THEMES (HIGH-CONTRAST DARK FONTS)
+        ========================================================= */
+        const themes = {
+            'default':  { bg: '#f1f5f9', text: '#0f172a', textSoft: '#1e293b', card: '#ffffff', softBg: '#f8fafc', quoteBg: '#fef9c3', quoteBorder: '#eab308', badgeBg: '#dbeafe', badgeText: '#1e3a8a', nav: '#111827', header: 'linear-gradient(-45deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3)', btnGrad: 'linear-gradient(45deg, #1e3a8a, #9333ea)', btnText: '#ffffff', btnShadow: 'rgba(30, 58, 138, 0.35)', borderCol: '#cbd5e1', noticeAccent: '#e11d48', headingCol: '#0f172a', iconCol: '#16a34a' },
+            'dark':     { bg: '#0b0f19', text: '#f8fafc', textSoft: '#e2e8f0', card: '#161e2e', softBg: '#1e293b', quoteBg: '#1e293b', quoteBorder: '#38bdf8', badgeBg: '#1e3a8a', badgeText: '#e0f2fe', nav: '#020617', header: 'linear-gradient(-45deg, #0f172a, #1e293b, #0f172a)', btnGrad: 'linear-gradient(45deg, #2563eb, #10b981)', btnText: '#ffffff', btnShadow: 'rgba(37, 99, 235, 0.35)', borderCol: '#334155', noticeAccent: '#10b981', headingCol: '#38bdf8', iconCol: '#34d399' },
+            'neon':     { bg: '#090b10', text: '#e0ffff', textSoft: '#a5f3fc', card: '#131b26', softBg: '#1b2636', quoteBg: '#162032', quoteBorder: '#00f3ff', badgeBg: '#3b0764', badgeText: '#f0abfc', nav: '#000000', header: 'linear-gradient(-45deg, #ff007f, #7928ca, #00f3ff)', btnGrad: 'linear-gradient(45deg, #ff007f, #00f3ff)', btnText: '#ffffff', btnShadow: 'rgba(255, 0, 127, 0.45)', borderCol: '#ff007f', noticeAccent: '#ff007f', headingCol: '#00f3ff', iconCol: '#ff007f' },
+            'ocean':    { bg: '#e0f2f1', text: '#00251f', textSoft: '#003d33', card: '#ffffff', softBg: '#f0fdfa', quoteBg: '#ccfbf1', quoteBorder: '#0d9488', badgeBg: '#ccfbf1', badgeText: '#004d40', nav: '#004d40', header: 'linear-gradient(45deg, #004d40, #00897b, #4db6ac)', btnGrad: 'linear-gradient(45deg, #00695c, #0d9488)', btnText: '#ffffff', btnShadow: 'rgba(0,105,92,0.38)', borderCol: '#99f6e4', noticeAccent: '#00796b', headingCol: '#003d33', iconCol: '#00796b' },
+            'forest':   { bg: '#ecfdf5', text: '#14330a', textSoft: '#1e4610', card: '#ffffff', softBg: '#f0fdf4', quoteBg: '#dcfce7', quoteBorder: '#16a34a', badgeBg: '#dcfce7', badgeText: '#14532d', nav: '#14532d', header: 'linear-gradient(45deg, #1b5e20, #4caf50, #81c784)', btnGrad: 'linear-gradient(45deg, #166534, #22c55e)', btnText: '#ffffff', btnShadow: 'rgba(22,101,52,0.38)', borderCol: '#bbf7d0', noticeAccent: '#15803d', headingCol: '#14532d', iconCol: '#16a34a' },
+            'sunset':   { bg: '#fff7ed', text: '#431407', textSoft: '#7c2d12', card: '#ffffff', softBg: '#ffedd5', quoteBg: '#fed7aa', quoteBorder: '#ea580c', badgeBg: '#ffedd5', badgeText: '#9a3412', nav: '#9a3412', header: 'linear-gradient(45deg, #bf360c, #ff5722, #ffb74d)', btnGrad: 'linear-gradient(45deg, #c2410c, #f97316)', btnText: '#ffffff', btnShadow: 'rgba(194,65,12,0.38)', borderCol: '#fdba74', noticeAccent: '#ea580c', headingCol: '#7c2d12', iconCol: '#ea580c' },
+            'royal':    { bg: '#f5f3ff', text: '#2e1065', textSoft: '#3b0764', card: '#ffffff', softBg: '#f3e8ff', quoteBg: '#ede9fe', quoteBorder: '#7c3aed', badgeBg: '#ede9fe', badgeText: '#4c1d95', nav: '#2e1065', header: 'linear-gradient(45deg, #4a148c, #7b1fa2, #ce93d8)', btnGrad: 'linear-gradient(45deg, #5b21b6, #9333ea)', btnText: '#ffffff', btnShadow: 'rgba(91,33,182,0.38)', borderCol: '#d8b4fe', noticeAccent: '#7c3aed', headingCol: '#3b0764', iconCol: '#7c3aed' },
+            'hacker':   { bg: '#000000', text: '#4ade80', textSoft: '#86efac', card: '#0a0f0a', softBg: '#0f1c0f', quoteBg: '#071a07', quoteBorder: '#22c55e', badgeBg: '#052e16', badgeText: '#4ade80', nav: '#021a02', header: 'linear-gradient(45deg, #001100, #003300, #001100)', btnGrad: 'linear-gradient(45deg, #15803d, #22c55e)', btnText: '#000000', btnShadow: 'rgba(34,197,94,0.4)', borderCol: '#16a34a', noticeAccent: '#22c55e', headingCol: '#4ade80', iconCol: '#22c55e' },
+            'rose':     { bg: '#fff1f2', text: '#4c0519', textSoft: '#881337', card: '#ffffff', softBg: '#ffe4e6', quoteBg: '#ffe4e6', quoteBorder: '#e11d48', badgeBg: '#ffe4e6', badgeText: '#881337', nav: '#881337', header: 'linear-gradient(45deg, #880e4f, #d81b60, #f48fb1)', btnGrad: 'linear-gradient(45deg, #9f1239, #e11d48)', btnText: '#ffffff', btnShadow: 'rgba(159,18,57,0.38)', borderCol: '#fda4af', noticeAccent: '#e11d48', headingCol: '#881337', iconCol: '#e11d48' },
+            'midnight': { bg: '#111827', text: '#f8fafc', textSoft: '#e2e8f0', card: '#1e293b', softBg: '#0f172a', quoteBg: '#0f172a', quoteBorder: '#f43f5e', badgeBg: '#4c0519', badgeText: '#fda4af', nav: '#0f172a', header: 'linear-gradient(45deg, #0f3460, #16213e, #1a1a2e)', btnGrad: 'linear-gradient(45deg, #0f3460, #e94560)', btnText: '#ffffff', btnShadow: 'rgba(233,69,96,0.4)', borderCol: '#334155', noticeAccent: '#f43f5e', headingCol: '#fb7185', iconCol: '#f43f5e' },
+            'coffee':   { bg: '#f5efe6', text: '#26140c', textSoft: '#3e2723', card: '#ffffff', softBg: '#f3ece4', quoteBg: '#e7d8c9', quoteBorder: '#795548', badgeBg: '#e7d8c9', badgeText: '#3e2723', nav: '#3e2723', header: 'linear-gradient(45deg, #3e2723, #5d4037, #bcaaa4)', btnGrad: 'linear-gradient(45deg, #4e342e, #8d6e63)', btnText: '#ffffff', btnShadow: 'rgba(78,52,46,0.38)', borderCol: '#d7ccc8', noticeAccent: '#6d4c41', headingCol: '#3e2723', iconCol: '#6d4c41' }
+        };
+
+        const themeOrder = [
+            { key: 'default',  name: '🟢 Default' },
+            { key: 'dark',     name: '🌙 Dark' },
+            { key: 'neon',     name: '💫 Neon' },
+            { key: 'ocean',    name: '🌊 Ocean' },
+            { key: 'forest',   name: '🌲 Forest' },
+            { key: 'sunset',   name: '🌅 Sunset' },
+            { key: 'royal',    name: '👑 Royal' },
+            { key: 'hacker',   name: '💻 Matrix' },
+            { key: 'rose',     name: '🌹 Rose' },
+            { key: 'midnight', name: '🌃 Midnight' },
+            { key: 'coffee',   name: '☕ Coffee' }
+        ];
+
+        let currentThemeIndex = 0;
+        let autoThemeTimer = null;
+
+        function toggleThemeDropdown() {
+            document.getElementById("themeDropdown").classList.toggle("show");
+        }
+
+        document.addEventListener("click", function(event) {
+            if (!event.target.matches('.theme-dropbtn') && !event.target.closest('.theme-dropbtn')) {
+                const dropdowns = document.getElementsByClassName("theme-dropdown-content");
+                for (let i = 0; i < dropdowns.length; i++) {
+                    dropdowns[i].classList.remove('show');
+                }
+            }
+        });
+
+        function applyThemeByIndex(index) {
+            currentThemeIndex = index % themeOrder.length;
+            const item = themeOrder[currentThemeIndex];
+            const labelEl = document.getElementById('selectedThemeText');
+            if (labelEl) labelEl.innerText = item.name;
+            changeTheme(item.key);
+            localStorage.setItem("gkWebThemeName", item.name);
+            localStorage.setItem("gkWebThemeIndex", currentThemeIndex);
+        }
+
+        function startAutoThemeCycle() {
+            if (autoThemeTimer) clearInterval(autoThemeTimer);
+            autoThemeTimer = setInterval(() => {
+                applyThemeByIndex(currentThemeIndex + 1);
+            }, 4000);
+        }
+
+        function applyAndSaveTheme(themeKey, themeName, event) {
+            if (event) event.preventDefault();
+            const foundIndex = themeOrder.findIndex(t => t.key === themeKey);
+            if (foundIndex !== -1) {
+                applyThemeByIndex(foundIndex);
+            } else {
+                document.getElementById('selectedThemeText').innerText = themeName;
+                changeTheme(themeKey);
+                localStorage.setItem("gkWebThemeName", themeName);
+            }
+            document.getElementById("themeDropdown").classList.remove("show");
+            startAutoThemeCycle();
+        }
+
+        function changeTheme(selected) {
+            const t = themes[selected] || themes['default'];
+            const root = document.documentElement.style;
+            root.setProperty('--bg-color', t.bg);
+            root.setProperty('--text-color', t.text);
+            root.setProperty('--text-soft', t.textSoft);
+            root.setProperty('--card-bg', t.card);
+            root.setProperty('--soft-bg', t.softBg);
+            root.setProperty('--quote-bg', t.quoteBg);
+            root.setProperty('--quote-border', t.quoteBorder);
+            root.setProperty('--badge-bg', t.badgeBg);
+            root.setProperty('--badge-text', t.badgeText);
+            root.setProperty('--nav-bg', t.nav);
+            root.setProperty('--header-bg', t.header);
+            root.setProperty('--btn-grad', t.btnGrad);
+            root.setProperty('--btn-text', t.btnText);
+            root.setProperty('--btn-shadow', t.btnShadow);
+            root.setProperty('--border-color', t.borderCol);
+            root.setProperty('--notice-accent', t.noticeAccent);
+            root.setProperty('--heading-color', t.headingCol);
+            root.setProperty('--icon-color', t.iconCol);
+            localStorage.setItem("gkWebTheme", selected);
+        }
+
+        function initAutoThemes() {
+            const savedIndex = parseInt(localStorage.getItem("gkWebThemeIndex"), 10);
+            if (isNaN(savedIndex)) {
+                currentThemeIndex = 0;
+            } else {
+                currentThemeIndex = (savedIndex + 1) % themeOrder.length;
+            }
+            applyThemeByIndex(currentThemeIndex);
+            startAutoThemeCycle();
+        }
+
+        /* =========================================================
+           2. COMPLETE HINDI / ENGLISH LANGUAGE SWITCHER
+        ========================================================= */
+        const translations = {
+            hi: {
+                pageTitle: "हमारे बारे में - गुरुकुल स्कूल धनकोली",
+                loaderTitle: "गुरुकुल स्कूल धनकोली",
+                loaderSub: "ऑफिशियल पोर्टल • लोड हो रहा है",
+                schoolTitle: "गुरुकुल स्कूल धनकोली",
+                schoolSubtitle: "गुरुकुल सीनियर सेकेंडरी स्कूल, धनकोली (मौलासर)",
+                roleDirector: "निदेशक (Director)",
+                roleChairman: "अध्यक्ष (Chairman)",
+                roleTreasurer: "कोषाध्यक्ष (Treasurer)",
+                navHome: "होम",
+                navAbout: "हमारे बारे में",
+                navGallery: "गैलरी",
+                navAdmission: "प्रवेश",
+                navContact: "संपर्क",
+                navApp: "ऐप डाउनलोड",
+                estdBadge: "स्थापना 2026 • RBSE मान्यता प्राप्त",
+                introTitle: "🏫 हमारा परिचय",
+                introPara1: "<b>गुरुकुल स्कूल (धनकोली)</b> की नींव एक ऐसे सपने के साथ रखी गई है जहाँ शिक्षा का मतलब केवल किताबें रटना नहीं, बल्कि जीवन को समझना है।",
+                introPara2: "मौलासर क्षेत्र में स्थित यह विद्यालय आधुनिक सुविधाओं और पारंपरिक संस्कारों का एक अनूठा संगम है। यहाँ हम बच्चों को <b>सीनियर सेकेंडरी स्तर (Senior Secondary Level)</b> तक की बेहतरीन शिक्षा प्रदान करते हैं।",
+                visionQuote: '"हमारा उद्देश्य एक ऐसे समाज का निर्माण करना है जहाँ हमारे छात्र न केवल सफल प्रोफेशनल बनें, बल्कि एक अच्छे इंसान भी बनें।"',
+                mgmtTitle: "🤝 हमारा नेतृत्व (Management)",
+                mgmtSubtitle: "विद्यालय का संचालन अनुभवी और समर्पित व्यक्तित्वों द्वारा किया जा रहा है:",
+                nameDirector: "श्री आर.सी. रॉयल (R.C. Royal)",
+                nameChairman: "श्री एच.एस. रॉयल (H.S. Royal)",
+                nameTreasurer: "श्री ओ.पी. रॉयल (O.P. Royal)",
+                facilitiesBadge: "सुविधाएँ • Facilities",
+                transportTitle: "🚌 सुरक्षित वाहन सुविधा",
+                transportPara: "छात्रों की सुरक्षा हमारे लिए सर्वोपरि है। स्कूल के पास अपनी खुद की बसें हैं जो आसपास के सभी गांवों से पिक-अप और ड्रॉप की सुविधा देती हैं।",
+                otherFacTitle: "अन्य प्रमुख सुविधाएँ:",
+                fac1: "CCTV कैमरा से 24/7 निगरानी",
+                fac2: "शुद्ध एवं शीतल RO पेयजल",
+                fac3: "विशाल एवं सुरक्षित खेल का मैदान",
+                nextBtnText: "स्कूल की गैलरी देखें",
+                footerCopy: "© 2026 गुरुकुल स्कूल धनकोली | सर्वाधिकार सुरक्षित",
+                footerDev: "डिज़ाइन: पीयूष रॉयल (Piyush Royal)",
+                switchBtnLabel: "English",
+                pillTag: "हिन्दी"
+            },
+            en: {
+                pageTitle: "About Us - Gurukul School Dhankoli",
+                loaderTitle: "GURUKUL SCHOOL DHANKOLI",
+                loaderSub: "OFFICIAL PORTAL • LOADING",
+                schoolTitle: "Gurukul School Dhankoli",
+                schoolSubtitle: "Gurukul Senior Secondary School, Dhankoli (Maulasar)",
+                roleDirector: "Director",
+                roleChairman: "Chairman",
+                roleTreasurer: "Treasurer",
+                navHome: "HOME",
+                navAbout: "ABOUT US",
+                navGallery: "GALLERY",
+                navAdmission: "ADMISSION",
+                navContact: "CONTACT",
+                navApp: "DOWNLOAD APP",
+                estdBadge: "Estd. 2026 • RBSE Affiliated",
+                introTitle: "🏫 About Our School",
+                introPara1: "<b>Gurukul School (Dhankoli)</b> was founded with a vision where education is not merely about memorizing textbooks, but truly understanding life.",
+                introPara2: "Located in the Maulasar region, our school is a unique blend of modern learning facilities and traditional values. We provide high-quality education up to the <b>Senior Secondary Level</b>.",
+                visionQuote: '"Our mission is to build a society where our students grow not only into successful professionals, but also into compassionate and responsible human beings."',
+                mgmtTitle: "🤝 Our Leadership (Management)",
+                mgmtSubtitle: "The school is guided and managed by experienced and dedicated leaders:",
+                nameDirector: "Mr. R.C. Royal",
+                nameChairman: "Mr. H.S. Royal",
+                nameTreasurer: "Mr. O.P. Royal",
+                facilitiesBadge: "Campus Facilities",
+                transportTitle: "🚌 Safe Transport Facility",
+                transportPara: "Student safety is our highest priority. The school operates its own fleet of dedicated buses providing safe pick-up and drop facilities across all nearby villages.",
+                otherFacTitle: "Key Campus Facilities:",
+                fac1: "24/7 CCTV Camera Surveillance",
+                fac2: "Pure & Chilled RO Drinking Water",
+                fac3: "Spacious & Safe Sports Playground",
+                nextBtnText: "Explore School Gallery",
+                footerCopy: "© 2026 Gurukul School Dhankoli | All Rights Reserved",
+                footerDev: "Designed by Piyush Royal",
+                switchBtnLabel: "हिन्दी",
+                pillTag: "EN"
+            }
+        };
+
+        let currentLang = localStorage.getItem("gkWebLang") || "hi";
+
+        function applyLanguage(lang) {
+            currentLang = (lang === "en") ? "en" : "hi";
+            const dict = translations[currentLang];
+            document.documentElement.lang = currentLang;
+            document.title = dict.pageTitle;
+
+            document.querySelectorAll("[data-i18n]").forEach(el => {
+                const key = el.getAttribute("data-i18n");
+                if (dict[key]) el.textContent = dict[key];
+            });
+
+            document.querySelectorAll("[data-i18n-html]").forEach(el => {
+                const key = el.getAttribute("data-i18n-html");
+                if (dict[key]) el.innerHTML = dict[key];
+            });
+
+            const btnLabel = document.getElementById("langSwitchLabel");
+            const pillTag = document.getElementById("langPillTag");
+            if (btnLabel) btnLabel.textContent = dict.switchBtnLabel;
+            if (pillTag) pillTag.textContent = dict.pillTag;
+
+            localStorage.setItem("gkWebLang", currentLang);
+        }
+
+        function toggleLanguage() {
+            applyLanguage(currentLang === "hi" ? "en" : "hi");
+        }
+
+        /* =========================================================
+           3. OFFICIAL LOADER DISMISSAL WITH FAILSAFE
+        ========================================================= */
+        let loaderHidden = false;
+        function hideLoader() {
+            if (loaderHidden) return;
+            loaderHidden = true;
+            const loader = document.getElementById('loader-overlay');
+            if (loader) {
+                loader.classList.add('hide-loader');
+                setTimeout(() => { loader.style.display = 'none'; }, 750);
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            applyLanguage(currentLang);
+            initAutoThemes();
+            setTimeout(hideLoader, 2800);
+        });
+
+        window.addEventListener("load", () => {
+            setTimeout(hideLoader, 1600);
         });
     </script>
-
 </body>
 </html>
