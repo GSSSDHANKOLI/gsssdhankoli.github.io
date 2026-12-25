@@ -1,214 +1,2294 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta name="description" content="Gurukul Senior Secondary School Dhankoli - Best School in Dhankoli providing top quality education in Science, Arts & Commerce. RBSE English & Hindi Medium.">
-<meta name="keywords" content="Best School in Dhankoli, Gurukul School Dhankoli, Top RBSE School Nagaur, Science School Dhankoli, Best 12th Class Result Dhankoli, Vikas Evam Shikshan Sansthan">
-<meta name="author" content="Gurukul School Dhankoli">
-<meta property="og:title" content="Gurukul School Dhankoli - Best Education Center">
-<meta property="og:description" content="Join Gurukul School for a bright future. Best Science & Arts faculty in Dhankoli.">
-<meta name="robots" content="index, follow">
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gallery - Gurukul School Dhankoli</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Yatra+One&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-    
+    <meta name="description" content="Gurukul Senior Secondary School Dhankoli - Official Photo Gallery. Best RBSE School in Dhankoli (Maulasar) providing top quality education in Science & Arts.">
+    <meta name="keywords" content="Best School in Dhankoli, Gurukul School Dhankoli, Top RBSE School Nagaur, Science School Dhankoli, Gurukul Gallery">
+    <meta name="author" content="Gurukul School Dhankoli">
+    <meta property="og:title" content="Gallery - Gurukul School Dhankoli">
+    <meta property="og:description" content="Explore campus photos, events, smart classes & student life at Gurukul Senior Secondary School, Dhankoli.">
+    <meta name="robots" content="index, follow">
+
+    <!-- Premium Bold Editorial & Crisp Devanagari/English Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Noto+Sans+Devanagari:wght@500;600;700;800;900&family=Outfit:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    <script>
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('sw.js');
+      }
+    </script>
+
     <style>
-        /* === GALLERY STYLES (पुराना वाला) === */
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; background: #f4f7f6; color: #333; overflow-x: hidden; }
-        
-        /* Loader */
-        #loader-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #fff; z-index: 10000; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: opacity 0.8s ease-out; }
-        .spinner { width: 60px; height: 60px; background-color: #23a6d5; animation: rotateCube 1.2s infinite ease-in-out; }
-        @keyframes rotateCube { 0% { transform: perspective(120px) rotateX(0deg) rotateY(0deg); background-color: #23a6d5; } 50% { transform: perspective(120px) rotateX(-180.1deg) rotateY(0deg); background-color: #e73c7e; } 100% { transform: perspective(120px) rotateX(-180deg) rotateY(-179.9deg); background-color: #ee7752; } }
+        /* --- DYNAMIC THEME VARIABLES (11 AUTO-CHANGING THEMES) --- */
+        :root {
+            --bg-color: #f1f5f9;
+            --text-color: #0f172a;
+            --text-soft: #1e293b;
+            --card-bg: #ffffff;
+            --soft-bg: #f8fafc;
+            --quote-bg: #fef9c3;
+            --quote-border: #eab308;
+            --badge-bg: #dbeafe;
+            --badge-text: #1e3a8a;
+            --nav-bg: #111827;
+            --header-bg: linear-gradient(-45deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3);
+            --btn-grad: linear-gradient(45deg, #1e3a8a, #9333ea);
+            --btn-text: #ffffff;
+            --btn-shadow: rgba(30, 58, 138, 0.35);
+            --border-color: #cbd5e1;
+            --notice-accent: #e11d48;
+            --heading-color: #0f172a;
+            --icon-color: #16a34a;
+        }
 
-        /* Header */
-        .rainbow-header { height: 120px; background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab); background-size: 400% 400%; animation: wave 10s infinite; display: flex; align-items: center; justify-content: center; border-bottom: 3px solid white; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
-        @keyframes wave { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
-        .header-content { display: flex; flex-direction: column; align-items: center; color: white; }
-        .logo-img { width: 75px; height: 75px; border-radius: 50%; border: 3px solid white; background: white; margin-bottom: 5px; object-fit: cover; }
-        .school-name { font-size: 22px; font-weight: 700; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        /* --- GLOBAL & PREMIUM DARK TYPOGRAPHY --- */
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Outfit', 'Noto Sans Devanagari', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-weight: 600;
+            letter-spacing: 0.15px;
+            transition: background-color 0.6s ease, color 0.6s ease;
+            overflow-x: hidden;
+            width: 100%;
+            -webkit-font-smoothing: antialiased;
+        }
+        a { text-decoration: none; }
 
-        /* Nav */
-        nav { background: #1a1a1a; display: flex; overflow-x: auto; white-space: nowrap; position: sticky; top: 0; z-index: 1000; }
-        nav a { color: white; padding: 15px 25px; text-decoration: none; font-weight: 600; font-size: 14px; text-transform: uppercase; transition: 0.3s; }
-        .active-link { color: #ffcc00; border-bottom: 3px solid #ffcc00; background: #222; }
+        /* =========================================================
+           NAVI UPI STYLE OFFICIAL 3D COIN SWIPE SCHOOL LOADER
+        ========================================================= */
+        #loader-overlay {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 50% 42%, #132145 0%, #070d1f 70%, #030712 100%);
+            z-index: 999999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            transition: opacity 0.7s ease, visibility 0.7s ease;
+            overflow: hidden;
+        }
+        #loader-overlay.hide-loader {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .coin-stage {
+            position: relative;
+            width: 170px;
+            height: 170px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            perspective: 1000px;
+        }
+        .pulse-ring {
+            position: absolute;
+            width: 128px;
+            height: 128px;
+            border-radius: 50%;
+            border: 2px solid rgba(250, 204, 21, 0.55);
+            animation: naviPulse 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        }
+        .pulse-ring.ring-2 {
+            animation-delay: 0.6s;
+            border-color: rgba(56, 189, 248, 0.45);
+        }
+        .coin-swipe-track {
+            width: 118px;
+            height: 118px;
+            transform-style: preserve-3d;
+            animation: naviSwipeIn 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .school-coin {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            animation: naviCoinFlip 1.45s cubic-bezier(0.25, 0.9, 0.35, 1) infinite;
+        }
+        .coin-face {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 5px solid #facc15;
+            box-shadow:
+                0 0 0 3px #92400e,
+                0 0 32px rgba(250, 204, 21, 0.48),
+                inset 0 0 18px rgba(255, 255, 255, 0.4);
+        }
+        .coin-front { background: #ffffff; }
+        .coin-front img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+        .coin-back {
+            transform: rotateY(180deg);
+            background: linear-gradient(135deg, #fef08a 0%, #eab308 45%, #a16207 100%);
+            flex-direction: column;
+            color: #1e1b4b;
+        }
+        .coin-back-code { font-family: 'Cinzel', serif; font-size: 26px; font-weight: 800; letter-spacing: 2px; line-height: 1; }
+        .coin-back-sub { font-size: 9px; font-weight: 800; letter-spacing: 1.5px; margin-top: 4px; text-transform: uppercase; }
+        .coin-face::after {
+            content: "";
+            position: absolute;
+            top: -20%;
+            left: -130%;
+            width: 70%;
+            height: 140%;
+            background: linear-gradient(110deg, transparent 0%, rgba(255,255,255,0.75) 50%, transparent 100%);
+            transform: skewX(-22deg);
+            animation: coinShimmer 1.45s ease-in-out infinite;
+        }
+        .loader-brand-title {
+            margin-top: 22px;
+            font-family: 'Cinzel', 'Noto Sans Devanagari', serif;
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            color: #ffffff;
+            text-align: center;
+            text-shadow: 0 2px 12px rgba(0,0,0,0.6);
+        }
+        .loader-brand-sub {
+            margin-top: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2.2px;
+            text-transform: uppercase;
+            color: #fde047;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .loader-progress-wrap {
+            width: 210px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.14);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 18px;
+        }
+        .loader-progress-bar {
+            width: 45%;
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #38bdf8, #facc15, #22c55e);
+            animation: progressSweep 1.2s ease-in-out infinite;
+        }
 
-        /* Gallery Grid */
-        .container { padding: 25px; max-width: 1000px; margin: auto; min-height: 400px; }
-        h2 { text-align: center; color: #2c3e50; margin-bottom: 30px; font-weight: 800; }
-        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
-        .gallery-item { position: relative; border-radius: 16px; overflow: hidden; height: 280px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); border: 4px solid white; transition: 0.3s; background: #eee; }
-        .gallery-item:hover { transform: translateY(-5px); }
-        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
-        .gallery-item:hover img { transform: scale(1.1); }
-        .img-caption { position: absolute; bottom: 0; width: 100%; background: linear-gradient(to top, rgba(0,0,0,0.9), transparent); color: white; padding: 15px; text-align: center; font-weight: bold; }
-        .loading-msg { text-align: center; color: #777; font-style: italic; grid-column: 1 / -1; font-weight: bold; margin-top: 50px; }
+        @keyframes naviSwipeIn {
+            0% { transform: translateX(-95px) translateY(35px) scale(0.55); opacity: 0; }
+            35% { opacity: 1; }
+            70% { transform: translateX(10px) translateY(-6px) scale(1.06); opacity: 1; }
+            100% { transform: translateX(0) translateY(0) scale(1); opacity: 1; }
+        }
+        @keyframes naviCoinFlip {
+            0% { transform: rotateY(0deg); }
+            50% { transform: rotateY(360deg); }
+            85% { transform: rotateY(720deg); }
+            100% { transform: rotateY(720deg); }
+        }
+        @keyframes naviPulse {
+            0% { transform: scale(0.85); opacity: 0.9; }
+            100% { transform: scale(1.75); opacity: 0; }
+        }
+        @keyframes coinShimmer {
+            0% { left: -130%; }
+            60%, 100% { left: 160%; }
+        }
+        @keyframes progressSweep {
+            0% { transform: translateX(-110%); }
+            100% { transform: translateX(260%); }
+        }
 
-        /* === 👇 RTE POSTER STYLES (नया जोड़ा है) 👇 === */
-        .poster-wrapper {
-            margin-top: 60px;
+        /* =========================================================
+           OFFICIAL HEADER WITH 3 LEADERSHIP PHOTOS (SAME AS ABOUT)
+        ========================================================= */
+        .main-header {
+            background: var(--header-bg);
+            background-size: 400% 400%;
+            animation: rainbowFlow 8s ease infinite;
+            padding: 18px 14px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.22);
+            transition: background 0.6s ease;
+        }
+        @keyframes rainbowFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .header-inner {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+        .header-brand { display: flex; flex-direction: column; align-items: center; }
+        .logo-container img {
+            width: 78px;
+            height: 78px;
+            border-radius: 50%;
+            border: 3px solid #ffffff;
+            background: #ffffff;
+            object-fit: cover;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+        }
+        .logo-container img:hover { transform: scale(1.06); }
+        .school-title {
+            font-family: 'Cinzel', 'Noto Sans Devanagari', serif;
+            font-size: 22px;
+            font-weight: 800;
+            margin-top: 8px;
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.5);
+            letter-spacing: 0.4px;
+        }
+        .school-subtitle {
+            font-size: 12.5px;
+            font-weight: 700;
+            opacity: 0.96;
+            margin-top: 3px;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+        }
+        .officials-strip {
             display: flex;
             justify-content: center;
-            padding-bottom: 20px;
+            align-items: stretch;
+            gap: 10px;
+            width: 100%;
+            max-width: 440px;
         }
-        .poster {
-            width: 100%; max-width: 450px;
-            background: #fff8e1; border: 2px solid #333;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-            overflow: hidden; position: relative;
-            font-family: 'Poppins', sans-serif;
+        .official-card {
+            flex: 1;
+            background: rgba(0, 0, 0, 0.32);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border: 1.5px solid rgba(255, 255, 255, 0.42);
+            border-radius: 12px;
+            padding: 8px 6px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.24);
+            transition: transform 0.3s ease, background 0.3s ease;
         }
-        .logo-section { text-align: center; padding: 15px 10px 5px 10px; background: #fff; }
-        .poster-logo { width: 100px; height: 100px; object-fit: cover; border-radius: 50%; border: 2px solid #ff9800; }
-        
-        .poster-header { background: #0d47a1; color: white; text-align: center; padding: 15px 10px; border-top: 3px solid #fbc02d; }
-        .poster-header h1 { margin: 0; font-size: 22px; font-weight: 700; color: #fff; text-transform: uppercase; }
-        .poster-header h2 { margin: 5px 0; font-size: 14px; color: #ffeb3b; font-weight: 600; }
-        .sub-text { font-size: 11px; margin-top: 5px; opacity: 0.9; }
+        .official-card:hover { transform: translateY(-3px); background: rgba(0, 0, 0, 0.46); }
+        .official-photo {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: top center;
+            border: 2.5px solid #ffffff;
+            background: #ffffff;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.32);
+            margin-bottom: 6px;
+        }
+        .official-role {
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: #fde047;
+            line-height: 1.2;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.65);
+        }
+        .official-name {
+            font-size: 11.5px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-top: 2px;
+            line-height: 1.2;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.65);
+        }
 
-        .poster-content { padding: 15px; }
-        .doc-box { background: #e8f5e9; border: 1px solid #4caf50; padding: 10px; border-radius: 10px; margin-bottom: 15px; }
-        .doc-title { color: #1b5e20; font-weight: 700; font-size: 14px; margin-bottom: 10px; display: flex; align-items: center; gap: 5px; }
-        .doc-list { list-style: none; padding: 0; margin: 0; }
-        .doc-list li { font-size: 12px; margin-bottom: 8px; display: flex; align-items: flex-start; gap: 8px; color: #333; }
-        .check-icon { color: #4caf50; font-weight: bold; }
+        /* =========================================================
+           MOBILE-FIXED NAVBAR (NO HIDDEN OPTIONS!) + HI/EN + THEME
+        ========================================================= */
+        .navbar-wrapper {
+            background: var(--nav-bg);
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.25);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: background 0.6s ease;
+            width: 100%;
+        }
+        .navbar-row {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        .navbar {
+            overflow-x: auto;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            width: 100%;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+            scroll-behavior: smooth;
+        }
+        .navbar::-webkit-scrollbar { display: none; }
+        .navbar a {
+            color: #ffffff;
+            padding: 13px 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.35px;
+            transition: 0.3s;
+            flex-shrink: 0;
+        }
+        .navbar a:hover { background: rgba(255,255,255,0.12); }
+        .navbar a.active {
+            color: #fde047;
+            border-bottom: 3px solid #fde047;
+            background: rgba(255,255,255,0.06);
+        }
+        .navbar a.app-link {
+            background: var(--icon-color);
+            color: #ffffff;
+            transition: background 0.6s ease;
+        }
+        .nav-scroll-hint {
+            position: absolute;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: 34px;
+            background: linear-gradient(90deg, transparent, var(--nav-bg) 70%);
+            border: none;
+            color: #fde047;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 6px;
+            cursor: pointer;
+            font-size: 13px;
+        }
 
-        .step-box { margin-top: 10px; }
-        .step { display: flex; gap: 10px; margin-bottom: 15px; align-items: flex-start; }
-        .step-num { background: #ff9800; color: white; width: 25px; height: 25px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 12px; flex-shrink: 0; }
-        .step-text h4 { margin: 0 0 3px 0; font-size: 13px; color: #d84315; }
-        .step-text p { margin: 0; font-size: 11px; color: #555; line-height: 1.4; }
-        .highlight-school { background: #fff9c4; padding: 5px; border-radius: 5px; border: 1px dashed #fbc02d; margin-top: 5px; font-weight: bold; color: #0d47a1; }
-        .arrow-down { text-align: center; color: #ff9800; margin: -10px 0 10px 8px; font-size: 18px; }
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 7px 12px;
+            border-top: 1px solid rgba(255,255,255,0.12);
+            background: rgba(0, 0, 0, 0.22);
+            width: 100%;
+        }
 
-        .poster-footer { background: #0d47a1; color: white; text-align: center; padding: 15px; border-top: 3px solid #fbc02d; }
-        .school-name-footer { font-family: 'Yatra One', cursive; font-size: 18px; color: #ffeb3b; margin-bottom: 5px; }
-        .contact-info { font-size: 12px; margin: 3px 0; display: flex; align-items: center; justify-content: center; gap: 5px; }
+        /* Hindi / English Toggle Pill */
+        .lang-switch-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            border: 1.5px solid rgba(253, 224, 71, 0.75);
+            border-radius: 999px;
+            padding: 5px 11px;
+            font-family: 'Outfit', 'Noto Sans Devanagari', sans-serif;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            white-space: nowrap;
+        }
+        .lang-switch-btn:hover { background: #fde047; color: #0f172a; }
+        .lang-pill-tag {
+            background: #fde047;
+            color: #0f172a;
+            font-size: 10px;
+            font-weight: 900;
+            padding: 2px 6px;
+            border-radius: 999px;
+        }
+        .lang-switch-btn:hover .lang-pill-tag { background: #0f172a; color: #fde047; }
 
-        footer { background: #111; color: white; padding: 40px 20px; text-align: center; font-size: 13px; margin-top: 40px; }
+        /* Theme Dropdown */
+        .custom-theme-dropdown { position: relative; flex-shrink: 0; }
+        .theme-dropbtn {
+            background: var(--btn-grad);
+            color: var(--btn-text);
+            padding: 6px 11px;
+            font-size: 12px;
+            font-weight: 800;
+            border: 1px solid rgba(255,255,255,0.28);
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 2px 10px var(--btn-shadow);
+            transition: all 0.4s;
+            white-space: nowrap;
+        }
+        .theme-dropbtn:hover { filter: brightness(1.1); }
+        .theme-dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 115%;
+            background-color: var(--card-bg);
+            min-width: 195px;
+            box-shadow: 0px 10px 25px rgba(0,0,0,0.32);
+            z-index: 1001;
+            border-radius: 10px;
+            border: 2px solid var(--border-color);
+            overflow: hidden;
+            max-height: 340px;
+            overflow-y: auto;
+        }
+        .theme-dropdown-content.show { display: block; animation: dropFade 0.25s ease; }
+        .theme-dropdown-content a {
+            color: var(--text-color);
+            padding: 11px 15px;
+            display: block;
+            font-weight: 700;
+            font-size: 13.5px;
+            border-bottom: 1px solid var(--border-color);
+            transition: all 0.25s ease;
+        }
+        .theme-dropdown-content a:last-child { border-bottom: none; }
+        .theme-dropdown-content a:hover { background: var(--btn-grad); color: var(--btn-text); padding-left: 20px; }
+        @keyframes dropFade { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* =========================================================
+           MAIN GALLERY CONTAINER & CONTROLS
+        ========================================================= */
+        .container {
+            padding: 22px 15px 36px;
+            max-width: 1080px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .swipe-banner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: var(--card-bg);
+            border: 1.5px dashed var(--border-color);
+            color: var(--text-soft);
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 800;
+            margin: 0 auto 20px;
+            max-width: 520px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            transition: all 0.5s ease;
+        }
+        .swipe-banner i { color: var(--notice-accent); }
+
+        .gallery-hero-card {
+            background: var(--card-bg);
+            border-radius: 18px;
+            padding: 22px 20px;
+            margin-bottom: 22px;
+            box-shadow: 0 10px 28px rgba(0,0,0,0.08);
+            border: 1.5px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.6s ease;
+        }
+        .gallery-hero-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 100%;
+            background: var(--btn-grad);
+        }
+        .gallery-top-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+        .highlight-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            padding: 5px 13px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 800;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 8px;
+            border: 1px solid var(--border-color);
+        }
+        .page-heading {
+            font-family: 'Playfair Display', 'Noto Sans Devanagari', serif;
+            color: var(--heading-color);
+            font-size: 26px;
+            font-weight: 900;
+            margin: 0;
+            line-height: 1.25;
+        }
+        .page-subtext {
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--text-soft);
+            margin: 6px 0 0 0;
+        }
+
+        .admin-open-btn {
+            background: var(--btn-grad);
+            color: var(--btn-text);
+            border: none;
+            padding: 11px 16px;
+            border-radius: 10px;
+            font-family: 'Outfit', 'Noto Sans Devanagari', sans-serif;
+            font-size: 13.5px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 5px 16px var(--btn-shadow);
+            transition: transform 0.25s ease, filter 0.25s ease;
+        }
+        .admin-open-btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+
+        /* Category Filter Pills */
+        .filter-bar {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 16px 2px 4px;
+            scrollbar-width: none;
+        }
+        .filter-bar::-webkit-scrollbar { display: none; }
+        .filter-pill {
+            background: var(--soft-bg);
+            color: var(--text-color);
+            border: 1.5px solid var(--border-color);
+            padding: 7px 15px;
+            border-radius: 999px;
+            font-family: 'Outfit', 'Noto Sans Devanagari', sans-serif;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.25s ease;
+        }
+        .filter-pill.active, .filter-pill:hover {
+            background: var(--btn-grad);
+            color: var(--btn-text);
+            border-color: transparent;
+            box-shadow: 0 4px 12px var(--btn-shadow);
+        }
+
+        /* Photo Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+            gap: 20px;
+        }
+        .gallery-item {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            height: 270px;
+            box-shadow: 0 10px 24px rgba(0,0,0,0.12);
+            border: 3px solid var(--card-bg);
+            outline: 1.5px solid var(--border-color);
+            background: var(--soft-bg);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.5s ease;
+        }
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 16px 32px rgba(0,0,0,0.2);
+            outline-color: var(--notice-accent);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        .gallery-item:hover img { transform: scale(1.07); }
+        .item-cat-tag {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(4px);
+            color: #fde047;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 999px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            border: 1px solid rgba(255,255,255,0.25);
+        }
+        .item-zoom-icon {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(15, 23, 42, 0.7);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+        }
+        .img-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.92) 15%, rgba(0,0,0,0.5) 70%, transparent);
+            color: #ffffff;
+            padding: 26px 14px 13px;
+            text-align: left;
+            font-size: 15px;
+            font-weight: 800;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.8);
+        }
+        .empty-state {
+            grid-column: 1 / -1;
+            background: var(--card-bg);
+            border: 2px dashed var(--border-color);
+            border-radius: 16px;
+            padding: 36px 20px;
+            text-align: center;
+            color: var(--text-soft);
+            font-weight: 800;
+        }
+
+        /* Bottom Prev / Next Page Buttons */
+        .page-nav-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-top: 30px;
+        }
+        .nav-step-btn {
+            background: var(--btn-grad);
+            color: var(--btn-text);
+            padding: 15px 14px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-align: center;
+            box-shadow: 0 6px 18px var(--btn-shadow);
+            transition: transform 0.25s ease, filter 0.25s ease;
+        }
+        .nav-step-btn.prev-btn {
+            background: var(--nav-bg);
+            color: #ffffff;
+            border: 1.5px solid var(--border-color);
+            box-shadow: 0 4px 14px rgba(0,0,0,0.16);
+        }
+        .nav-step-btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+
+        /* =========================================================
+           EDGE SWIPE INDICATOR (PAGE NAVIGATION FEEDBACK)
+        ========================================================= */
+        .edge-swipe-pill {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%) scale(0.85);
+            z-index: 9500;
+            background: rgba(15, 23, 42, 0.92);
+            color: #fde047;
+            border: 2px solid #fde047;
+            padding: 12px 18px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+        .edge-swipe-pill.left-edge { left: 16px; }
+        .edge-swipe-pill.right-edge { right: 16px; }
+        .edge-swipe-pill.visible { opacity: 1; transform: translateY(-50%) scale(1); }
+
+        /* =========================================================
+           FULLSCREEN PHOTO LIGHTBOX (WITH LEFT/RIGHT SWIPE)
+        ========================================================= */
+        #lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(3, 7, 18, 0.96);
+            backdrop-filter: blur(8px);
+            z-index: 100000;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        #lightbox.open { display: flex; }
+        .lb-topbar {
+            position: absolute;
+            top: 14px;
+            left: 16px;
+            right: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #ffffff;
+            z-index: 5;
+        }
+        .lb-counter {
+            background: rgba(255,255,255,0.14);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 800;
+        }
+        .lb-close {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(255,255,255,0.35);
+            background: rgba(255,255,255,0.12);
+            color: #ffffff;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .lb-stage {
+            position: relative;
+            width: 100%;
+            max-width: 920px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #lb-img {
+            max-width: 100%;
+            max-height: 74vh;
+            border-radius: 12px;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.65);
+            border: 2px solid rgba(255,255,255,0.2);
+            object-fit: contain;
+        }
+        .lb-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(255,255,255,0.35);
+            background: rgba(15, 23, 42, 0.78);
+            color: #ffffff;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+        .lb-nav-btn:hover { background: #fde047; color: #0f172a; }
+        .lb-prev { left: 8px; }
+        .lb-next { right: 8px; }
+        .lb-caption {
+            margin-top: 14px;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 800;
+            text-align: center;
+            max-width: 720px;
+        }
+        .lb-swipe-tip {
+            margin-top: 6px;
+            color: #fde047;
+            font-size: 12px;
+            font-weight: 700;
+            opacity: 0.9;
+        }
+
+        /* =========================================================
+           DIRECT PHOTO UPLOADER MODAL (ADMIN PANEL)
+        ========================================================= */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 100001;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+        }
+        .modal-backdrop.open { display: flex; }
+        .modal-box {
+            background: var(--card-bg);
+            color: var(--text-color);
+            width: 100%;
+            max-width: 540px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border-radius: 18px;
+            border: 2px solid var(--border-color);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+            padding: 22px 18px;
+            position: relative;
+        }
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1.5px solid var(--border-color);
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+        }
+        .modal-header h3 {
+            margin: 0;
+            font-family: 'Playfair Display', 'Noto Sans Devanagari', serif;
+            font-size: 20px;
+            font-weight: 900;
+            color: var(--heading-color);
+        }
+        .modal-close-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1.5px solid var(--border-color);
+            background: var(--soft-bg);
+            color: var(--text-color);
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 900;
+        }
+        .form-group { margin-bottom: 13px; }
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 800;
+            margin-bottom: 5px;
+            color: var(--text-color);
+        }
+        .form-input, .form-select {
+            width: 100%;
+            padding: 11px 12px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border-color);
+            background: var(--soft-bg);
+            color: var(--text-color);
+            font-family: 'Outfit', 'Noto Sans Devanagari', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            outline: none;
+        }
+        .form-input:focus, .form-select:focus { border-color: var(--notice-accent); }
+        .upload-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        .upload-tab-btn {
+            padding: 10px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border-color);
+            background: var(--soft-bg);
+            color: var(--text-color);
+            font-family: 'Outfit', 'Noto Sans Devanagari', sans-serif;
+            font-size: 12.5px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .upload-tab-btn.active {
+            background: var(--btn-grad);
+            color: var(--btn-text);
+            border-color: transparent;
+        }
+        .drop-zone {
+            border: 2px dashed var(--notice-accent);
+            border-radius: 12px;
+            padding: 18px 12px;
+            text-align: center;
+            background: var(--soft-bg);
+            cursor: pointer;
+            margin-bottom: 12px;
+        }
+        .drop-zone i { font-size: 28px; color: var(--notice-accent); margin-bottom: 6px; display: block; }
+        .preview-strip {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 10px 0;
+        }
+        .preview-thumb {
+            width: 66px;
+            height: 66px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 2px solid var(--notice-accent);
+        }
+        .action-btn {
+            width: 100%;
+            padding: 13px;
+            border-radius: 10px;
+            border: none;
+            background: var(--btn-grad);
+            color: var(--btn-text);
+            font-family: 'Outfit', 'Noto Sans Devanagari', sans-serif;
+            font-size: 14.5px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 5px 15px var(--btn-shadow);
+            margin-top: 6px;
+        }
+        .action-btn.secondary {
+            background: var(--nav-bg);
+            color: #ffffff;
+            box-shadow: none;
+        }
+        .status-msg {
+            margin-top: 10px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 800;
+            display: none;
+        }
+        .status-msg.info { display: block; background: #dbeafe; color: #1e3a8a; }
+        .status-msg.ok { display: block; background: #dcfce7; color: #14532d; }
+        .status-msg.err { display: block; background: #fee2e2; color: #991b1b; }
+
+        .helper-note {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-soft);
+            background: var(--quote-bg);
+            border-left: 4px solid var(--quote-border);
+            padding: 10px 12px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 14px;
+            line-height: 1.5;
+        }
+        .manage-list {
+            margin-top: 16px;
+            border-top: 1.5px solid var(--border-color);
+            padding-top: 12px;
+        }
+        .manage-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 8px;
+            background: var(--soft-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            margin-bottom: 8px;
+        }
+        .manage-row img { width: 46px; height: 46px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
+        .manage-row-title { flex: 1; font-size: 13px; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .del-btn {
+            background: #dc2626;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 7px 10px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--nav-bg);
+            color: #ffffff;
+            padding: 36px 20px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 700;
+            margin-top: 26px;
+            transition: background 0.6s ease;
+        }
+        footer p { margin: 0; }
+        .footer-sub { opacity: 0.78; margin-top: 8px; font-size: 12.5px; font-weight: 600; }
+
+        /* --- DESKTOP RESPONSIVE --- */
+        @media (min-width: 768px) {
+            .main-header { padding: 26px 28px; text-align: left; }
+            .header-inner { flex-direction: row; justify-content: space-between; align-items: center; }
+            .header-brand { flex-direction: row; align-items: center; gap: 16px; }
+            .logo-container img { width: 92px; height: 92px; }
+            .school-title { font-size: 27px; margin-top: 0; }
+            .school-subtitle { font-size: 14px; }
+
+            .officials-strip { width: auto; max-width: none; gap: 14px; }
+            .official-card { width: 124px; flex: none; padding: 10px 8px; }
+            .official-photo { width: 70px; height: 70px; }
+            .official-role { font-size: 11px; }
+            .official-name { font-size: 13px; }
+
+            .navbar-wrapper { flex-direction: row; justify-content: space-between; padding: 0 18px; }
+            .navbar-row { flex: 1; width: auto; }
+            .navbar { justify-content: center; }
+            .navbar a { padding: 15px 17px; font-size: 13.5px; }
+            .nav-scroll-hint { display: none; }
+            .nav-controls { width: auto; border-top: none; background: transparent; padding: 0 0 0 10px; justify-content: flex-end; }
+            .page-heading { font-size: 30px; }
+            .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(295px, 1fr)); }
+        }
     </style>
 </head>
 <body>
 
-    <div id="loader-overlay">
-        <div class="spinner"></div>
-        <div class="loading-text">LOADING...</div>
-    </div>
-
-    <div class="rainbow-header">
-        <div class="header-content">
-            <img src="https://i.ibb.co/HTjCh8gd/1000100841.jpg" class="logo-img" alt="Logo">
-            <div class="school-name">Gurukul School Dhankoli</div>
-        </div>
-    </div>
-
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="about.html">About Us</a>
-        <a href="gallery.html" class="active-link">Gallery</a>
-        <a href="admission.html">Admission</a>
-        <a href="contact.html">Contact</a>
-    </nav>
-
-    <div class="container">
-        <h2>📸 स्कूल की झलकियां</h2>
-        
-        <div id="dynamic-gallery" class="gallery-grid">
-            <div class="loading-msg">Connecting to Google Sheet...</div>
-        </div>
-
-        <br><hr style="margin: 40px 0; border: 0; border-top: 2px dashed #ccc;"><br>
-
-        <h2>🎓 RTE Admission सूचना</h2>
-        
-        <div class="poster-wrapper">
-            <div class="poster">
-                <div class="logo-section">
-                    
-
-                <div class="poster-header">
-                    <h1>🎓 निःशुल्क शिक्षा (R.T.E.) 🎓</h1>
-                    <h2>अपने बच्चे के उज्ज्वल भविष्य की शुरुआत करें!</h2>
-                    <div class="sub-text">राजस्थान सरकार द्वारा मान्यता प्राप्त निजी स्कूलों में<br>कक्षा-1 में निःशुल्क प्रवेश प्रक्रिया।</div>
-                </div>
-
-                <div class="poster-content">
-                    <div class="doc-box">
-                        <div class="doc-title"><i class="material-icons">description</i> आवश्यक दस्तावेज:</div>
-                        <ul class="doc-list">
-                            <li><span class="check-icon">✔</span> बच्चे का जन्म प्रमाण पत्र</li>
-                            <li><span class="check-icon">✔</span> आधार कार्ड (बच्चा और माता-पिता)</li>
-                            <li><span class="check-icon">✔</span> आय प्रमाण पत्र</li>
-                            <li><span class="check-icon">✔</span> जाति प्रमाण पत्र (यदि लागू हो)</li>
-                            <li><span class="check-icon">✔</span> मूल निवास / पते का सबूत</li>
-                            <li><span class="check-icon">✔</span> बच्चे का पासपोर्ट साइज फोटो</li>
-                        </ul>
+    <!-- NAVI UPI STYLE OFFICIAL 3D SCHOOL COIN LOADER -->
+    <div id="loader-overlay" aria-label="Loading">
+        <div class="coin-stage">
+            <div class="pulse-ring"></div>
+            <div class="pulse-ring ring-2"></div>
+            <div class="coin-swipe-track">
+                <div class="school-coin">
+                    <div class="coin-face coin-front">
+                        <img src="https://gsssdhankoli.github.io/Logo.png/logo.png"
+                             onerror="this.onerror=null; this.src='https://i.ibb.co/HTjCh8gd/1000100841.jpg';"
+                             alt="Gurukul School Logo">
                     </div>
-
-                    <div class="step-box">
-                        <div class="step"><div class="step-num">1</div><div class="step-text"><h4>दस्तावेज़ तैयारी</h4><p>सबसे पहले ऊपर बताए गए सभी मूल दस्तावेज तैयार कर लें।</p></div></div>
-                        <div class="arrow-down">⬇</div>
-                        <div class="step"><div class="step-num">2</div><div class="step-text"><h4>ई-मित्र पर आवेदन</h4><p>नजदीकी ई-मित्र पर जाएं और R.T.E. के तहत ऑनलाइन आवेदन करें।</p></div></div>
-                        <div class="arrow-down">⬇</div>
-                        <div class="step"><div class="step-num">3</div><div class="step-text"><h4>स्कूल का चयन (महत्वपूर्ण!)</h4><p>आवेदन में स्कूल वरीयता (Preference) में सबसे पहले चुनें:</p><div class="highlight-school">★    धनकोली विकास एवं शिक्षण संस्थान, धनकोली ★</div></div></div>
-                        <div class="arrow-down">⬇</div>
-                        <div class="step"><div class="step-num">4</div><div class="step-text"><h4>संपर्क करें</h4><p>फॉर्म भरने के बाद स्कूल में संपर्क करें।</p></div></div>
+                    <div class="coin-face coin-back">
+                        <div class="coin-back-code">GSSS</div>
+                        <div class="coin-back-sub">DHANKOLI</div>
                     </div>
-                </div>
-
-                <div class="poster-footer">
-                    <div class="school-name-footer">गुरुकुल सीनियर सेकेंडरी स्कूल</div>
-                    <div class="contact-info"><i class="material-icons" style="font-size:14px;">call</i> 9772564359, 9887071127</div>
-                    <div class="contact-info"><i class="material-icons" style="font-size:14px;">location_on</i> भाड़ासर रोड़, धनकोली - 341516</div>
                 </div>
             </div>
         </div>
+        <div class="loader-brand-title" data-i18n="loaderTitle">GURUKUL SCHOOL DHANKOLI</div>
+        <div class="loader-brand-sub">
+            <i class="fas fa-shield-halved"></i>
+            <span data-i18n="loaderSub">OFFICIAL GALLERY • LOADING</span>
+        </div>
+        <div class="loader-progress-wrap">
+            <div class="loader-progress-bar"></div>
+        </div>
+    </div>
 
+    <!-- EDGE SWIPE FEEDBACK PILLS -->
+    <div id="swipeLeftPill" class="edge-swipe-pill left-edge">
+        <i class="fas fa-arrow-left"></i> <span data-i18n="swipePrevPage">About Us</span>
+    </div>
+    <div id="swipeRightPill" class="edge-swipe-pill right-edge">
+        <span data-i18n="swipeNextPage">Admission</span> <i class="fas fa-arrow-right"></i>
+    </div>
+
+    <!-- OFFICIAL HEADER WITH 3 LEADERSHIP PHOTOS -->
+    <div class="main-header">
+        <div class="header-inner">
+            <div class="header-brand">
+                <div class="logo-container">
+                    <img src="https://gsssdhankoli.github.io/Logo.png/logo.png"
+                         onerror="this.onerror=null; this.src='https://i.ibb.co/HTjCh8gd/1000100841.jpg';"
+                         alt="School Logo">
+                </div>
+                <div>
+                    <div class="school-title" data-i18n="schoolTitle">Gurukul School Dhankoli</div>
+                    <div class="school-subtitle" data-i18n="schoolSubtitle">Gurukul Senior Secondary School, Dhankoli (Maulasar)</div>
+                </div>
+            </div>
+
+            <!-- 3 Official Leadership Photos -->
+            <div class="officials-strip">
+                <div class="official-card">
+                    <img class="official-photo"
+                         src="https://drive.google.com/thumbnail?id=16vpSxkijxjvgVOM7FVXf471B9zLNhM4u&sz=w400"
+                         onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/16vpSxkijxjvgVOM7FVXf471B9zLNhM4u';"
+                         referrerpolicy="no-referrer"
+                         alt="Director R.C. Royal">
+                    <div class="official-role" data-i18n="roleDirector">Director</div>
+                    <div class="official-name">R.C. Royal</div>
+                </div>
+
+                <div class="official-card">
+                    <img class="official-photo"
+                         src="https://drive.google.com/thumbnail?id=1iiPxkyFOgkrNAG7Df-PdWU9Tc5_FHt-M&sz=w400"
+                         onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1iiPxkyFOgkrNAG7Df-PdWU9Tc5_FHt-M';"
+                         referrerpolicy="no-referrer"
+                         alt="Chairman H.S. Royal">
+                    <div class="official-role" data-i18n="roleChairman">Chairman</div>
+                    <div class="official-name">H.S. Royal</div>
+                </div>
+
+                <div class="official-card">
+                    <img class="official-photo"
+                         src="https://drive.google.com/thumbnail?id=1WvXCqd5jBZq9gBFc3cAozAn6R6X9TS8s&sz=w400"
+                         onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1WvXCqd5jBZq9gBFc3cAozAn6R6X9TS8s';"
+                         referrerpolicy="no-referrer"
+                         alt="Treasurer O.P. Royal">
+                    <div class="official-role" data-i18n="roleTreasurer">Treasurer</div>
+                    <div class="official-name">O.P. Royal</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MOBILE-FRIENDLY NAVBAR (NO HIDDEN OPTIONS) + HI/EN + 11 AUTO THEMES -->
+    <div class="navbar-wrapper">
+        <div class="navbar-row">
+            <div class="navbar" id="mainNavbar">
+                <a href="index.html" data-i18n="navHome">HOME</a>
+                <a href="about.html" data-i18n="navAbout">ABOUT US</a>
+                <a href="gallery.html" class="active" data-i18n="navGallery">GALLERY</a>
+                <a href="admission.html" data-i18n="navAdmission">ADMISSION</a>
+                <a href="contact.html" data-i18n="navContact">CONTACT</a>
+                <a href="https://gurukulreciptnoreply-sudo.github.io/Gurukul-app/" target="_blank" rel="noopener noreferrer" class="app-link" data-i18n="navApp">DOWNLOAD APP</a>
+            </div>
+            <button type="button" class="nav-scroll-hint" onclick="scrollNavRight()" aria-label="Scroll Menu">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+
+        <div class="nav-controls">
+            <button type="button" class="lang-switch-btn" id="langToggleBtn" onclick="toggleLanguage()" title="Switch Hindi / English">
+                <i class="fas fa-language"></i>
+                <span id="langSwitchLabel">English</span>
+                <span class="lang-pill-tag" id="langPillTag">हिन्दी</span>
+            </button>
+
+            <div class="custom-theme-dropdown">
+                <button type="button" class="theme-dropbtn" onclick="toggleThemeDropdown()">
+                    <span id="selectedThemeText">🟢 Default</span> <i class="fas fa-palette"></i>
+                </button>
+                <div class="theme-dropdown-content" id="themeDropdown">
+                    <a href="#" onclick="applyAndSaveTheme('default', '🟢 Default', event)">🟢 Default Theme</a>
+                    <a href="#" onclick="applyAndSaveTheme('dark', '🌙 Dark', event)">🌙 Dark Mode</a>
+                    <a href="#" onclick="applyAndSaveTheme('neon', '💫 Neon', event)">💫 Cyber Neon</a>
+                    <a href="#" onclick="applyAndSaveTheme('ocean', '🌊 Ocean', event)">🌊 Deep Ocean</a>
+                    <a href="#" onclick="applyAndSaveTheme('forest', '🌲 Forest', event)">🌲 Nature Forest</a>
+                    <a href="#" onclick="applyAndSaveTheme('sunset', '🌅 Sunset', event)">🌅 Sunset Glow</a>
+                    <a href="#" onclick="applyAndSaveTheme('royal', '👑 Royal', event)">👑 Royal Purple</a>
+                    <a href="#" onclick="applyAndSaveTheme('hacker', '💻 Matrix', event)">💻 Hacker Matrix</a>
+                    <a href="#" onclick="applyAndSaveTheme('rose', '🌹 Rose', event)">🌹 Rose Pink</a>
+                    <a href="#" onclick="applyAndSaveTheme('midnight', '🌃 Midnight', event)">🌃 Midnight City</a>
+                    <a href="#" onclick="applyAndSaveTheme('coffee', '☕ Coffee', event)">☕ Coffee Bean</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+
+        <!-- Swipe Hint Pill -->
+        <div class="swipe-banner">
+            <i class="fas fa-hand-pointer"></i>
+            <span data-i18n="swipeBannerText">स्क्रीन पर बाएँ / दाएँ स्वाइप करें: पिछला या अगला पेज खोलें</span>
+        </div>
+
+        <!-- Gallery Header & Category Filters -->
+        <div class="gallery-hero-card">
+            <div class="gallery-top-row">
+                <div>
+                    <span class="highlight-badge" data-i18n="galleryBadge">Official Campus Moments</span>
+                    <h2 class="page-heading" data-i18n="galleryHeading">📸 स्कूल की झलकियां</h2>
+                    <p class="page-subtext" data-i18n="gallerySub">फ़ोटो पर टैप करके फुल-स्क्रीन देखें और बाएँ/दाएँ स्वाइप करें।</p>
+                </div>
+                <button type="button" class="admin-open-btn" onclick="openAdminModal()">
+                    <i class="fas fa-cloud-arrow-up"></i>
+                    <span data-i18n="uploadBtn">Admin: फोटो अपलोड करें</span>
+                </button>
+            </div>
+
+            <div class="filter-bar" id="filterBar">
+                <button type="button" class="filter-pill active" onclick="setCategory('all', this)" data-i18n="catAll">सभी (All)</button>
+                <button type="button" class="filter-pill" onclick="setCategory('campus', this)" data-i18n="catCampus">कैंपस (Campus)</button>
+                <button type="button" class="filter-pill" onclick="setCategory('events', this)" data-i18n="catEvents">कार्यक्रम (Events)</button>
+                <button type="button" class="filter-pill" onclick="setCategory('sports', this)" data-i18n="catSports">खेल (Sports)</button>
+                <button type="button" class="filter-pill" onclick="setCategory('transport', this)" data-i18n="catTransport">बस सुविधा (Bus)</button>
+            </div>
+        </div>
+
+        <!-- Instant Dynamic Gallery Grid (No Stuck Loading!) -->
+        <div id="dynamic-gallery" class="gallery-grid"></div>
+
+        <!-- Bottom Prev / Next Page Navigation -->
+        <div class="page-nav-buttons">
+            <a href="about.html" class="nav-step-btn prev-btn">
+                <i class="fas fa-arrow-left"></i>
+                <span data-i18n="btnPrevPage">हमारे बारे में</span>
+            </a>
+            <a href="admission.html" class="nav-step-btn">
+                <span data-i18n="btnNextPage">प्रवेश (Admission)</span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- FULLSCREEN LIGHTBOX (SWIPE LEFT/RIGHT FOR NEXT/PREV PHOTO) -->
+    <div id="lightbox" onclick="handleLightboxBackdrop(event)">
+        <div class="lb-topbar">
+            <div class="lb-counter" id="lbCounter">1 / 1</div>
+            <button type="button" class="lb-close" onclick="closeLightbox()" aria-label="Close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="lb-stage">
+            <button type="button" class="lb-nav-btn lb-prev" onclick="stepLightbox(-1)" aria-label="Previous">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <img id="lb-img" src="" alt="Gallery Photo" referrerpolicy="no-referrer">
+            <button type="button" class="lb-nav-btn lb-next" onclick="stepLightbox(1)" aria-label="Next">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+        <div class="lb-caption" id="lbCaption"></div>
+        <div class="lb-swipe-tip" data-i18n="lbSwipeTip">⬅ अगली / पिछली फोटो के लिए स्वाइप करें ➔</div>
+    </div>
+
+    <!-- DIRECT PHOTO UPLOADER MODAL (ADMIN PANEL) -->
+    <div class="modal-backdrop" id="adminModal" onclick="handleModalBackdrop(event)">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3><i class="fas fa-camera-retro"></i> <span data-i18n="modalTitle">डायरेक्ट फोटो अपलोडर (Admin)</span></h3>
+                <button type="button" class="modal-close-btn" onclick="closeAdminModal()">✕</button>
+            </div>
+
+            <!-- PIN Lock Screen -->
+            <div id="pinGate">
+                <div class="helper-note" data-i18n="pinNote">
+                    केवल स्कूल एडमिन के लिए। फोटो सीधे वेबसाइट पर अपलोड करने के लिए एडमिन पिन दर्ज करें (डिफ़ॉल्ट पिन: 2026)।
+                </div>
+                <div class="form-group">
+                    <label class="form-label" data-i18n="pinLabel">Admin PIN</label>
+                    <input type="password" inputmode="numeric" id="adminPinInput" class="form-input" placeholder="Enter PIN (2026)">
+                </div>
+                <button type="button" class="action-btn" onclick="verifyAdminPin()" data-i18n="pinUnlockBtn">अनलॉक करें (Unlock)</button>
+                <div id="pinStatus" class="status-msg"></div>
+            </div>
+
+            <!-- Unlocked Upload Panel -->
+            <div id="adminPanel" style="display:none;">
+                <div class="upload-tabs">
+                    <button type="button" class="upload-tab-btn active" id="tabBtnGithub" onclick="switchUploadTab('github')" data-i18n="tabGithub">📤 फोन से लाइव अपलोड</button>
+                    <button type="button" class="upload-tab-btn" id="tabBtnLink" onclick="switchUploadTab('link')" data-i18n="tabLink">🔗 ड्राइव / लिंक जोड़ें</button>
+                </div>
+
+                <!-- GitHub Live Config (Auto-Detected from URL!) -->
+                <details id="ghConfigDetails" style="margin-bottom:14px; background:var(--soft-bg); padding:10px 12px; border-radius:10px; border:1px solid var(--border-color);">
+                    <summary style="cursor:pointer; font-size:13px; font-weight:800; color:var(--heading-color);" data-i18n="ghConfigSummary">
+                        ⚙️ GitHub Live Sync सेटिंग (एक बार सेट करें — सभी को फोटो दिखेंगी)
+                    </summary>
+                    <div style="margin-top:10px;">
+                        <div class="form-group">
+                            <label class="form-label">GitHub Username / Repo (e.g. username/repo)</label>
+                            <input type="text" id="ghRepoInput" class="form-input" placeholder="gsssdhankoli/gsssdhankoli.github.io">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Branch (usually main)</label>
+                            <input type="text" id="ghBranchInput" class="form-input" value="main">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">GitHub Personal Access Token (Contents: Read & Write)</label>
+                            <input type="password" id="ghTokenInput" class="form-input" placeholder="ghp_xxxxxxxxxxxx">
+                        </div>
+                        <button type="button" class="action-btn secondary" onclick="saveGitHubConfig()" data-i18n="saveConfigBtn">सेटिंग सेव करें</button>
+                    </div>
+                </details>
+
+                <!-- TAB 1: Direct Phone Gallery Upload -->
+                <div id="paneGithub">
+                    <div class="drop-zone" onclick="document.getElementById('filePicker').click()">
+                        <i class="fas fa-images"></i>
+                        <div style="font-size:14px; font-weight:800;" data-i18n="pickPhotoText">फोन गैलरी से फोटो चुनने के लिए यहाँ टैप करें</div>
+                        <div style="font-size:11.5px; opacity:0.8; margin-top:4px;" data-i18n="pickPhotoSub">एक साथ कई फोटो चुन सकते हैं • ऑटो-कम्प्रेस सपोर्ट</div>
+                        <input type="file" id="filePicker" accept="image/*" multiple style="display:none;" onchange="handleFileSelect(event)">
+                    </div>
+                    <div id="previewStrip" class="preview-strip"></div>
+
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="captionHiLabel">कैप्शन (हिन्दी में)</label>
+                        <input type="text" id="captionHiInput" class="form-input" placeholder="जैसे: वार्षिक उत्सव 2026 / स्मार्ट क्लासरूम">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="captionEnLabel">Caption (in English)</label>
+                        <input type="text" id="captionEnInput" class="form-input" placeholder="e.g. Annual Function 2026 / Smart Classroom">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="catSelectLabel">श्रेणी चुनें (Category)</label>
+                        <select id="categorySelect" class="form-select">
+                            <option value="campus">Campus / कैंपस</option>
+                            <option value="events">Events / कार्यक्रम</option>
+                            <option value="sports">Sports / खेल</option>
+                            <option value="transport">Bus / वाहन सुविधा</option>
+                        </select>
+                    </div>
+
+                    <button type="button" class="action-btn" id="btnUploadNow" onclick="uploadSelectedPhotos()">
+                        <i class="fas fa-upload"></i> <span data-i18n="uploadNowBtn">सीधे वेबसाइट पर अपलोड करें</span>
+                    </button>
+                </div>
+
+                <!-- TAB 2: Add via Google Drive / Direct Image URL -->
+                <div id="paneLink" style="display:none;">
+                    <div class="helper-note" data-i18n="linkNote">
+                        Google Drive फोटो लिंक (Anyone with the link) या कोई भी डायरेक्ट इमेज लिंक पेस्ट करें — सिस्टम अपने आप उसे चालू लिंक में बदल देगा।
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Photo / Google Drive Link</label>
+                        <input type="url" id="directUrlInput" class="form-input" placeholder="https://drive.google.com/file/d/.../view">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="captionHiLabel">कैप्शन (हिन्दी में)</label>
+                        <input type="text" id="linkCaptionHi" class="form-input" placeholder="जैसे: स्कूल प्रार्थना सभा">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="captionEnLabel">Caption (in English)</label>
+                        <input type="text" id="linkCaptionEn" class="form-input" placeholder="e.g. School Morning Assembly">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="catSelectLabel">श्रेणी चुनें (Category)</label>
+                        <select id="linkCategorySelect" class="form-select">
+                            <option value="campus">Campus / कैंपस</option>
+                            <option value="events">Events / कार्यक्रम</option>
+                            <option value="sports">Sports / खेल</option>
+                            <option value="transport">Bus / वाहन सुविधा</option>
+                        </select>
+                    </div>
+                    <button type="button" class="action-btn" onclick="addPhotoByLink()">
+                        <i class="fas fa-plus-circle"></i> <span data-i18n="addLinkBtn">फोटो जोड़ें और सेव करें</span>
+                    </button>
+                </div>
+
+                <div id="uploadStatus" class="status-msg"></div>
+
+                <!-- Manage / Delete Existing Photos -->
+                <div class="manage-list">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                        <strong style="font-size:14px;" data-i18n="manageTitle">मौजूदा फोटो मैनेज करें</strong>
+                        <button type="button" onclick="downloadGalleryJson()" style="background:var(--soft-bg); color:var(--text-color); border:1px solid var(--border-color); border-radius:8px; padding:5px 10px; font-size:11.5px; font-weight:800; cursor:pointer;">
+                            <i class="fas fa-download"></i> gallery-data.json
+                        </button>
+                    </div>
+                    <div id="managePhotoList"></div>
+                </div>
+            </div>
+        </div>
     </div>
 
     <footer>
-        <p>© 2026 Gurukul School Dhankoli</p>
-        <p style="opacity: 0.6; margin-top: 10px; font-size:11px;">Designed by Piyush Royal</p>
+        <p data-i18n="footerCopy">© 2026 Gurukul School Dhankoli | All Rights Reserved</p>
+        <p class="footer-sub" data-i18n="footerDev">Designed by Piyush Royal</p>
     </footer>
 
     <script>
-        // Google Sheet Script Logic
-        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby339sGl9mp1F3G3mzP_ZmfE9iB5Yj1y5XfA6SHO2dkPhB8cPcu3Ajj_H7grAON7sZxSQ/exec";
+        /* =========================================================
+           1. CONFIGURATION & STARTER PHOTOS (NEVER STUCK LOADING!)
+        ========================================================= */
+        const ADMIN_PIN = "2026"; // Aap apni pasand ka PIN yahan badal sakte hain
 
-        window.onload = function() {
-            setTimeout(function() {
-                document.getElementById('loader-overlay').style.opacity = '0';
-                setTimeout(function(){ 
-                    document.getElementById('loader-overlay').style.display = 'none';
-                }, 800);
-            }, 1000);
+        // Default Starter Photos (Jab tak nayi photos upload na hon, ye turant dikhengi)
+        const DEFAULT_PHOTOS = [
+            {
+                id: "starter-1",
+                src: "https://i.postimg.cc/zBgfQZcR/1764775527008.jpg",
+                captionHi: "गुरुकुल सीनियर सेकेंडरी स्कूल परिसर, धनकोली",
+                captionEn: "Gurukul Senior Secondary School Campus, Dhankoli",
+                category: "campus"
+            },
+            {
+                id: "starter-2",
+                src: "https://i.ibb.co/kgx2W4sR/Screenshot-20251225-151046-Canva.jpg",
+                captionHi: "सुरक्षित एवं GPS युक्त स्कूल बस सुविधा",
+                captionEn: "Safe & GPS-Enabled School Bus Transport",
+                category: "transport"
+            }
+        ];
 
-            fetch(SCRIPT_URL + "?type=gallery")
-            .then(response => response.json())
-            .then(data => {
-                const galleryContainer = document.getElementById("dynamic-gallery");
-                if (data.photos && data.photos.length > 0) {
-                    galleryContainer.innerHTML = "";
-                    data.photos.forEach(photo => {
-                        const item = document.createElement("div");
-                        item.className = "gallery-item";
-                        item.innerHTML = `
-                            <img src="${photo.link}" alt="${photo.text}">
-                            <div class="img-caption">${photo.text}</div>
-                        `;
-                        galleryContainer.appendChild(item);
-                    });
-                } else {
-                    galleryContainer.innerHTML = "<div class='loading-msg'>No photos found in Sheet.<br>Please add links in 'Gallery' tab.</div>";
-                }
-            })
-            .catch(error => {
-                document.getElementById("dynamic-gallery").innerHTML = "<div class='loading-msg'>Error loading photos.</div>";
-            });
+        let allPhotos = [];
+        let filteredPhotos = [];
+        let activeCategory = "all";
+        let currentLightboxIndex = 0;
+        let selectedFiles = [];
+
+        /* =========================================================
+           2. 11 AUTO-CHANGING THEMES (SYNCED WITH HOME & ABOUT)
+        ========================================================= */
+        const themes = {
+            'default':  { bg: '#f1f5f9', text: '#0f172a', textSoft: '#1e293b', card: '#ffffff', softBg: '#f8fafc', quoteBg: '#fef9c3', quoteBorder: '#eab308', badgeBg: '#dbeafe', badgeText: '#1e3a8a', nav: '#111827', header: 'linear-gradient(-45deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3)', btnGrad: 'linear-gradient(45deg, #1e3a8a, #9333ea)', btnText: '#ffffff', btnShadow: 'rgba(30, 58, 138, 0.35)', borderCol: '#cbd5e1', noticeAccent: '#e11d48', headingCol: '#0f172a', iconCol: '#16a34a' },
+            'dark':     { bg: '#0b0f19', text: '#f8fafc', textSoft: '#e2e8f0', card: '#161e2e', softBg: '#1e293b', quoteBg: '#1e293b', quoteBorder: '#38bdf8', badgeBg: '#1e3a8a', badgeText: '#e0f2fe', nav: '#020617', header: 'linear-gradient(-45deg, #0f172a, #1e293b, #0f172a)', btnGrad: 'linear-gradient(45deg, #2563eb, #10b981)', btnText: '#ffffff', btnShadow: 'rgba(37, 99, 235, 0.35)', borderCol: '#334155', noticeAccent: '#10b981', headingCol: '#38bdf8', iconCol: '#34d399' },
+            'neon':     { bg: '#090b10', text: '#e0ffff', textSoft: '#a5f3fc', card: '#131b26', softBg: '#1b2636', quoteBg: '#162032', quoteBorder: '#00f3ff', badgeBg: '#3b0764', badgeText: '#f0abfc', nav: '#000000', header: 'linear-gradient(-45deg, #ff007f, #7928ca, #00f3ff)', btnGrad: 'linear-gradient(45deg, #ff007f, #00f3ff)', btnText: '#ffffff', btnShadow: 'rgba(255, 0, 127, 0.45)', borderCol: '#ff007f', noticeAccent: '#ff007f', headingCol: '#00f3ff', iconCol: '#ff007f' },
+            'ocean':    { bg: '#e0f2f1', text: '#00251f', textSoft: '#003d33', card: '#ffffff', softBg: '#f0fdfa', quoteBg: '#ccfbf1', quoteBorder: '#0d9488', badgeBg: '#ccfbf1', badgeText: '#004d40', nav: '#004d40', header: 'linear-gradient(45deg, #004d40, #00897b, #4db6ac)', btnGrad: 'linear-gradient(45deg, #00695c, #0d9488)', btnText: '#ffffff', btnShadow: 'rgba(0,105,92,0.38)', borderCol: '#99f6e4', noticeAccent: '#00796b', headingCol: '#003d33', iconCol: '#00796b' },
+            'forest':   { bg: '#ecfdf5', text: '#14330a', textSoft: '#1e4610', card: '#ffffff', softBg: '#f0fdf4', quoteBg: '#dcfce7', quoteBorder: '#16a34a', badgeBg: '#dcfce7', badgeText: '#14532d', nav: '#14532d', header: 'linear-gradient(45deg, #1b5e20, #4caf50, #81c784)', btnGrad: 'linear-gradient(45deg, #166534, #22c55e)', btnText: '#ffffff', btnShadow: 'rgba(22,101,52,0.38)', borderCol: '#bbf7d0', noticeAccent: '#15803d', headingCol: '#14532d', iconCol: '#16a34a' },
+            'sunset':   { bg: '#fff7ed', text: '#431407', textSoft: '#7c2d12', card: '#ffffff', softBg: '#ffedd5', quoteBg: '#fed7aa', quoteBorder: '#ea580c', badgeBg: '#ffedd5', badgeText: '#9a3412', nav: '#9a3412', header: 'linear-gradient(45deg, #bf360c, #ff5722, #ffb74d)', btnGrad: 'linear-gradient(45deg, #c2410c, #f97316)', btnText: '#ffffff', btnShadow: 'rgba(194,65,12,0.38)', borderCol: '#fdba74', noticeAccent: '#ea580c', headingCol: '#7c2d12', iconCol: '#ea580c' },
+            'royal':    { bg: '#f5f3ff', text: '#2e1065', textSoft: '#3b0764', card: '#ffffff', softBg: '#f3e8ff', quoteBg: '#ede9fe', quoteBorder: '#7c3aed', badgeBg: '#ede9fe', badgeText: '#4c1d95', nav: '#2e1065', header: 'linear-gradient(45deg, #4a148c, #7b1fa2, #ce93d8)', btnGrad: 'linear-gradient(45deg, #5b21b6, #9333ea)', btnText: '#ffffff', btnShadow: 'rgba(91,33,182,0.38)', borderCol: '#d8b4fe', noticeAccent: '#7c3aed', headingCol: '#3b0764', iconCol: '#7c3aed' },
+            'hacker':   { bg: '#000000', text: '#4ade80', textSoft: '#86efac', card: '#0a0f0a', softBg: '#0f1c0f', quoteBg: '#071a07', quoteBorder: '#22c55e', badgeBg: '#052e16', badgeText: '#4ade80', nav: '#021a02', header: 'linear-gradient(45deg, #001100, #003300, #001100)', btnGrad: 'linear-gradient(45deg, #15803d, #22c55e)', btnText: '#000000', btnShadow: 'rgba(34,197,94,0.4)', borderCol: '#16a34a', noticeAccent: '#22c55e', headingCol: '#4ade80', iconCol: '#22c55e' },
+            'rose':     { bg: '#fff1f2', text: '#4c0519', textSoft: '#881337', card: '#ffffff', softBg: '#ffe4e6', quoteBg: '#ffe4e6', quoteBorder: '#e11d48', badgeBg: '#ffe4e6', badgeText: '#881337', nav: '#881337', header: 'linear-gradient(45deg, #880e4f, #d81b60, #f48fb1)', btnGrad: 'linear-gradient(45deg, #9f1239, #e11d48)', btnText: '#ffffff', btnShadow: 'rgba(159,18,57,0.38)', borderCol: '#fda4af', noticeAccent: '#e11d48', headingCol: '#881337', iconCol: '#e11d48' },
+            'midnight': { bg: '#111827', text: '#f8fafc', textSoft: '#e2e8f0', card: '#1e293b', softBg: '#0f172a', quoteBg: '#0f172a', quoteBorder: '#f43f5e', badgeBg: '#4c0519', badgeText: '#fda4af', nav: '#0f172a', header: 'linear-gradient(45deg, #0f3460, #16213e, #1a1a2e)', btnGrad: 'linear-gradient(45deg, #0f3460, #e94560)', btnText: '#ffffff', btnShadow: 'rgba(233,69,96,0.4)', borderCol: '#334155', noticeAccent: '#f43f5e', headingCol: '#fb7185', iconCol: '#f43f5e' },
+            'coffee':   { bg: '#f5efe6', text: '#26140c', textSoft: '#3e2723', card: '#ffffff', softBg: '#f3ece4', quoteBg: '#e7d8c9', quoteBorder: '#795548', badgeBg: '#e7d8c9', badgeText: '#3e2723', nav: '#3e2723', header: 'linear-gradient(45deg, #3e2723, #5d4037, #bcaaa4)', btnGrad: 'linear-gradient(45deg, #4e342e, #8d6e63)', btnText: '#ffffff', btnShadow: 'rgba(78,52,46,0.38)', borderCol: '#d7ccc8', noticeAccent: '#6d4c41', headingCol: '#3e2723', iconCol: '#6d4c41' }
         };
-    </script>
 
+        const themeOrder = [
+            { key: 'default',  name: '🟢 Default' },
+            { key: 'dark',     name: '🌙 Dark' },
+            { key: 'neon',     name: '💫 Neon' },
+            { key: 'ocean',    name: '🌊 Ocean' },
+            { key: 'forest',   name: '🌲 Forest' },
+            { key: 'sunset',   name: '🌅 Sunset' },
+            { key: 'royal',    name: '👑 Royal' },
+            { key: 'hacker',   name: '💻 Matrix' },
+            { key: 'rose',     name: '🌹 Rose' },
+            { key: 'midnight', name: '🌃 Midnight' },
+            { key: 'coffee',   name: '☕ Coffee' }
+        ];
+
+        let currentThemeIndex = 0;
+        let autoThemeTimer = null;
+
+        function toggleThemeDropdown() {
+            document.getElementById("themeDropdown").classList.toggle("show");
+        }
+
+        document.addEventListener("click", function(event) {
+            if (!event.target.matches('.theme-dropbtn') && !event.target.closest('.theme-dropbtn')) {
+                const dropdowns = document.getElementsByClassName("theme-dropdown-content");
+                for (let i = 0; i < dropdowns.length; i++) {
+                    dropdowns[i].classList.remove('show');
+                }
+            }
+        });
+
+        function applyThemeByIndex(index) {
+            currentThemeIndex = index % themeOrder.length;
+            const item = themeOrder[currentThemeIndex];
+            const labelEl = document.getElementById('selectedThemeText');
+            if (labelEl) labelEl.innerText = item.name;
+            changeTheme(item.key);
+            localStorage.setItem("gkWebThemeName", item.name);
+            localStorage.setItem("gkWebThemeIndex", currentThemeIndex);
+        }
+
+        function startAutoThemeCycle() {
+            if (autoThemeTimer) clearInterval(autoThemeTimer);
+            autoThemeTimer = setInterval(() => {
+                applyThemeByIndex(currentThemeIndex + 1);
+            }, 4000);
+        }
+
+        function applyAndSaveTheme(themeKey, themeName, event) {
+            if (event) event.preventDefault();
+            const foundIndex = themeOrder.findIndex(t => t.key === themeKey);
+            if (foundIndex !== -1) {
+                applyThemeByIndex(foundIndex);
+            } else {
+                document.getElementById('selectedThemeText').innerText = themeName;
+                changeTheme(themeKey);
+                localStorage.setItem("gkWebThemeName", themeName);
+            }
+            document.getElementById("themeDropdown").classList.remove("show");
+            startAutoThemeCycle();
+        }
+
+        function changeTheme(selected) {
+            const t = themes[selected] || themes['default'];
+            const root = document.documentElement.style;
+            root.setProperty('--bg-color', t.bg);
+            root.setProperty('--text-color', t.text);
+            root.setProperty('--text-soft', t.textSoft);
+            root.setProperty('--card-bg', t.card);
+            root.setProperty('--soft-bg', t.softBg);
+            root.setProperty('--quote-bg', t.quoteBg);
+            root.setProperty('--quote-border', t.quoteBorder);
+            root.setProperty('--badge-bg', t.badgeBg);
+            root.setProperty('--badge-text', t.badgeText);
+            root.setProperty('--nav-bg', t.nav);
+            root.setProperty('--header-bg', t.header);
+            root.setProperty('--btn-grad', t.btnGrad);
+            root.setProperty('--btn-text', t.btnText);
+            root.setProperty('--btn-shadow', t.btnShadow);
+            root.setProperty('--border-color', t.borderCol);
+            root.setProperty('--notice-accent', t.noticeAccent);
+            root.setProperty('--heading-color', t.headingCol);
+            root.setProperty('--icon-color', t.iconCol);
+            localStorage.setItem("gkWebTheme", selected);
+        }
+
+        function initAutoThemes() {
+            const savedIndex = parseInt(localStorage.getItem("gkWebThemeIndex"), 10);
+            if (isNaN(savedIndex)) {
+                currentThemeIndex = 0;
+            } else {
+                currentThemeIndex = (savedIndex + 1) % themeOrder.length;
+            }
+            applyThemeByIndex(currentThemeIndex);
+            startAutoThemeCycle();
+        }
+
+        function scrollNavRight() {
+            const nav = document.getElementById("mainNavbar");
+            if (nav) nav.scrollBy({ left: 160, behavior: "smooth" });
+        }
+
+        /* =========================================================
+           3. HINDI / ENGLISH COMPLETE SWITCHER
+        ========================================================= */
+        const translations = {
+            hi: {
+                pageTitle: "गैलरी - गुरुकुल स्कूल धनकोली",
+                loaderTitle: "गुरुकुल स्कूल धनकोली",
+                loaderSub: "ऑफिशियल गैलरी • लोड हो रहा है",
+                schoolTitle: "गुरुकुल स्कूल धनकोली",
+                schoolSubtitle: "गुरुकुल सीनियर सेकेंडरी स्कूल, धनकोली (मौलासर)",
+                roleDirector: "निदेशक (Director)",
+                roleChairman: "अध्यक्ष (Chairman)",
+                roleTreasurer: "कोषाध्यक्ष (Treasurer)",
+                navHome: "होम",
+                navAbout: "हमारे बारे में",
+                navGallery: "गैलरी",
+                navAdmission: "प्रवेश",
+                navContact: "संपर्क",
+                navApp: "ऐप डाउनलोड",
+                swipeBannerText: "स्क्रीन पर बाएँ / दाएँ स्वाइप करें: पिछला या अगला पेज खोलें",
+                swipePrevPage: "हमारे बारे में",
+                swipeNextPage: "प्रवेश (Admission)",
+                galleryBadge: "ऑफिशियल स्कूल गैलरी",
+                galleryHeading: "📸 स्कूल की झलकियां",
+                gallerySub: "फ़ोटो पर टैप करके फुल-स्क्रीन देखें और बाएँ/दाएँ स्वाइप करें।",
+                uploadBtn: "Admin: फोटो अपलोड करें",
+                catAll: "सभी (All)",
+                catCampus: "कैंपस (Campus)",
+                catEvents: "कार्यक्रम (Events)",
+                catSports: "खेल (Sports)",
+                catTransport: "बस सुविधा (Bus)",
+                btnPrevPage: "हमारे बारे में",
+                btnNextPage: "प्रवेश (Admission)",
+                lbSwipeTip: "⬅ अगली / पिछली फोटो के लिए स्वाइप करें ➔",
+                modalTitle: "डायरेक्ट फोटो अपलोडर (Admin)",
+                pinNote: "केवल स्कूल एडमिन के लिए। फोटो सीधे वेबसाइट पर अपलोड करने के लिए एडमिन पिन दर्ज करें (डिफ़ॉल्ट पिन: 2026)।",
+                pinLabel: "एडमिन पिन (Admin PIN)",
+                pinUnlockBtn: "अनलॉक करें (Unlock)",
+                tabGithub: "📤 फोन से लाइव अपलोड",
+                tabLink: "🔗 ड्राइव / लिंक जोड़ें",
+                ghConfigSummary: "⚙️ GitHub Live Sync सेटिंग (एक बार सेट करें — सभी को फोटो दिखेंगी)",
+                saveConfigBtn: "सेटिंग सेव करें",
+                pickPhotoText: "फोन गैलरी से फोटो चुनने के लिए यहाँ टैप करें",
+                pickPhotoSub: "एक साथ कई फोटो चुन सकते हैं • ऑटो-कम्प्रेस सपोर्ट",
+                captionHiLabel: "कैप्शन (हिन्दी में)",
+                captionEnLabel: "Caption (English में)",
+                catSelectLabel: "श्रेणी चुनें (Category)",
+                uploadNowBtn: "सीधे वेबसाइट पर अपलोड करें",
+                linkNote: "Google Drive फोटो लिंक (Anyone with the link) या कोई भी डायरेक्ट इमेज लिंक पेस्ट करें — सिस्टम अपने आप उसे चालू लिंक में बदल देगा।",
+                addLinkBtn: "फोटो जोड़ें और सेव करें",
+                manageTitle: "मौजूदा फोटो मैनेज करें",
+                emptyCategory: "इस श्रेणी में अभी कोई फोटो नहीं है।",
+                footerCopy: "© 2026 गुरुकुल स्कूल धनकोली | सर्वाधिकार सुरक्षित",
+                footerDev: "डिज़ाइन: पीयूष रॉयल (Piyush Royal)",
+                switchBtnLabel: "English",
+                pillTag: "हिन्दी"
+            },
+            en: {
+                pageTitle: "Gallery - Gurukul School Dhankoli",
+                loaderTitle: "GURUKUL SCHOOL DHANKOLI",
+                loaderSub: "OFFICIAL GALLERY • LOADING",
+                schoolTitle: "Gurukul School Dhankoli",
+                schoolSubtitle: "Gurukul Senior Secondary School, Dhankoli (Maulasar)",
+                roleDirector: "Director",
+                roleChairman: "Chairman",
+                roleTreasurer: "Treasurer",
+                navHome: "HOME",
+                navAbout: "ABOUT US",
+                navGallery: "GALLERY",
+                navAdmission: "ADMISSION",
+                navContact: "CONTACT",
+                navApp: "DOWNLOAD APP",
+                swipeBannerText: "Swipe Left / Right on screen to open Next or Previous Page",
+                swipePrevPage: "About Us",
+                swipeNextPage: "Admission",
+                galleryBadge: "Official Campus Moments",
+                galleryHeading: "📸 School Photo Gallery",
+                gallerySub: "Tap any photo for full-screen view and swipe left or right.",
+                uploadBtn: "Admin: Upload Photos",
+                catAll: "All Photos",
+                catCampus: "Campus",
+                catEvents: "Events",
+                catSports: "Sports",
+                catTransport: "Transport",
+                btnPrevPage: "About Us",
+                btnNextPage: "Admission",
+                lbSwipeTip: "⬅ Swipe Left or Right for Next / Previous Photo ➔",
+                modalTitle: "Direct Photo Uploader (Admin)",
+                pinNote: "For School Admin only. Enter Admin PIN to upload photos directly to the website (Default PIN: 2026).",
+                pinLabel: "Admin PIN",
+                pinUnlockBtn: "Unlock Panel",
+                tabGithub: "📤 Upload from Phone",
+                tabLink: "🔗 Add Drive / Link",
+                ghConfigSummary: "⚙️ GitHub Live Sync Setup (One-time — makes photos live for everyone)",
+                saveConfigBtn: "Save Settings",
+                pickPhotoText: "Tap here to pick photos from Phone Gallery",
+                pickPhotoSub: "Select multiple photos • Auto-compressed for fast loading",
+                captionHiLabel: "Caption (Hindi)",
+                captionEnLabel: "Caption (English)",
+                catSelectLabel: "Select Category",
+                uploadNowBtn: "Upload Live to Website",
+                linkNote: "Paste any Google Drive share link (Anyone with the link) or direct image URL — it auto-converts to a working gallery image.",
+                addLinkBtn: "Add & Save Photo",
+                manageTitle: "Manage Existing Photos",
+                emptyCategory: "No photos in this category yet.",
+                footerCopy: "© 2026 Gurukul School Dhankoli | All Rights Reserved",
+                footerDev: "Designed by Piyush Royal",
+                switchBtnLabel: "हिन्दी",
+                pillTag: "EN"
+            }
+        };
+
+        let currentLang = localStorage.getItem("gkWebLang") || "hi";
+
+        function applyLanguage(lang) {
+            currentLang = (lang === "en") ? "en" : "hi";
+            const dict = translations[currentLang];
+            document.documentElement.lang = currentLang;
+            document.title = dict.pageTitle;
+
+            document.querySelectorAll("[data-i18n]").forEach(el => {
+                const key = el.getAttribute("data-i18n");
+                if (dict[key]) el.textContent = dict[key];
+            });
+
+            const btnLabel = document.getElementById("langSwitchLabel");
+            const pillTag = document.getElementById("langPillTag");
+            if (btnLabel) btnLabel.textContent = dict.switchBtnLabel;
+            if (pillTag) pillTag.textContent = dict.pillTag;
+
+            localStorage.setItem("gkWebLang", currentLang);
+            renderGallery();
+        }
+
+        function toggleLanguage() {
+            applyLanguage(currentLang === "hi" ? "en" : "hi");
+        }
+
+        /* =========================================================
+           4. SMART DIRECT GALLERY LOADER (NO GOOGLE SHEETS STUCK!)
+        ========================================================= */
+        function normalizeImageUrl(url) {
+            if (!url) return "";
+            const trimmed = url.trim();
+            // Convert Google Drive /file/d/ID/view or open?id=ID links automatically
+            const driveMatch = trimmed.match(/\/d\/([a-zA-Z0-9_-]{10,})/) || trimmed.match(/[?&]id=([a-zA-Z0-9_-]{10,})/);
+            if (trimmed.includes("drive.google.com") && driveMatch) {
+                return `https://drive.google.com/thumbnail?id=${driveMatch[1]}&sz=w1000`;
+            }
+            return trimmed;
+        }
+
+        function getLocalPhotos() {
+            try {
+                const raw = localStorage.getItem("gkLocalGalleryPhotos");
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveLocalPhotos(list) {
+            try {
+                localStorage.setItem("gkLocalGalleryPhotos", JSON.stringify(list));
+            } catch (e) {
+                console.warn("Local cache limit reached.");
+            }
+        }
+
+        async function loadGalleryPhotos() {
+            let livePhotos = [];
+            try {
+                // Fast direct JSON from same GitHub Pages repo (Zero CORS, Zero GAS delay!)
+                const res = await fetch("./gallery-data.json?v=" + Date.now(), { cache: "no-store" });
+                if (res.ok) {
+                    const data = await res.json();
+                    if (Array.isArray(data)) livePhotos = data;
+                }
+            } catch (e) {
+                // gallery-data.json not uploaded yet — seamlessly use local + starter photos
+            }
+
+            const localPhotos = getLocalPhotos();
+            const map = new Map();
+            [...livePhotos, ...localPhotos, ...DEFAULT_PHOTOS].forEach(p => {
+                if (p && p.src && !map.has(p.id || p.src)) {
+                    map.set(p.id || p.src, p);
+                }
+            });
+
+            allPhotos = Array.from(map.values());
+            renderGallery();
+            renderManageList();
+        }
+
+        function getCategoryLabel(cat) {
+            const labels = {
+                campus: currentLang === "hi" ? "कैंपस" : "Campus",
+                events: currentLang === "hi" ? "कार्यक्रम" : "Events",
+                sports: currentLang === "hi" ? "खेल" : "Sports",
+                transport: currentLang === "hi" ? "बस सुविधा" : "Transport"
+            };
+            return labels[cat] || (currentLang === "hi" ? "स्कूल" : "School");
+        }
+
+        function setCategory(cat, btn) {
+            activeCategory = cat;
+            document.querySelectorAll(".filter-pill").forEach(b => b.classList.remove("active"));
+            if (btn) btn.classList.add("active");
+            renderGallery();
+        }
+
+        function renderGallery() {
+            const container = document.getElementById("dynamic-gallery");
+            if (!container) return;
+
+            filteredPhotos = (activeCategory === "all")
+                ? allPhotos
+                : allPhotos.filter(p => (p.category || "campus") === activeCategory);
+
+            if (filteredPhotos.length === 0) {
+                container.innerHTML = `<div class="empty-state">${translations[currentLang].emptyCategory}</div>`;
+                return;
+            }
+
+            container.innerHTML = "";
+            filteredPhotos.forEach((photo, idx) => {
+                const caption = (currentLang === "hi")
+                    ? (photo.captionHi || photo.captionEn || "गुरुकुल स्कूल धनकोली")
+                    : (photo.captionEn || photo.captionHi || "Gurukul School Dhankoli");
+
+                const card = document.createElement("div");
+                card.className = "gallery-item";
+                card.onclick = () => openLightbox(idx);
+                card.innerHTML = `
+                    <img src="${normalizeImageUrl(photo.src)}" alt="${caption.replace(/"/g, '&quot;')}" loading="lazy" referrerpolicy="no-referrer">
+                    <span class="item-cat-tag">${getCategoryLabel(photo.category)}</span>
+                    <span class="item-zoom-icon"><i class="fas fa-expand"></i></span>
+                    <div class="img-caption">${caption}</div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        /* =========================================================
+           5. FULLSCREEN LIGHTBOX + LEFT/RIGHT SWIPE NAVIGATION
+        ========================================================= */
+        function openLightbox(index) {
+            if (!filteredPhotos.length) return;
+            currentLightboxIndex = index;
+            updateLightboxContent();
+            document.getElementById("lightbox").classList.add("open");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeLightbox() {
+            document.getElementById("lightbox").classList.remove("open");
+            document.body.style.overflow = "";
+        }
+
+        function handleLightboxBackdrop(e) {
+            if (e.target.id === "lightbox") closeLightbox();
+        }
+
+        function stepLightbox(dir) {
+            if (!filteredPhotos.length) return;
+            currentLightboxIndex = (currentLightboxIndex + dir + filteredPhotos.length) % filteredPhotos.length;
+            updateLightboxContent();
+        }
+
+        function updateLightboxContent() {
+            const p = filteredPhotos[currentLightboxIndex];
+            if (!p) return;
+            const caption = (currentLang === "hi")
+                ? (p.captionHi || p.captionEn || "")
+                : (p.captionEn || p.captionHi || "");
+            document.getElementById("lb-img").src = normalizeImageUrl(p.src);
+            document.getElementById("lbCaption").textContent = caption;
+            document.getElementById("lbCounter").textContent = `${currentLightboxIndex + 1} / ${filteredPhotos.length}`;
+        }
+
+        document.addEventListener("keydown", (e) => {
+            const lbOpen = document.getElementById("lightbox").classList.contains("open");
+            if (!lbOpen) return;
+            if (e.key === "ArrowRight") stepLightbox(1);
+            if (e.key === "ArrowLeft") stepLightbox(-1);
+            if (e.key === "Escape") closeLightbox();
+        });
+
+        /* =========================================================
+           6. FULL-SCREEN LEFT / RIGHT TOUCH SWIPE
+              - In Lightbox: Next / Previous Photo
+              - On Page: Left Swipe -> Admission | Right Swipe -> About Us
+        ========================================================= */
+        let touchStartX = 0;
+        let touchStartY = 0;
+        let touchValidForPageSwipe = false;
+
+        const leftPill = document.getElementById("swipeLeftPill");
+        const rightPill = document.getElementById("swipeRightPill");
+
+        document.addEventListener("touchstart", (e) => {
+            if (e.touches.length !== 1) return;
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+
+            const modalOpen = document.getElementById("adminModal").classList.contains("open");
+            const lbOpen = document.getElementById("lightbox").classList.contains("open");
+            const insideScrollable = e.target.closest(".navbar, .filter-bar, .officials-strip, input, select, textarea");
+
+            touchValidForPageSwipe = !modalOpen && !lbOpen && !insideScrollable;
+        }, { passive: true });
+
+        document.addEventListener("touchmove", (e) => {
+            if (!touchValidForPageSwipe || e.touches.length !== 1) return;
+            const dx = e.touches[0].clientX - touchStartX;
+            const dy = e.touches[0].clientY - touchStartY;
+
+            if (Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+                if (dx > 0) {
+                    leftPill.classList.add("visible");
+                    rightPill.classList.remove("visible");
+                } else {
+                    rightPill.classList.add("visible");
+                    leftPill.classList.remove("visible");
+                }
+            } else {
+                leftPill.classList.remove("visible");
+                rightPill.classList.remove("visible");
+            }
+        }, { passive: true });
+
+        document.addEventListener("touchend", (e) => {
+            leftPill.classList.remove("visible");
+            rightPill.classList.remove("visible");
+            if (!e.changedTouches || e.changedTouches.length === 0) return;
+
+            const dx = e.changedTouches[0].clientX - touchStartX;
+            const dy = e.changedTouches[0].clientY - touchStartY;
+
+            const lbOpen = document.getElementById("lightbox").classList.contains("open");
+            if (lbOpen) {
+                if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+                    stepLightbox(dx < 0 ? 1 : -1);
+                }
+                return;
+            }
+
+            if (touchValidForPageSwipe && Math.abs(dx) >= 85 && Math.abs(dx) > Math.abs(dy) * 1.45) {
+                if (dx < 0) {
+                    // Swipe Left -> Next Page (Admission)
+                    window.location.href = "admission.html";
+                } else {
+                    // Swipe Right -> Previous Page (About Us)
+                    window.location.href = "about.html";
+                }
+            }
+            touchValidForPageSwipe = false;
+        }, { passive: true });
+
+        /* =========================================================
+           7. DIRECT PHONE PHOTO UPLOADER (GITHUB LIVE SYNC + LOCAL)
+        ========================================================= */
+        function detectGitHubRepo() {
+            const host = window.location.hostname;
+            if (host.endsWith(".github.io")) {
+                const owner = host.replace(".github.io", "");
+                const pathParts = window.location.pathname.split("/").filter(Boolean);
+                const repo = (pathParts.length > 1) ? pathParts[0] : `${owner}.github.io`;
+                return `${owner}/${repo}`;
+            }
+            return "";
+        }
+
+        function loadGitHubConfig() {
+            const savedRepo = localStorage.getItem("gkGhRepo") || detectGitHubRepo();
+            const savedBranch = localStorage.getItem("gkGhBranch") || "main";
+            const savedToken = localStorage.getItem("gkGhToken") || "";
+            document.getElementById("ghRepoInput").value = savedRepo;
+            document.getElementById("ghBranchInput").value = savedBranch;
+            document.getElementById("ghTokenInput").value = savedToken;
+            if (!savedToken) {
+                document.getElementById("ghConfigDetails").open = true;
+            }
+        }
+
+        function saveGitHubConfig() {
+            const repo = document.getElementById("ghRepoInput").value.trim();
+            const branch = document.getElementById("ghBranchInput").value.trim() || "main";
+            const token = document.getElementById("ghTokenInput").value.trim();
+            localStorage.setItem("gkGhRepo", repo);
+            localStorage.setItem("gkGhBranch", branch);
+            localStorage.setItem("gkGhToken", token);
+            showStatus("uploadStatus", "ok", currentLang === "hi"
+                ? "✅ GitHub सेटिंग सेव हो गई! अब आप सीधे फोन से लाइव फोटो अपलोड कर सकते हैं।"
+                : "✅ GitHub settings saved! You can now upload photos live directly from your phone.");
+            document.getElementById("ghConfigDetails").open = false;
+        }
+
+        function openAdminModal() {
+            document.getElementById("adminModal").classList.add("open");
+            document.body.style.overflow = "hidden";
+            loadGitHubConfig();
+            renderManageList();
+        }
+
+        function closeAdminModal() {
+            document.getElementById("adminModal").classList.remove("open");
+            document.body.style.overflow = "";
+        }
+
+        function handleModalBackdrop(e) {
+            if (e.target.id === "adminModal") closeAdminModal();
+        }
+
+        function verifyAdminPin() {
+            const val = document.getElementById("adminPinInput").value.trim();
+            if (val === ADMIN_PIN) {
+                document.getElementById("pinGate").style.display = "none";
+                document.getElementById("adminPanel").style.display = "block";
+                renderManageList();
+            } else {
+                showStatus("pinStatus", "err", currentLang === "hi" ? "❌ गलत पिन! कृपया सही एडमिन पिन डालें।" : "❌ Wrong PIN! Please enter valid Admin PIN.");
+            }
+        }
+
+        function switchUploadTab(tab) {
+            document.getElementById("paneGithub").style.display = (tab === "github") ? "block" : "none";
+            document.getElementById("paneLink").style.display = (tab === "link") ? "block" : "none";
+            document.getElementById("tabBtnGithub").classList.toggle("active", tab === "github");
+            document.getElementById("tabBtnLink").classList.toggle("active", tab === "link");
+        }
+
+        function showStatus(id, type, msg) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.className = `status-msg ${type}`;
+            el.textContent = msg;
+        }
+
+        function handleFileSelect(event) {
+            selectedFiles = Array.from(event.target.files || []);
+            const strip = document.getElementById("previewStrip");
+            strip.innerHTML = "";
+            selectedFiles.forEach(file => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = document.createElement("img");
+                    img.src = e.target.result;
+                    img.className = "preview-thumb";
+                    strip.appendChild(img);
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // Compress Phone Image neatly before upload (Max 1280px, JPEG 82%)
+        function compressImage(file, maxSize = 1280, quality = 0.82) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = reject;
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onerror = reject;
+                    img.onload = () => {
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > maxSize || h > maxSize) {
+                            if (w > h) { h = Math.round(h * maxSize / w); w = maxSize; }
+                            else { w = Math.round(w * maxSize / h); h = maxSize; }
+                        }
+                        const canvas = document.createElement("canvas");
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext("2d");
+                        ctx.drawImage(img, 0, 0, w, h);
+                        const dataUrl = canvas.toDataURL("image/jpeg", quality);
+                        resolve(dataUrl);
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function githubApiRequest(repo, path, token, method = "GET", body = null) {
+            const headers = {
+                "Authorization": `Bearer ${token}`,
+                "Accept": "application/vnd.github+json"
+            };
+            if (body) headers["Content-Type"] = "application/json";
+            const res = await fetch(`https://api.github.com/repos/${repo}/contents/${path}`, {
+                method,
+                headers,
+                body: body ? JSON.stringify(body) : null
+            });
+            const json = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(json.message || `GitHub Error (${res.status})`);
+            return json;
+        }
+
+        async function syncGalleryJsonToGitHub(repo, branch, token, updatedList) {
+            let existingSha = null;
+            try {
+                const current = await githubApiRequest(repo, `gallery-data.json?ref=${branch}`, token, "GET");
+                existingSha = current.sha;
+            } catch (e) {
+                // File doesn't exist yet, will be created fresh
+            }
+            const jsonStr = JSON.stringify(updatedList, null, 2);
+            const base64Content = btoa(unescape(encodeURIComponent(jsonStr)));
+            const payload = {
+                message: "Update gallery-data.json via School Admin",
+                content: base64Content,
+                branch
+            };
+            if (existingSha) payload.sha = existingSha;
+            await githubApiRequest(repo, "gallery-data.json", token, "PUT", payload);
+        }
+
+        async function uploadSelectedPhotos() {
+            if (!selectedFiles.length) {
+                showStatus("uploadStatus", "err", currentLang === "hi" ? "कृपया पहले फोन से कम से कम 1 फोटो चुनें।" : "Please pick at least 1 photo first.");
+                return;
+            }
+
+            const captionHi = document.getElementById("captionHiInput").value.trim() || "गुरुकुल स्कूल धनकोली";
+            const captionEn = document.getElementById("captionEnInput").value.trim() || captionHi;
+            const category = document.getElementById("categorySelect").value;
+
+            const repo = (localStorage.getItem("gkGhRepo") || document.getElementById("ghRepoInput").value).trim();
+            const branch = (localStorage.getItem("gkGhBranch") || document.getElementById("ghBranchInput").value || "main").trim();
+            const token = (localStorage.getItem("gkGhToken") || document.getElementById("ghTokenInput").value).trim();
+
+            const btn = document.getElementById("btnUploadNow");
+            btn.disabled = true;
+
+            try {
+                const newItems = [];
+                for (let i = 0; i < selectedFiles.length; i++) {
+                    showStatus("uploadStatus", "info", currentLang === "hi"
+                        ? `⏳ फोटो ${i + 1} / ${selectedFiles.length} तैयार व अपलोड हो रही है...`
+                        : `⏳ Processing & uploading photo ${i + 1} / ${selectedFiles.length}...`);
+
+                    const compressedDataUrl = await compressImage(selectedFiles[i]);
+                    const id = "photo-" + Date.now() + "-" + i;
+
+                    if (repo && token) {
+                        const base64Img = compressedDataUrl.split(",")[1];
+                        const filePath = `gallery-images/${id}.jpg`;
+                        await githubApiRequest(repo, filePath, token, "PUT", {
+                            message: `Add gallery photo ${id}`,
+                            content: base64Img,
+                            branch
+                        });
+                        newItems.push({
+                            id,
+                            src: `./${filePath}`,
+                            captionHi,
+                            captionEn,
+                            category
+                        });
+                    } else {
+                        // Instant Browser Preview Mode (when GitHub token not added yet)
+                        newItems.push({
+                            id,
+                            src: compressedDataUrl,
+                            captionHi,
+                            captionEn,
+                            category
+                        });
+                    }
+                }
+
+                allPhotos = [...newItems, ...allPhotos];
+
+                if (repo && token) {
+                    await syncGalleryJsonToGitHub(repo, branch, token, allPhotos);
+                    showStatus("uploadStatus", "ok", currentLang === "hi"
+                        ? "✅ फोटो सीधे GitHub वेबसाइट पर लाइव अपलोड हो गई! 30-60 सेकंड में सभी को दिखने लगेगी।"
+                        : "✅ Photos uploaded live to GitHub! Everyone will see them in 30-60 seconds.");
+                } else {
+                    saveLocalPhotos(allPhotos);
+                    showStatus("uploadStatus", "ok", currentLang === "hi"
+                        ? "✅ फोटो अभी आपके फोन पर जुड़ गई है। सभी को लाइव दिखाने के लिए ऊपर GitHub Token सेट करें।"
+                        : "✅ Added on this device! Set GitHub Token above to publish live for all visitors.");
+                }
+
+                selectedFiles = [];
+                document.getElementById("filePicker").value = "";
+                document.getElementById("previewStrip").innerHTML = "";
+                document.getElementById("captionHiInput").value = "";
+                document.getElementById("captionEnInput").value = "";
+                renderGallery();
+                renderManageList();
+            } catch (err) {
+                showStatus("uploadStatus", "err", "❌ Upload Failed: " + err.message);
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        async function addPhotoByLink() {
+            const rawUrl = document.getElementById("directUrlInput").value.trim();
+            if (!rawUrl) {
+                showStatus("uploadStatus", "err", currentLang === "hi" ? "कृपया फोटो या Google Drive का लिंक डालें।" : "Please paste a photo or Google Drive link.");
+                return;
+            }
+            const cleanUrl = normalizeImageUrl(rawUrl);
+            const captionHi = document.getElementById("linkCaptionHi").value.trim() || "गुरुकुल स्कूल धनकोली";
+            const captionEn = document.getElementById("linkCaptionEn").value.trim() || captionHi;
+            const category = document.getElementById("linkCategorySelect").value;
+
+            const newItem = {
+                id: "link-" + Date.now(),
+                src: cleanUrl,
+                captionHi,
+                captionEn,
+                category
+            };
+
+            allPhotos = [newItem, ...allPhotos];
+
+            const repo = (localStorage.getItem("gkGhRepo") || document.getElementById("ghRepoInput").value).trim();
+            const branch = (localStorage.getItem("gkGhBranch") || document.getElementById("ghBranchInput").value || "main").trim();
+            const token = (localStorage.getItem("gkGhToken") || document.getElementById("ghTokenInput").value).trim();
+
+            try {
+                if (repo && token) {
+                    showStatus("uploadStatus", "info", "⏳ Saving to live website...");
+                    await syncGalleryJsonToGitHub(repo, branch, token, allPhotos);
+                    showStatus("uploadStatus", "ok", currentLang === "hi"
+                        ? "✅ फोटो लिंक लाइव वेबसाइट पर सेव हो गया!"
+                        : "✅ Photo link saved to live website!");
+                } else {
+                    saveLocalPhotos(allPhotos);
+                    showStatus("uploadStatus", "ok", currentLang === "hi"
+                        ? "✅ फोटो जुड़ गई! लाइव करने के लिए GitHub Token डालें या नीचे से gallery-data.json डाउनलोड करके GitHub पर डालें।"
+                        : "✅ Photo added! Add GitHub Token or download gallery-data.json below to publish live.");
+                }
+                document.getElementById("directUrlInput").value = "";
+                document.getElementById("linkCaptionHi").value = "";
+                document.getElementById("linkCaptionEn").value = "";
+                renderGallery();
+                renderManageList();
+            } catch (err) {
+                showStatus("uploadStatus", "err", "❌ Error: " + err.message);
+            }
+        }
+
+        async function deletePhoto(id) {
+            allPhotos = allPhotos.filter(p => p.id !== id);
+            saveLocalPhotos(allPhotos);
+            renderGallery();
+            renderManageList();
+
+            const repo = (localStorage.getItem("gkGhRepo") || "").trim();
+            const branch = (localStorage.getItem("gkGhBranch") || "main").trim();
+            const token = (localStorage.getItem("gkGhToken") || "").trim();
+            if (repo && token) {
+                try {
+                    await syncGalleryJsonToGitHub(repo, branch, token, allPhotos);
+                    showStatus("uploadStatus", "ok", currentLang === "hi" ? "🗑️ फोटो लाइव वेबसाइट से हटा दी गई।" : "🗑️ Photo removed from live website.");
+                } catch (err) {
+                    showStatus("uploadStatus", "err", "❌ Delete sync error: " + err.message);
+                }
+            }
+        }
+
+        function renderManageList() {
+            const list = document.getElementById("managePhotoList");
+            if (!list) return;
+            list.innerHTML = "";
+            allPhotos.forEach(p => {
+                const title = (currentLang === "hi") ? (p.captionHi || p.captionEn) : (p.captionEn || p.captionHi);
+                const row = document.createElement("div");
+                row.className = "manage-row";
+                row.innerHTML = `
+                    <img src="${normalizeImageUrl(p.src)}" alt="" referrerpolicy="no-referrer">
+                    <div class="manage-row-title">${title}</div>
+                    <button type="button" class="del-btn" onclick="deletePhoto('${p.id}')"><i class="fas fa-trash"></i></button>
+                `;
+                list.appendChild(row);
+            });
+        }
+
+        function downloadGalleryJson() {
+            const blob = new Blob([JSON.stringify(allPhotos, null, 2)], { type: "application/json" });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = "gallery-data.json";
+            a.click();
+            URL.revokeObjectURL(a.href);
+        }
+
+        /* =========================================================
+           8. OFFICIAL LOADER DISMISSAL WITH FAILSAFE
+        ========================================================= */
+        let loaderHidden = false;
+        function hideLoader() {
+            if (loaderHidden) return;
+            loaderHidden = true;
+            const loader = document.getElementById('loader-overlay');
+            if (loader) {
+                loader.classList.add('hide-loader');
+                setTimeout(() => { loader.style.display = 'none'; }, 750);
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            applyLanguage(currentLang);
+            initAutoThemes();
+            loadGalleryPhotos();
+            setTimeout(hideLoader, 2600);
+        });
+
+        window.addEventListener("load", () => {
+            setTimeout(hideLoader, 1500);
+        });
+    </script>
 </body>
 </html>
