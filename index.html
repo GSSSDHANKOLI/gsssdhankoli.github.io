@@ -50,35 +50,58 @@
         }
 
         /* --- GLOBAL & FONTS --- */
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; background-color: var(--bg-color); color: var(--text-color); transition: background-color 0.5s ease, color 0.5s ease; overflow-x: hidden; width: 100%; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; background-color: var(--bg-color); color: var(--text-color); transition: background-color 0.6s ease, color 0.6s ease; overflow-x: hidden; width: 100%; }
         a { text-decoration: none; }
         * { box-sizing: border-box; }
+
+        /* --- FIXED KEYFRAMES --- */
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.25; }
+        }
+        @keyframes rainbowText {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
         
         /* --- LOADER (FIXED) --- */
         #loader { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #fff; z-index: 999999; display: flex; align-items: center; justify-content: center; flex-direction: column; transition: opacity 0.8s ease-out; }
         .globe-emoji { font-size: 80px; animation: spinColor 0.6s linear infinite; filter: drop-shadow(0 0 10px rgba(0,0,0,0.2)); cursor: default; }
         @keyframes spinColor { 0% { transform: rotate(0deg); filter: hue-rotate(0deg); } 100% { transform: rotate(360deg); filter: hue-rotate(360deg); } }
-        .loading-text { margin-top: 15px; font-weight: bold; font-size: 18px; background: linear-gradient(90deg, red, blue, green, orange); -webkit-background-clip: text; color: transparent; animation: blink 1s infinite; }
+        .loading-text { margin-top: 15px; font-weight: bold; font-size: 18px; background: linear-gradient(90deg, red, blue, green, orange); -webkit-background-clip: text; background-clip: text; color: transparent; animation: blink 1s infinite; }
         
-        /* --- HEADER & NAV --- */
-        .main-header { background: var(--header-bg); background-size: 400% 400%; animation: rainbowFlow 8s ease infinite; padding: 20px; text-align: center; color: white; box-shadow: 0 4px 15px rgba(0,0,0,0.2); transition: background 0.5s ease; }
+        /* --- OFFICIAL HEADER WITH LEADERSHIP PHOTOS --- */
+        .main-header { background: var(--header-bg); background-size: 400% 400%; animation: rainbowFlow 8s ease infinite; padding: 18px 14px; text-align: center; color: white; box-shadow: 0 4px 15px rgba(0,0,0,0.2); transition: background 0.6s ease; }
         @keyframes rainbowFlow { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
-        .logo-container img { width: 80px; height: 80px; border-radius: 50%; border: 3px solid white; background: white; transition: transform 0.3s; }
-        .logo-container img:hover { transform: scale(1.05); }
-        .school-title { font-size: 24px; font-weight: bold; margin-top: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        
+        .header-inner { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+        .header-brand { display: flex; flex-direction: column; align-items: center; }
+        .logo-container img { width: 78px; height: 78px; border-radius: 50%; border: 3px solid white; background: white; object-fit: cover; box-shadow: 0 4px 12px rgba(0,0,0,0.25); transition: transform 0.3s; }
+        .logo-container img:hover { transform: scale(1.06); }
+        .school-title { font-size: 22px; font-weight: 800; margin-top: 8px; text-shadow: 2px 2px 6px rgba(0,0,0,0.45); letter-spacing: 0.3px; }
+        .school-subtitle { font-size: 12px; font-weight: 600; opacity: 0.95; margin-top: 2px; text-shadow: 1px 1px 4px rgba(0,0,0,0.45); }
+
+        /* Official Leadership Strip (3 Photos) */
+        .officials-strip { display: flex; justify-content: center; align-items: stretch; gap: 10px; width: 100%; max-width: 440px; }
+        .official-card { flex: 1; background: rgba(0, 0, 0, 0.28); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border: 1.5px solid rgba(255, 255, 255, 0.38); border-radius: 12px; padding: 8px 6px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; box-shadow: 0 4px 12px rgba(0,0,0,0.22); transition: transform 0.3s ease, background 0.3s ease; }
+        .official-card:hover { transform: translateY(-3px); background: rgba(0, 0, 0, 0.4); }
+        .official-photo { width: 58px; height: 58px; border-radius: 50%; object-fit: cover; object-position: top center; border: 2.5px solid #ffffff; background: #ffffff; box-shadow: 0 3px 8px rgba(0,0,0,0.3); margin-bottom: 6px; }
+        .official-role { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: #fde047; line-height: 1.2; text-shadow: 1px 1px 3px rgba(0,0,0,0.6); }
+        .official-name { font-size: 11.5px; font-weight: 700; color: #ffffff; margin-top: 2px; line-height: 1.2; text-shadow: 1px 1px 3px rgba(0,0,0,0.6); }
 
         /* --- HORIZONTAL SCROLL FIX --- */
-        .navbar-wrapper { background: var(--nav-bg); display: flex; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.2); position: sticky; top: 0; z-index: 1000; transition: background 0.5s ease; width: 100%; }
+        .navbar-wrapper { background: var(--nav-bg); display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 5px rgba(0,0,0,0.2); position: sticky; top: 0; z-index: 1000; transition: background 0.6s ease; width: 100%; }
         .navbar { overflow-x: auto; white-space: nowrap; display: flex; align-items: center; flex: 1; scrollbar-width: none; }
         .navbar::-webkit-scrollbar { display: none; }
-        .navbar a { color: white; padding: 15px 20px; display: block; font-size: 14px; font-weight: 600; transition: 0.3s; }
+        .navbar a { color: white; padding: 15px 18px; display: block; font-size: 14px; font-weight: 600; transition: 0.3s; }
         .navbar a:hover { background: rgba(255,255,255,0.1); }
         .navbar a.active { color: #f1c40f; border-bottom: 3px solid #f1c40f; }
-        .navbar a.app-link { background: var(--icon-color); color: white; }
+        .navbar a.app-link { background: var(--icon-color); color: white; transition: background 0.6s ease; }
 
         /* --- CUSTOM PROFESSIONAL THEME DROPDOWN --- */
-        .custom-theme-dropdown { position: relative; margin-left: 10px; margin-right: 15px; flex-shrink: 0; }
-        .theme-dropbtn { background: var(--btn-grad); color: var(--btn-text); padding: 8px 15px; font-size: 14px; font-weight: bold; border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 8px; box-shadow: 0 2px 10px var(--btn-shadow); transition: all 0.3s; }
+        .custom-theme-dropdown { position: relative; margin-left: 8px; margin-right: 12px; flex-shrink: 0; }
+        .theme-dropbtn { background: var(--btn-grad); color: var(--btn-text); padding: 8px 13px; font-size: 13px; font-weight: bold; border: 1px solid rgba(255,255,255,0.25); border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 8px; box-shadow: 0 2px 10px var(--btn-shadow); transition: all 0.4s; white-space: nowrap; }
         .theme-dropbtn:hover { filter: brightness(1.1); transform: translateY(-1px); }
         .theme-dropdown-content { display: none; position: absolute; right: 0; top: 110%; background-color: var(--card-bg); min-width: 200px; box-shadow: 0px 8px 20px rgba(0,0,0,0.3); z-index: 1001; border-radius: 8px; border: 2px solid var(--border-color); overflow: hidden; max-height: 350px; overflow-y: auto; }
         .theme-dropdown-content.show { display: block; animation: dropFade 0.3s ease; }
@@ -91,55 +114,55 @@
         .theme-dropdown-content::-webkit-scrollbar-thumb { background: var(--notice-accent); border-radius: 5px; }
 
         /* --- NOTICES --- */
-        .notice-board-container { background: var(--notice-accent); padding: 5px; transition: background 0.5s ease; }
-        .notice-board { background: var(--card-bg); margin: 10px auto; max-width: 800px; border-radius: 5px; border: 1px solid var(--border-color); border-left: 30px solid var(--notice-border); box-shadow: 0 4px 8px rgba(0,0,0,0.1); max-height: 160px; overflow-y: auto; position: relative; transition: all 0.5s ease; width: 95%; }
-        .notice-board::before { content: ''; position: absolute; top: 0; bottom: 0; left: 3px; width: 2px; background: var(--notice-accent); opacity: 0.5; transition: background 0.5s ease; }
-        .notice-line { border-bottom: 1px dashed var(--border-color); padding: 10px 15px 10px 10px; font-size: 14px; color: var(--text-color); line-height: 1.5; display: block; font-weight: 600; transition: color 0.5s ease, border-color 0.5s ease; }
+        .notice-board-container { background: var(--notice-accent); padding: 5px; transition: background 0.6s ease; }
+        .notice-board { background: var(--card-bg); margin: 10px auto; max-width: 800px; border-radius: 5px; border: 1px solid var(--border-color); border-left: 30px solid var(--notice-border); box-shadow: 0 4px 8px rgba(0,0,0,0.1); max-height: 160px; overflow-y: auto; position: relative; transition: all 0.6s ease; width: 95%; }
+        .notice-board::before { content: ''; position: absolute; top: 0; bottom: 0; left: 3px; width: 2px; background: var(--notice-accent); opacity: 0.5; transition: background 0.6s ease; }
+        .notice-line { border-bottom: 1px dashed var(--border-color); padding: 10px 15px 10px 10px; font-size: 14px; color: var(--text-color); line-height: 1.5; display: block; font-weight: 600; transition: color 0.6s ease, border-color 0.6s ease; }
         .notice-line:last-child { border-bottom: none; }
         .new-sticker { background: yellow; color: red; font-size: 10px; padding: 2px 6px; border-radius: 4px; font-weight: bold; animation: blink 1s infinite; margin-right: 8px; vertical-align: text-bottom; display: inline-block; }
 
         /* --- CARDS & BUTTONS --- */
         .container { padding: 20px; max-width: 800px; margin: auto; width: 100%; transition: max-width 0.3s ease; }
-        .card { background: var(--card-bg); border-radius: 15px; padding: 25px; margin-bottom: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); border: 1px solid var(--border-color); transition: all 0.5s ease; }
+        .card { background: var(--card-bg); border-radius: 15px; padding: 25px; margin-bottom: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); border: 1px solid var(--border-color); transition: all 0.6s ease; }
         .hero-img { width: 100%; border-radius: 10px; margin-bottom: 15px; object-fit: cover; }
-        .feature-box { background: rgba(0,0,0,0.03); padding: 15px; margin-bottom: 12px; border-radius: 8px; border-left: 4px solid var(--icon-color); display: flex; align-items: center; color: var(--text-color); font-weight: 600; transition: all 0.5s ease; }
-        .check-icon { color: var(--icon-color); margin-right: 12px; font-weight: bold; font-size: 18px; transition: color 0.5s ease; }
+        .feature-box { background: rgba(128,128,128,0.08); padding: 15px; margin-bottom: 12px; border-radius: 8px; border-left: 4px solid var(--icon-color); display: flex; align-items: center; color: var(--text-color); font-weight: 600; transition: all 0.6s ease; }
+        .check-icon { color: var(--icon-color); margin-right: 12px; font-weight: bold; font-size: 18px; transition: color 0.6s ease; }
         
-        .btn-app-designer, .btn-student-portal { width: 100%; padding: 16px; border-radius: 8px; font-weight: bold; font-size: 16px; text-transform: uppercase; letter-spacing: 1px; border: none; cursor: pointer; transition: all 0.3s ease; text-align: center; display: flex; justify-content: center; align-items: center; }
+        .btn-app-designer, .btn-student-portal { width: 100%; padding: 16px; border-radius: 8px; font-weight: bold; font-size: 16px; text-transform: uppercase; letter-spacing: 1px; border: none; cursor: pointer; transition: all 0.4s ease; text-align: center; display: flex; justify-content: center; align-items: center; }
         .btn-app-designer { background-color: var(--nav-bg); color: #ffffff; margin-bottom: 0; border: 1px solid var(--border-color); }
         .btn-app-designer:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
         
         .btn-student-portal { background: var(--btn-grad); color: var(--btn-text); margin-bottom: 25px; box-shadow: 0 5px 20px var(--btn-shadow); }
         .btn-student-portal:hover { transform: translateY(-4px); box-shadow: 0 8px 25px var(--btn-shadow); filter: brightness(1.1); }
 
-        .contact-header { font-weight: bold; font-size: 20px; border-left: 4px solid var(--heading-color); padding-left: 12px; margin-bottom: 15px; color: var(--text-color); transition: all 0.5s ease; }
+        .contact-header { font-weight: bold; font-size: 20px; border-left: 4px solid var(--heading-color); padding-left: 12px; margin-bottom: 15px; color: var(--text-color); transition: all 0.6s ease; }
         .contact-row { margin: 10px 0; font-size: 16px; color: var(--text-color); display: flex; align-items: center; }
-        .contact-row .contact-icon { margin-right: 10px; color: var(--icon-color); }
+        .contact-row .contact-icon { margin-right: 10px; color: var(--icon-color); transition: color 0.6s ease; }
         
         /* --- FOOTER --- */
-        .main-footer { background: var(--nav-bg); padding: 50px 20px; color: white; text-align: center; margin-top: 40px; transition: background 0.5s ease; }
+        .main-footer { background: var(--nav-bg); padding: 50px 20px; color: white; text-align: center; margin-top: 40px; transition: background 0.6s ease; }
         .social-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 30px auto; max-width: 600px; }
         .social-btn { padding: 14px; border-radius: 8px; color: white; text-align: center; font-weight: bold; display: block; font-size: 14px; transition: 0.3s; text-decoration: none; }
         .social-btn:hover { transform: scale(1.05); }
         .tg { background: #0088cc; } .yt { background: #ff0000; } .ig { background: #e1306c; } .wa { background: #25d366; }
 
         /* --- RAINBOW & NOTICE SECTIONS --- */
-        .rainbow-section { padding: 60px 20px; background: var(--card-bg); text-align: center; transition: background 0.5s ease;}
-        .rainbow-title { font-size: 32px; font-weight: 900; margin-bottom: 40px; text-transform: uppercase; background: linear-gradient(to right, #ff0000, #ff7f00, #00ff00, #0000ff, #4b0082, #9400d3); -webkit-background-clip: text; color: transparent; animation: rainbowText 3s infinite; }
+        .rainbow-section { padding: 60px 20px; background: var(--card-bg); text-align: center; transition: background 0.6s ease; }
+        .rainbow-title { font-size: 32px; font-weight: 900; margin-bottom: 40px; text-transform: uppercase; background: linear-gradient(to right, #ff0000, #ff7f00, #00cc44, #0088ff, #6b21a8, #e11d48); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: rainbowText 3s linear infinite; }
         .r-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; max-width: 1100px; margin: 0 auto; }
-        .r-card { background: var(--bg-color); padding: 30px; border-radius: 15px; border: 2px solid var(--border-color); position: relative; transition: all 0.3s ease; box-shadow: 0 5px 15px rgba(0,0,0,0.05); color: var(--text-color); }
+        .r-card { background: var(--bg-color); padding: 30px; border-radius: 15px; border: 2px solid var(--border-color); position: relative; transition: all 0.5s ease; box-shadow: 0 5px 15px rgba(0,0,0,0.05); color: var(--text-color); }
         .r-card:hover { transform: translateY(-10px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); border-color: var(--notice-accent); }
-        .r-icon { font-size: 45px; margin-bottom: 20px; display: inline-block; background: var(--btn-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; transition: background 0.5s ease; }
+        .r-icon { font-size: 45px; margin-bottom: 20px; display: inline-block; background: var(--btn-grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; transition: background 0.6s ease; }
         .r-head { font-size: 18px; font-weight: bold; margin-bottom: 10px; }
-        .r-desc { font-size: 14px; opacity: 0.8; line-height: 1.6; }
+        .r-desc { font-size: 14px; opacity: 0.85; line-height: 1.6; }
 
-        .notice-section { padding: 60px 20px; background: var(--notice-bg); text-align: center; border-top: 2px dashed var(--border-color); transition: background 0.5s ease; }
-        .notice-title { font-size: 32px; font-weight: 900; margin-bottom: 50px; background: var(--btn-grad); -webkit-background-clip: text; color: transparent; transition: background 0.5s ease;}
+        .notice-section { padding: 60px 20px; background: var(--notice-bg); text-align: center; border-top: 2px dashed var(--border-color); transition: background 0.6s ease; }
+        .notice-title { font-size: 32px; font-weight: 900; margin-bottom: 50px; background: var(--btn-grad); -webkit-background-clip: text; background-clip: text; color: transparent; transition: background 0.6s ease; }
         .notice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; max-width: 1100px; margin: 0 auto; }
-        .n-card { background: var(--card-bg); padding: 25px; border: 2px solid var(--border-color); border-radius: 12px; box-shadow: 0 10px 20px rgba(0,0,0,0.05); transition: all 0.3s ease; position: relative; color: var(--text-color); }
+        .n-card { background: var(--card-bg); padding: 25px; border: 2px solid var(--border-color); border-radius: 12px; box-shadow: 0 10px 20px rgba(0,0,0,0.05); transition: all 0.5s ease; position: relative; color: var(--text-color); }
         .n-card:hover { transform: translateY(-5px); border-color: var(--notice-accent); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
-        .n-badge { background: var(--notice-accent); color: white; padding: 6px 18px; font-size: 12px; font-weight: bold; border-radius: 20px; position: absolute; top: -15px; left: 50%; transform: translateX(-50%); transition: background 0.5s ease; }
-        .n-percent { font-size: 38px; font-weight: 900; color: var(--heading-color); margin: 15px 0; display: block; transition: color 0.5s ease; }
+        .n-badge { background: var(--notice-accent); color: white; padding: 6px 18px; font-size: 12px; font-weight: bold; border-radius: 20px; position: absolute; top: -15px; left: 50%; transform: translateX(-50%); transition: background 0.6s ease; white-space: nowrap; }
+        .n-percent { font-size: 38px; font-weight: 900; color: var(--heading-color); margin: 15px 0; display: block; transition: color 0.6s ease; }
         .special-card { background: var(--bg-color); border: 2px solid var(--notice-accent); }
 
         /* --- CUSTOM TOAST NOTICE --- */
@@ -148,13 +171,22 @@
 
         /* --- DESKTOP (PC) RESPONSIVE DESIGN --- */
         @media (min-width: 768px) {
-            .navbar-wrapper { justify-content: center; padding: 0 20px; }
-            .navbar { flex: none; justify-content: center; }
-            .main-header { padding: 40px 20px; }
-            .logo-container img { width: 100px; height: 100px; }
-            .school-title { font-size: 30px; }
+            .main-header { padding: 26px 28px; text-align: left; }
+            .header-inner { flex-direction: row; justify-content: space-between; align-items: center; }
+            .header-brand { flex-direction: row; align-items: center; gap: 16px; }
+            .logo-container img { width: 92px; height: 92px; }
+            .school-title { font-size: 28px; margin-top: 0; }
+            .school-subtitle { font-size: 14px; }
+
+            .officials-strip { width: auto; max-width: none; gap: 14px; }
+            .official-card { width: 124px; flex: none; padding: 10px 8px; }
+            .official-photo { width: 70px; height: 70px; }
+            .official-role { font-size: 11px; }
+            .official-name { font-size: 13px; }
+
+            .navbar-wrapper { justify-content: space-between; padding: 0 20px; }
+            .navbar { justify-content: center; }
             .social-grid { grid-template-columns: repeat(4, 1fr); max-width: 800px; }
-            .custom-theme-dropdown { position: absolute; right: 20px; margin: 0; }
             .btn-student-portal, .btn-app-designer { padding: 20px; font-size: 18px; }
             .hero-img { height: 350px; }
         }
@@ -170,15 +202,55 @@
         <p class="loading-text">GURUKUL LOADING...</p>
     </div>
 
-    <!-- MAIN HEADER -->
+    <!-- MAIN OFFICIAL HEADER -->
     <div class="main-header">
-        <div class="logo-container">
-            <img src="https://gsssdhankoli.github.io/Logo.png/logo.png" alt="School Logo">
+        <div class="header-inner">
+            <div class="header-brand">
+                <div class="logo-container">
+                    <img src="https://gsssdhankoli.github.io/Logo.png/logo.png" alt="School Logo">
+                </div>
+                <div>
+                    <div class="school-title">Gurukul School Dhankoli</div>
+                    <div class="school-subtitle">Gurukul Senior Secondary School, Dhankoli (Maulasar)</div>
+                </div>
+            </div>
+
+            <!-- 3 Official Leadership Photos -->
+            <div class="officials-strip">
+                <div class="official-card">
+                    <img class="official-photo"
+                         src="https://drive.google.com/thumbnail?id=16vpSxkijxjvgVOM7FVXf471B9zLNhM4u&sz=w400"
+                         onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/16vpSxkijxjvgVOM7FVXf471B9zLNhM4u';"
+                         referrerpolicy="no-referrer"
+                         alt="Director R.C. Royal">
+                    <div class="official-role">Director</div>
+                    <div class="official-name">R.C. Royal</div>
+                </div>
+
+                <div class="official-card">
+                    <img class="official-photo"
+                         src="https://drive.google.com/thumbnail?id=1iiPxkyFOgkrNAG7Df-PdWU9Tc5_FHt-M&sz=w400"
+                         onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1iiPxkyFOgkrNAG7Df-PdWU9Tc5_FHt-M';"
+                         referrerpolicy="no-referrer"
+                         alt="Chairman H.S. Royal">
+                    <div class="official-role">Chairman</div>
+                    <div class="official-name">H.S. Royal</div>
+                </div>
+
+                <div class="official-card">
+                    <img class="official-photo"
+                         src="https://drive.google.com/thumbnail?id=1WvXCqd5jBZq9gBFc3cAozAn6R6X9TS8s&sz=w400"
+                         onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1WvXCqd5jBZq9gBFc3cAozAn6R6X9TS8s';"
+                         referrerpolicy="no-referrer"
+                         alt="Treasurer O.P. Royal">
+                    <div class="official-role">Treasurer</div>
+                    <div class="official-name">O.P. Royal</div>
+                </div>
+            </div>
         </div>
-        <div class="school-title">Gurukul School Dhankoli</div>
     </div>
 
-    <!-- FIXED NAVBAR WRAPPER (Prevents Horizontal Scroll Bug) -->
+    <!-- FIXED NAVBAR WRAPPER -->
     <div class="navbar-wrapper">
         <div class="navbar">
             <a href="index.html" class="active">HOME</a>
@@ -186,7 +258,7 @@
             <a href="gallery.html">GALLERY</a>
             <a href="admission.html">ADMISSION</a>
             <a href="contact.html">CONTACT</a>
-            <a href="https://drive.google.com/file/d/1MEEBxqDFQvKdDInTJbFQR188JCAKKcDE/view?usp=drivesdk" target="_blank" class="app-link">DOWNLOAD APP</a>
+            <a href="https://gurukulreciptnoreply-sudo.github.io/Gurukul-app/" target="_blank" rel="noopener noreferrer" class="app-link">DOWNLOAD APP</a>
         </div>
         
         <!-- Custom Professional Theme Changer -->
@@ -220,7 +292,7 @@
         
         <div class="card">
             <img src="https://i.postimg.cc/zBgfQZcR/1764775527008.jpg" class="hero-img" alt="School">
-            <h3 style="color:var(--heading-color); margin-top:0; border-left: 4px solid var(--heading-color); padding-left: 10px; transition: color 0.5s;">🌟 Hamari Visheshtayein</h3>
+            <h3 style="color:var(--heading-color); margin-top:0; border-left: 4px solid var(--heading-color); padding-left: 10px; transition: color 0.6s;">🌟 Hamari Visheshtayein</h3>
             <div class="feature-box"><span class="check-icon">☑</span> Sanskar aur Shiksha ka Sangam</div>
             <div class="feature-box"><span class="check-icon">☑</span> Shant aur Shuddh Vatavaran</div>
             <div class="feature-box"><span class="check-icon">☑</span> Expert & Dedicated Teachers</div>
@@ -234,8 +306,8 @@
 
         <div class="card" style="text-align:center;">
             <h3 style="border-left: 4px solid var(--text-color); padding-left: 10px; display:inline-block;">📱 Download School App</h3>
-            <p style="color:var(--text-color); opacity: 0.8; font-size:14px; margin-bottom: 20px;">हमारा ऑफिशियल स्कूल ऐप डाउनलोड करें!<br>सभी अपडेट, नोटिस और होमवर्क सीधे ऐप में प्राप्त करें।</p>
-            <a href="https://drive.google.com/file/d/1MEEBxqDFQvKdDInTJbFQR188JCAKKcDE/view?usp=drivesdk" target="_blank" class="btn-app-designer">
+            <p style="color:var(--text-color); opacity: 0.85; font-size:14px; margin-bottom: 20px;">हमारा ऑफिशियल स्कूल ऐप डाउनलोड करें!<br>सभी अपडेट, नोटिस और होमवर्क सीधे ऐप में प्राप्त करें।</p>
+            <a href="https://gurukulreciptnoreply-sudo.github.io/Gurukul-app/" target="_blank" rel="noopener noreferrer" class="btn-app-designer">
                 <i class="fa-brands fa-android" style="margin-right: 10px; font-size: 20px;"></i> DOWNLOAD OFFICIAL APP
             </a>
         </div>
@@ -267,10 +339,10 @@
         <h2 class="notice-title">📢 महत्वपूर्ण सूचना (Notices) 📢</h2>
         <div class="notice-grid">
             <div class="n-card"><span class="n-badge">LIMITED OFFER</span><span class="n-percent" style="color:#ff9900;">20% छूट</span><div class="n-text">15 मई 2026 तक प्रथम 300 प्रवेश लेने वाले विद्यार्थियों को फीस में विशेष छूट।</div></div>
-            <div class="n-card"><span class="n-badge">MERIT SCHOLARSHIP</span><span class="n-percent" style="color:#0000ff;">30% छूट</span><div class="n-text">कक्षा 10वीं बोर्ड में 90% से अधिक अंक लाने वाले होनहार बच्चों के लिए।</div></div>
-            <div class="n-card"><span class="n-badge">GOVT. SCHEME</span><span class="n-percent" style="color:#009900;">25% फ्री</span><div class="n-text">R.T.E. (शिक्षा का अधिकार) के तहत प्रवेश पूर्णतः निःशुल्क (Free)।</div></div>
-            <div class="n-card"><span class="n-badge">SUPPORT</span><span class="n-percent" style="color:#9900ff;">30% छूट</span><div class="n-text">दिव्यांग (Differently-abled) बच्चों को फीस में विशेष सहायता।</div></div>
-            <div class="n-card special-card"><span class="n-badge" style="background:var(--text-color);">NO FEES</span><span class="n-percent">100% मुफ़्त</span><div class="n-text">असहाय व अनाथ बच्चों के लिए<br>निःशुल्क शिक्षा की व्यवस्था।</div></div>
+            <div class="n-card"><span class="n-badge">MERIT SCHOLARSHIP</span><span class="n-percent" style="color:#38bdf8;">30% छूट</span><div class="n-text">कक्षा 10वीं बोर्ड में 90% से अधिक अंक लाने वाले होनहार बच्चों के लिए।</div></div>
+            <div class="n-card"><span class="n-badge">GOVT. SCHEME</span><span class="n-percent" style="color:#22c55e;">25% फ्री</span><div class="n-text">R.T.E. (शिक्षा का अधिकार) के तहत प्रवेश पूर्णतः निःशुल्क (Free)।</div></div>
+            <div class="n-card"><span class="n-badge">SUPPORT</span><span class="n-percent" style="color:#a855f7;">30% छूट</span><div class="n-text">दिव्यांग (Differently-abled) बच्चों को फीस में विशेष सहायता।</div></div>
+            <div class="n-card special-card"><span class="n-badge" style="background:var(--notice-accent);">NO FEES</span><span class="n-percent">100% मुफ़्त</span><div class="n-text">असहाय व अनाथ बच्चों के लिए<br>निःशुल्क शिक्षा की व्यवस्था।</div></div>
         </div>
     </section>
     
@@ -304,28 +376,67 @@
             'coffee': { bg: '#efebe9', text: '#3e2723', card: '#ffffff', nav: '#3e2723', header: 'linear-gradient(45deg, #3e2723, #5d4037, #bcaaa4)', notice: '#efebe9', btnGrad: 'linear-gradient(45deg, #4e342e, #8d6e63)', btnText: '#ffffff', btnShadow: 'rgba(78,52,46,0.4)', borderCol: '#d7ccc8', noticeBorder: '#bcaaa4', noticeAccent: '#6d4c41', headingCol: '#4e342e', iconCol: '#795548' }
         };
 
+        const themeOrder = [
+            { key: 'default', name: '🟢 Default Theme' },
+            { key: 'dark', name: '🌙 Dark Mode' },
+            { key: 'neon', name: '💫 Cyber Neon' },
+            { key: 'ocean', name: '🌊 Deep Ocean' },
+            { key: 'forest', name: '🌲 Nature Forest' },
+            { key: 'sunset', name: '🌅 Sunset Glow' },
+            { key: 'royal', name: '👑 Royal Purple' },
+            { key: 'hacker', name: '💻 Hacker Matrix' },
+            { key: 'rose', name: '🌹 Rose Pink' },
+            { key: 'midnight', name: '🌃 Midnight City' },
+            { key: 'coffee', name: '☕ Coffee Bean' }
+        ];
+
+        let currentThemeIndex = 0;
+        let autoThemeTimer = null;
+
         // Custom Dropdown Logic
         function toggleThemeDropdown() {
             document.getElementById("themeDropdown").classList.toggle("show");
         }
 
-        window.onclick = function(event) {
+        document.addEventListener("click", function(event) {
             if (!event.target.matches('.theme-dropbtn') && !event.target.closest('.theme-dropbtn')) {
-                var dropdowns = document.getElementsByClassName("theme-dropdown-content");
-                for (var i = 0; i < dropdowns.length; i++) {
-                    var openDropdown = dropdowns[i];
-                    if (openDropdown.classList.contains('show')) {
-                        openDropdown.classList.remove('show');
-                    }
+                const dropdowns = document.getElementsByClassName("theme-dropdown-content");
+                for (let i = 0; i < dropdowns.length; i++) {
+                    dropdowns[i].classList.remove('show');
                 }
             }
+        });
+
+        function applyThemeByIndex(index) {
+            currentThemeIndex = index % themeOrder.length;
+            const item = themeOrder[currentThemeIndex];
+            const labelEl = document.getElementById('selectedThemeText');
+            if (labelEl) labelEl.innerText = item.name;
+            changeTheme(item.key);
+            localStorage.setItem("gkWebThemeName", item.name);
+            localStorage.setItem("gkWebThemeIndex", currentThemeIndex);
+        }
+
+        function startAutoThemeCycle() {
+            if (autoThemeTimer) clearInterval(autoThemeTimer);
+            autoThemeTimer = setInterval(() => {
+                applyThemeByIndex(currentThemeIndex + 1);
+            }, 4000);
         }
 
         function applyAndSaveTheme(themeKey, themeName, event) {
-            if(event) event.preventDefault();
-            document.getElementById('selectedThemeText').innerText = themeName;
-            changeTheme(themeKey);
-            localStorage.setItem("gkWebThemeName", themeName);
+            if (event) event.preventDefault();
+            const foundIndex = themeOrder.findIndex(t => t.key === themeKey);
+            if (foundIndex !== -1) {
+                applyThemeByIndex(foundIndex);
+            } else {
+                document.getElementById('selectedThemeText').innerText = themeName;
+                changeTheme(themeKey);
+                localStorage.setItem("gkWebThemeName", themeName);
+            }
+            document.getElementById("themeDropdown").classList.remove("show");
+            // Manual selection ke baad 4 second timer fresh restart hoga
+            startAutoThemeCycle();
         }
 
         function changeTheme(selected) {
@@ -349,21 +460,39 @@
             localStorage.setItem("gkWebTheme", selected);
         }
 
-        window.onload = () => {
-            let savedTheme = localStorage.getItem("gkWebTheme");
-            let savedThemeName = localStorage.getItem("gkWebThemeName");
-            if(savedTheme && savedThemeName) {
-                document.getElementById('selectedThemeText').innerText = savedThemeName;
-                changeTheme(savedTheme);
+        // Refresh par turant next theme + har 4 second me auto change
+        function initAutoThemes() {
+            const savedIndex = parseInt(localStorage.getItem("gkWebThemeIndex"), 10);
+            if (isNaN(savedIndex)) {
+                currentThemeIndex = 0;
+            } else {
+                currentThemeIndex = (savedIndex + 1) % themeOrder.length;
             }
+            applyThemeByIndex(currentThemeIndex);
+            startAutoThemeCycle();
+        }
 
-            setTimeout(() => {
-                document.getElementById('loader').style.opacity = '0';
-                setTimeout(() => { document.getElementById('loader').style.display = 'none'; }, 800);
-            }, 2000); 
-            
+        let loaderHidden = false;
+        function hideLoader() {
+            if (loaderHidden) return;
+            loaderHidden = true;
+            const loader = document.getElementById('loader');
+            if (loader) {
+                loader.style.opacity = '0';
+                setTimeout(() => { loader.style.display = 'none'; }, 800);
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            initAutoThemes();
             fetchNotices();
-        };
+            // Failsafe: network slow hone par bhi 3.5 sec me loader hat jayega
+            setTimeout(hideLoader, 3500);
+        });
+
+        window.addEventListener("load", () => {
+            setTimeout(hideLoader, 1500);
+        });
 
         function showNotice(message) {
             let toast = document.getElementById("custom-toast");
@@ -373,19 +502,27 @@
         }
 
         function fetchNotices() {
-            fetch(API_URL + "?action=getNotices").then(r=>r.json()).then(d => {
-                let board = document.getElementById('vertical-notices');
-                if(d.status === "success" && d.notices.length > 0) {
-                    let html = "";
-                    d.notices.forEach((notice, index) => {
-                        let sticker = (index < 2) ? `<span class="new-sticker">NEW</span>` : "";
-                        html += `<div class="notice-line">${sticker} ${notice}</div>`;
-                    });
-                    board.innerHTML = html;
-                } else {
-                    board.innerHTML = `<div class="notice-line">Welcome to Gurukul School Official Website.</div>`;
-                }
-            }).catch(e => console.log("Notices failed to load."));
+            fetch(API_URL + "?action=getNotices")
+                .then(r => r.json())
+                .then(d => {
+                    let board = document.getElementById('vertical-notices');
+                    if (d.status === "success" && d.notices && d.notices.length > 0) {
+                        let html = "";
+                        d.notices.forEach((notice, index) => {
+                            let sticker = (index < 2) ? `<span class="new-sticker">NEW</span>` : "";
+                            html += `<div class="notice-line">${sticker} ${notice}</div>`;
+                        });
+                        board.innerHTML = html;
+                    } else {
+                        board.innerHTML = `<div class="notice-line">Welcome to Gurukul School Official Website.</div>`;
+                    }
+                })
+                .catch(() => {
+                    let board = document.getElementById('vertical-notices');
+                    if (board) {
+                        board.innerHTML = `<div class="notice-line">Welcome to Gurukul School Official Website.</div>`;
+                    }
+                });
         }
     </script>
 </body>
