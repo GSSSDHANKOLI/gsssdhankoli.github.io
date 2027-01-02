@@ -1,0 +1,1763 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>शिक्षक भर्ती आवेदन (Teacher Recruitment) | गुरुकुल स्कूल धनकोली</title>
+    <meta name="description" content="Apply Online for Teaching & Staff Vacancies at Gurukul Senior Secondary School, Bhadasar Road, Dhankoli (Rajasthan - 341516).">
+    <meta name="slot-title" content="शिक्षक भर्ती आवेदन (Teacher Recruitment)">
+    <meta name="slot-desc" content="Science, Arts, Primary व Computer शिक्षक पदों के लिए ऑनलाइन आवेदन करें।">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Noto+Sans+Devanagari:wght@500;600;700;800;900&family=Outfit:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <link rel="manifest" href="manifest.json">
+    <script>
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('sw.js');
+      }
+    </script>
+
+    <style>
+        /* --- DYNAMIC THEME VARIABLES (11 AUTO-CHANGING THEMES) --- */
+        :root {
+            --bg-color: #f1f5f9;
+            --text-color: #0f172a;
+            --text-soft: #1e293b;
+            --card-bg: #ffffff;
+            --soft-bg: #f8fafc;
+            --quote-bg: #fef9c3;
+            --quote-border: #eab308;
+            --badge-bg: #dbeafe;
+            --badge-text: #1e3a8a;
+            --nav-bg: #111827;
+            --header-bg: linear-gradient(-45deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3);
+            --btn-grad: linear-gradient(45deg, #1e3a8a, #9333ea);
+            --btn-text: #ffffff;
+            --btn-shadow: rgba(30, 58, 138, 0.35);
+            --border-color: #cbd5e1;
+            --notice-accent: #e11d48;
+            --heading-color: #0f172a;
+            --icon-color: #16a34a;
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Outfit', 'Noto Sans Devanagari', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-weight: 600;
+            letter-spacing: 0.15px;
+            transition: background-color 0.6s ease, color 0.6s ease;
+            overflow-x: hidden;
+            width: 100%;
+            -webkit-font-smoothing: antialiased;
+        }
+        a { text-decoration: none; }
+
+        /* =========================================================
+           NAVI UPI STYLE OFFICIAL 3D COIN SWIPE SCHOOL LOADER
+        ========================================================= */
+        #loader-overlay {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 50% 42%, #132145 0%, #070d1f 70%, #030712 100%);
+            z-index: 999999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            transition: opacity 0.7s ease, visibility 0.7s ease;
+            overflow: hidden;
+        }
+        #loader-overlay.hide-loader {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .coin-stage {
+            position: relative;
+            width: 170px;
+            height: 170px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            perspective: 1000px;
+        }
+        .pulse-ring {
+            position: absolute;
+            width: 128px;
+            height: 128px;
+            border-radius: 50%;
+            border: 2px solid rgba(250, 204, 21, 0.55);
+            animation: naviPulse 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        }
+        .pulse-ring.ring-2 {
+            animation-delay: 0.6s;
+            border-color: rgba(56, 189, 248, 0.45);
+        }
+        .coin-swipe-track {
+            width: 118px;
+            height: 118px;
+            transform-style: preserve-3d;
+            animation: naviSwipeIn 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .school-coin {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            animation: naviCoinFlip 1.45s cubic-bezier(0.25, 0.9, 0.35, 1) infinite;
+        }
+        .coin-face {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 5px solid #facc15;
+            box-shadow: 0 0 0 3px #92400e, 0 0 32px rgba(250, 204, 21, 0.48), inset 0 0 18px rgba(255, 255, 255, 0.4);
+        }
+        .coin-front { background: #ffffff; }
+        .coin-front img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+        .coin-back {
+            transform: rotateY(180deg);
+            background: linear-gradient(135deg, #fef08a 0%, #eab308 45%, #a16207 100%);
+            flex-direction: column;
+            color: #1e1b4b;
+        }
+        .coin-back-code { font-family: 'Cinzel', serif; font-size: 26px; font-weight: 800; letter-spacing: 2px; line-height: 1; }
+        .coin-back-sub { font-size: 9px; font-weight: 800; letter-spacing: 1.5px; margin-top: 4px; text-transform: uppercase; }
+        .coin-face::after {
+            content: "";
+            position: absolute;
+            top: -20%;
+            left: -130%;
+            width: 70%;
+            height: 140%;
+            background: linear-gradient(110deg, transparent 0%, rgba(255,255,255,0.75) 50%, transparent 100%);
+            transform: skewX(-22deg);
+            animation: coinShimmer 1.45s ease-in-out infinite;
+        }
+        .loader-brand-title {
+            margin-top: 22px;
+            font-family: 'Cinzel', 'Noto Sans Devanagari', serif;
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            color: #ffffff;
+            text-align: center;
+            text-shadow: 0 2px 12px rgba(0,0,0,0.6);
+        }
+        .loader-brand-sub {
+            margin-top: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2.2px;
+            text-transform: uppercase;
+            color: #fde047;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .loader-progress-wrap {
+            width: 210px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.14);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 18px;
+        }
+        .loader-progress-bar {
+            width: 45%;
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #38bdf8, #facc15, #22c55e);
+            animation: progressSweep 1.2s ease-in-out infinite;
+        }
+
+        @keyframes naviSwipeIn {
+            0% { transform: translateX(-95px) translateY(35px) scale(0.55); opacity: 0; }
+            35% { opacity: 1; }
+            70% { transform: translateX(10px) translateY(-6px) scale(1.06); opacity: 1; }
+            100% { transform: translateX(0) translateY(0) scale(1); opacity: 1; }
+        }
+        @keyframes naviCoinFlip {
+            0% { transform: rotateY(0deg); }
+            50% { transform: rotateY(360deg); }
+            85% { transform: rotateY(720deg); }
+            100% { transform: rotateY(720deg); }
+        }
+        @keyframes naviPulse {
+            0% { transform: scale(0.85); opacity: 0.9; }
+            100% { transform: scale(1.75); opacity: 0; }
+        }
+        @keyframes coinShimmer {
+            0% { left: -130%; }
+            60%, 100% { left: 160%; }
+        }
+        @keyframes progressSweep {
+            0% { transform: translateX(-110%); }
+            100% { transform: translateX(260%); }
+        }
+
+        /* =========================================================
+           OFFICIAL HEADER WITH 3 LEADERSHIP PHOTOS
+        ========================================================= */
+        .main-header {
+            background: var(--header-bg);
+            background-size: 400% 400%;
+            animation: rainbowFlow 8s ease infinite;
+            padding: 18px 14px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.22);
+            transition: background 0.6s ease;
+        }
+        @keyframes rainbowFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .header-inner {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+        .header-brand { display: flex; flex-direction: column; align-items: center; }
+        .logo-container img {
+            width: 78px;
+            height: 78px;
+            border-radius: 50%;
+            border: 3px solid #ffffff;
+            background: #ffffff;
+            object-fit: cover;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+        }
+        .logo-container img:hover { transform: scale(1.06); }
+        .school-title {
+            font-family: 'Cinzel', 'Noto Sans Devanagari', serif;
+            font-size: 22px;
+            font-weight: 800;
+            margin-top: 8px;
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.5);
+            letter-spacing: 0.4px;
+        }
+        .school-subtitle {
+            font-size: 12.5px;
+            font-weight: 700;
+            opacity: 0.96;
+            margin-top: 3px;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+        }
+        .officials-strip {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            gap: 10px;
+            width: 100%;
+            max-width: 440px;
+        }
+        .official-card {
+            flex: 1;
+            background: rgba(0, 0, 0, 0.32);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border: 1.5px solid rgba(255, 255, 255, 0.42);
+            border-radius: 12px;
+            padding: 8px 6px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.24);
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+        .official-card:hover { transform: translateY(-3px); background: rgba(0, 0, 0, 0.46); }
+        .official-photo {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: top center;
+            border: 2.5px solid #ffffff;
+            background: #ffffff;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.32);
+            margin-bottom: 6px;
+        }
+        .official-role {
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: #fde047;
+            line-height: 1.2;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.65);
+        }
+        .official-name {
+            font-size: 11.5px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-top: 2px;
+            line-height: 1.2;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.65);
+        }
+
+        /* =========================================================
+           MOBILE-FIXED NAVBAR + HI/EN + 11 AUTO THEMES
+        ========================================================= */
+        .navbar-wrapper {
+            background: var(--nav-bg);
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.25);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: background 0.6s ease;
+            width: 100%;
+        }
+        .navbar-row { width: 100%; display: flex; align-items: center; position: relative; }
+        .navbar {
+            overflow-x: auto;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            width: 100%;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+            scroll-behavior: smooth;
+        }
+        .navbar::-webkit-scrollbar { display: none; }
+        .navbar a {
+            color: #ffffff;
+            padding: 13px 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.35px;
+            transition: 0.3s;
+            flex-shrink: 0;
+        }
+        .navbar a:hover { background: rgba(255,255,255,0.12); }
+        .navbar a.active {
+            color: #fde047;
+            border-bottom: 3px solid #fde047;
+            background: rgba(255,255,255,0.06);
+        }
+        .navbar a.app-link {
+            background: var(--icon-color);
+            color: #ffffff;
+            transition: background 0.6s ease;
+        }
+        .nav-scroll-hint {
+            position: absolute;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: 34px;
+            background: linear-gradient(90deg, transparent, var(--nav-bg) 70%);
+            border: none;
+            color: #fde047;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 6px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 7px 12px;
+            border-top: 1px solid rgba(255,255,255,0.12);
+            background: rgba(0, 0, 0, 0.22);
+            width: 100%;
+        }
+        .lang-switch-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            border: 1.5px solid rgba(253, 224, 71, 0.75);
+            border-radius: 999px;
+            padding: 5px 11px;
+            font-family: 'Outfit', 'Noto Sans Devanagari', sans-serif;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            white-space: nowrap;
+        }
+        .lang-switch-btn:hover { background: #fde047; color: #0f172a; }
+        .lang-pill-tag {
+            background: #fde047;
+            color: #0f172a;
+            font-size: 10px;
+            font-weight: 900;
+            padding: 2px 6px;
+            border-radius: 999px;
+        }
+        .lang-switch-btn:hover .lang-pill-tag { background: #0f172a; color: #fde047; }
+
+        .custom-theme-dropdown { position: relative; flex-shrink: 0; }
+        .theme-dropbtn {
+            background: var(--btn-grad);
+            color: var(--btn-text);
+            padding: 6px 11px;
+            font-size: 12px;
+            font-weight: 800;
+            border: 1px solid rgba(255,255,255,0.28);
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 2px 10px var(--btn-shadow);
+            transition: all 0.4s;
+            white-space: nowrap;
+        }
+        .theme-dropbtn:hover { filter: brightness(1.1); }
+        .theme-dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 115%;
+            background-color: var(--card-bg);
+            min-width: 195px;
+            box-shadow: 0px 10px 25px rgba(0,0,0,0.32);
+            z-index: 1001;
+            border-radius: 10px;
+            border: 2px solid var(--border-color);
+            overflow: hidden;
+            max-height: 340px;
+            overflow-y: auto;
+        }
+        .theme-dropdown-content.show { display: block; animation: dropFade 0.25s ease; }
+        .theme-dropdown-content a {
+            color: var(--text-color);
+            padding: 11px 15px;
+            display: block;
+            font-weight: 700;
+            font-size: 13.5px;
+            border-bottom: 1px solid var(--border-color);
+            transition: all 0.25s ease;
+        }
+        .theme-dropdown-content a:last-child { border-bottom: none; }
+        .theme-dropdown-content a:hover { background: var(--btn-grad); color: var(--btn-text); padding-left: 20px; }
+        @keyframes dropFade { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- AUTO LIVE STATUS BAR --- */
+        .live-status-bar {
+            background: var(--card-bg);
+            border-bottom: 1.5px solid var(--border-color);
+            padding: 7px 14px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 6px 14px;
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--text-color);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            transition: background 0.6s ease, color 0.6s ease, border-color 0.6s ease;
+        }
+        .live-chip { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+        .session-pill {
+            background: var(--btn-grad);
+            color: var(--btn-text);
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 0.3px;
+        }
+        .status-pill {
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 0.25px;
+        }
+        .status-pill.open { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+        .status-pill.closed { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+        /* --- EDGE SWIPE & COMMON CARDS --- */
+        .edge-swipe-pill {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%) scale(0.85);
+            z-index: 9500;
+            background: rgba(15, 23, 42, 0.92);
+            color: #fde047;
+            border: 2px solid #fde047;
+            padding: 12px 18px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+        .edge-swipe-pill.left-edge { left: 16px; }
+        .edge-swipe-pill.right-edge { right: 16px; }
+        .edge-swipe-pill.visible { opacity: 1; transform: translateY(-50%) scale(1); }
+
+        .container {
+            padding: 22px 15px 38px;
+            max-width: 920px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        .card {
+            background: var(--card-bg);
+            border-radius: 18px;
+            padding: 24px 20px;
+            margin-bottom: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border: 1.5px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+            transition: background 0.6s ease, border-color 0.6s ease, color 0.6s ease;
+        }
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 100%;
+            background: var(--btn-grad);
+            transition: background 0.6s ease;
+        }
+        .highlight-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 800;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 11px;
+            border: 1px solid var(--border-color);
+            transition: all 0.6s ease;
+        }
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.25);
+            display: inline-block;
+        }
+        .card h2 {
+            font-family: 'Playfair Display', 'Noto Sans Devanagari', serif;
+            color: var(--heading-color);
+            font-size: 24px;
+            font-weight: 900;
+            margin: 0 0 10px 0;
+            line-height: 1.3;
+            transition: color 0.6s ease;
+        }
+        .card-sub {
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--text-soft);
+            margin: 0 0 18px 0;
+            line-height: 1.65;
+        }
+
+        /* Form Elements */
+        .form-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+        .form-group.full { grid-column: 1 / -1; }
+        .form-label {
+            display: block;
+            font-weight: 800;
+            margin-bottom: 6px;
+            color: var(--text-color);
+            font-size: 13.5px;
+        }
+        .form-input {
+            width: 100%;
+            padding: 12px 13px;
+            border: 1.5px solid var(--border-color);
+            border-radius: 10px;
+            font-family: 'Outfit', 'Noto Sans Devanagari', sans-serif;
+            font-size: 14.5px;
+            font-weight: 700;
+            background: var(--soft-bg);
+            color: var(--text-color);
+            outline: none;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.5s ease;
+        }
+        .form-input:focus {
+            border-color: var(--notice-accent);
+            box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.14);
+        }
+        textarea.form-input { min-height: 88px; resize: vertical; }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px 18px;
+            margin-top: 16px;
+            background: linear-gradient(45deg, #16a34a, #059669);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 800;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 6px 20px rgba(22, 163, 74, 0.35);
+            transition: transform 0.25s ease, filter 0.25s ease;
+        }
+        .submit-btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
+
+        /* Confirmation / Reference Slip */
+        .slip-box {
+            display: none;
+            margin-top: 20px;
+            background: var(--soft-bg);
+            border: 2px dashed var(--icon-color);
+            border-radius: 14px;
+            padding: 18px 16px;
+        }
+        .slip-box.show { display: block; }
+        .slip-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            border-bottom: 1.5px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+        }
+        .slip-id {
+            background: var(--btn-grad);
+            color: var(--btn-text);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+        }
+        .slip-rows {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 7px;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--text-soft);
+        }
+        .slip-rows strong { color: var(--text-color); font-weight: 900; }
+        .slip-actions {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-top: 14px;
+        }
+        .slip-btn {
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: none;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: var(--btn-grad);
+            color: var(--btn-text);
+        }
+        .slip-btn.wa { background: linear-gradient(45deg, #16a34a, #059669); color: #ffffff; }
+
+        .page-nav-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-top: 8px;
+        }
+        .nav-step-btn {
+            background: var(--btn-grad);
+            color: var(--btn-text);
+            padding: 15px 14px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-align: center;
+            box-shadow: 0 6px 18px var(--btn-shadow);
+            transition: transform 0.25s ease, filter 0.25s ease;
+        }
+        .nav-step-btn.prev-btn {
+            background: var(--nav-bg);
+            color: #ffffff;
+            border: 1.5px solid var(--border-color);
+            box-shadow: 0 4px 14px rgba(0,0,0,0.16);
+        }
+        .nav-step-btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+
+        #custom-toast {
+            visibility: hidden;
+            min-width: 240px;
+            background: #0f172a;
+            color: #fde047;
+            border: 1.5px solid #fde047;
+            text-align: center;
+            border-radius: 999px;
+            padding: 12px 20px;
+            position: fixed;
+            z-index: 100000;
+            left: 50%;
+            bottom: 24px;
+            font-size: 14px;
+            font-weight: 800;
+            transform: translateX(-50%);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+            opacity: 0;
+            transition: opacity 0.35s ease, bottom 0.35s ease;
+        }
+        #custom-toast.show { visibility: visible; opacity: 1; bottom: 40px; }
+
+        footer {
+            background: var(--nav-bg);
+            color: #ffffff;
+            padding: 36px 20px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 700;
+            margin-top: 26px;
+            transition: background 0.6s ease;
+        }
+        footer p { margin: 0; }
+        .footer-sub { opacity: 0.78; margin-top: 8px; font-size: 12.5px; font-weight: 600; }
+
+        @media (min-width: 768px) {
+            .main-header { padding: 26px 28px; text-align: left; }
+            .header-inner { flex-direction: row; justify-content: space-between; align-items: center; }
+            .header-brand { flex-direction: row; align-items: center; gap: 16px; }
+            .logo-container img { width: 92px; height: 92px; }
+            .school-title { font-size: 27px; margin-top: 0; }
+            .school-subtitle { font-size: 14px; }
+
+            .officials-strip { width: auto; max-width: none; gap: 14px; }
+            .official-card { width: 124px; flex: none; padding: 10px 8px; }
+            .official-photo { width: 70px; height: 70px; }
+            .official-role { font-size: 11px; }
+            .official-name { font-size: 13px; }
+
+            .navbar-wrapper { flex-direction: row; justify-content: space-between; padding: 0 18px; }
+            .navbar-row { flex: 1; width: auto; }
+            .navbar { justify-content: center; }
+            .navbar a { padding: 15px 16px; font-size: 13.5px; }
+            .nav-scroll-hint { display: none; }
+            .nav-controls { width: auto; border-top: none; background: transparent; padding: 0 0 0 10px; justify-content: flex-end; }
+            .card { padding: 30px 28px; }
+            .card h2 { font-size: 27px; }
+            .form-grid { grid-template-columns: 1fr 1fr; }
+            .slip-rows { grid-template-columns: 1fr 1fr; }
+            .slip-actions { grid-template-columns: 1fr 1fr; }
+        }
+        @media print {
+            #loader-overlay, .navbar-wrapper, .live-status-bar, .edge-swipe-pill,
+            .page-nav-buttons, #custom-toast, .slip-actions, form { display: none !important; }
+            body { background: #fff !important; color: #000 !important; }
+            .card { box-shadow: none !important; border: 1px solid #999 !important; }
+        }
+        .jobs-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+        .job-card {
+            background: var(--soft-bg);
+            border: 1.5px solid var(--border-color);
+            border-left: 5px solid var(--notice-accent);
+            border-radius: 14px;
+            padding: 15px 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+            transition: transform 0.25s ease, border-color 0.3s ease;
+        }
+        .job-card:hover { transform: translateY(-2px); border-color: var(--heading-color); }
+        .job-tag {
+            display: inline-block;
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 10.5px;
+            font-weight: 900;
+            padding: 3px 9px;
+            border-radius: 999px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+        .job-card h3 { margin: 0 0 4px; font-size: 16px; font-weight: 900; color: var(--text-color); }
+        .job-card p { margin: 0; font-size: 13px; font-weight: 700; color: var(--text-soft); line-height: 1.5; }
+        .job-qual { font-size: 12px; font-weight: 800; color: var(--notice-accent); margin-top: 5px; }
+        .select-post-btn {
+            align-self: flex-start;
+            background: var(--btn-grad);
+            color: var(--btn-text);
+            border: none;
+            border-radius: 8px;
+            padding: 8px 14px;
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+        .proc-step {
+            background: var(--soft-bg);
+            border: 1.5px solid var(--border-color);
+            border-radius: 14px;
+            padding: 14px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        .proc-num {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--btn-grad);
+            color: var(--btn-text);
+            font-size: 15px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .proc-step strong { display: block; font-size: 14.5px; font-weight: 900; color: var(--text-color); margin-bottom: 3px; }
+        .proc-step span { font-size: 13px; font-weight: 700; color: var(--text-soft); line-height: 1.5; }
+
+        .cv-tip-box {
+            background: var(--quote-bg);
+            border-left: 5px solid var(--quote-border);
+            border-radius: 0 10px 10px 0;
+            padding: 11px 14px;
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--text-color);
+            margin-top: 14px;
+            line-height: 1.55;
+        }
+        .hr-desk {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        .hr-btn {
+            padding: 13px 14px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: var(--btn-grad);
+            color: var(--btn-text);
+        }
+        .hr-btn.wa { background: linear-gradient(45deg, #16a34a, #059669); color: #ffffff; }
+
+        @media (min-width: 768px) {
+            .jobs-grid { grid-template-columns: repeat(2, 1fr); }
+            .process-grid { grid-template-columns: repeat(3, 1fr); }
+            .hr-desk { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="custom-toast"></div>
+
+    <!-- NAVI UPI STYLE OFFICIAL 3D SCHOOL COIN LOADER -->
+    <div id="loader-overlay" aria-label="Loading">
+        <div class="coin-stage">
+            <div class="pulse-ring"></div>
+            <div class="pulse-ring ring-2"></div>
+            <div class="coin-swipe-track">
+                <div class="school-coin">
+                    <div class="coin-face coin-front">
+                        <img src="https://gsssdhankoli.github.io/Logo.png/logo.png"
+                             onerror="this.onerror=null; this.src='https://i.ibb.co/HTjCh8gd/1000100841.jpg';"
+                             alt="Gurukul School Logo">
+                    </div>
+                    <div class="coin-face coin-back">
+                        <div class="coin-back-code">GSSS</div>
+                        <div class="coin-back-sub">DHANKOLI</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="loader-brand-title" data-i18n="loaderTitle">GURUKUL SCHOOL DHANKOLI</div>
+        <div class="loader-brand-sub">
+            <i class="fas fa-shield-halved"></i>
+            <span data-i18n="loaderSub">CAREER PORTAL • LOADING</span>
+        </div>
+        <div class="loader-progress-wrap">
+            <div class="loader-progress-bar"></div>
+        </div>
+    </div>
+
+    <!-- EDGE SWIPE FEEDBACK PILLS -->
+    <div id="swipeLeftPill" class="edge-swipe-pill left-edge">
+        <i class="fas fa-arrow-left"></i> <span data-i18n="swipePrevPage">होम (Home)</span>
+    </div>
+    <div id="swipeRightPill" class="edge-swipe-pill right-edge">
+        <span data-i18n="swipeNextPage">संपर्क (Contact)</span> <i class="fas fa-arrow-right"></i>
+    </div>
+
+    <!-- OFFICIAL HEADER WITH 3 LEADERSHIP PHOTOS -->
+    <div class="main-header">
+        <div class="header-inner">
+            <div class="header-brand">
+                <div class="logo-container">
+                    <img src="https://gsssdhankoli.github.io/Logo.png/logo.png"
+                         onerror="this.onerror=null; this.src='https://i.ibb.co/HTjCh8gd/1000100841.jpg';"
+                         alt="School Logo">
+                </div>
+                <div>
+                    <div class="school-title" data-i18n="schoolTitle">Gurukul School Dhankoli</div>
+                    <div class="school-subtitle" data-i18n="schoolSubtitle">Gurukul Senior Secondary School, Dhankoli (Maulasar)</div>
+                </div>
+            </div>
+
+            <div class="officials-strip">
+                <div class="official-card">
+                    <img class="official-photo"
+                         src="https://drive.google.com/thumbnail?id=16vpSxkijxjvgVOM7FVXf471B9zLNhM4u&sz=w400"
+                         onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/16vpSxkijxjvgVOM7FVXf471B9zLNhM4u';"
+                         referrerpolicy="no-referrer" alt="Director R.C. Royal">
+                    <div class="official-role" data-i18n="roleDirector">Director</div>
+                    <div class="official-name">R.C. Royal</div>
+                </div>
+                <div class="official-card">
+                    <img class="official-photo"
+                         src="https://drive.google.com/thumbnail?id=1iiPxkyFOgkrNAG7Df-PdWU9Tc5_FHt-M&sz=w400"
+                         onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1iiPxkyFOgkrNAG7Df-PdWU9Tc5_FHt-M';"
+                         referrerpolicy="no-referrer" alt="Chairman H.S. Royal">
+                    <div class="official-role" data-i18n="roleChairman">Chairman</div>
+                    <div class="official-name">H.S. Royal</div>
+                </div>
+                <div class="official-card">
+                    <img class="official-photo"
+                         src="https://drive.google.com/thumbnail?id=1WvXCqd5jBZq9gBFc3cAozAn6R6X9TS8s&sz=w400"
+                         onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1WvXCqd5jBZq9gBFc3cAozAn6R6X9TS8s';"
+                         referrerpolicy="no-referrer" alt="Treasurer O.P. Royal">
+                    <div class="official-role" data-i18n="roleTreasurer">Treasurer</div>
+                    <div class="official-name">O.P. Royal</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MOBILE-FIXED NAVBAR + HI/EN + 11 AUTO THEMES -->
+    <div class="navbar-wrapper">
+        <div class="navbar-row">
+            <div class="navbar" id="mainNavbar">
+                <a href="index.html" data-i18n="navHome">HOME</a>
+                <a href="about.html" data-i18n="navAbout">ABOUT US</a>
+                <a href="gallery.html" data-i18n="navGallery">GALLERY</a>
+                <a href="admission.html" data-i18n="navAdmission">ADMISSION</a>
+                <a href="fees.html" data-i18n="navFees">FEES</a>
+                <a href="contact.html" data-i18n="navContact">CONTACT</a>
+                <a href="https://gurukulreciptnoreply-sudo.github.io/Gurukul-app/" target="_blank" rel="noopener noreferrer" class="app-link" data-i18n="navApp">DOWNLOAD APP</a>
+            </div>
+            <button type="button" class="nav-scroll-hint" onclick="scrollNavRight()" aria-label="Scroll Menu">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+
+        <div class="nav-controls">
+            <button type="button" class="lang-switch-btn" id="langToggleBtn" onclick="toggleLanguage()" title="Switch Hindi / English">
+                <i class="fas fa-language"></i>
+                <span id="langSwitchLabel">English</span>
+                <span class="lang-pill-tag" id="langPillTag">हिन्दी</span>
+            </button>
+
+            <div class="custom-theme-dropdown">
+                <button type="button" class="theme-dropbtn" onclick="toggleThemeDropdown()">
+                    <span id="selectedThemeText">🟢 Default</span> <i class="fas fa-palette"></i>
+                </button>
+                <div class="theme-dropdown-content" id="themeDropdown">
+                    <a href="#" onclick="applyAndSaveTheme('default', '🟢 Default', event)">🟢 Default Theme</a>
+                    <a href="#" onclick="applyAndSaveTheme('dark', '🌙 Dark', event)">🌙 Dark Mode</a>
+                    <a href="#" onclick="applyAndSaveTheme('neon', '💫 Neon', event)">💫 Cyber Neon</a>
+                    <a href="#" onclick="applyAndSaveTheme('ocean', '🌊 Ocean', event)">🌊 Deep Ocean</a>
+                    <a href="#" onclick="applyAndSaveTheme('forest', '🌲 Forest', event)">🌲 Nature Forest</a>
+                    <a href="#" onclick="applyAndSaveTheme('sunset', '🌅 Sunset', event)">🌅 Sunset Glow</a>
+                    <a href="#" onclick="applyAndSaveTheme('royal', '👑 Royal', event)">👑 Royal Purple</a>
+                    <a href="#" onclick="applyAndSaveTheme('hacker', '💻 Matrix', event)">💻 Hacker Matrix</a>
+                    <a href="#" onclick="applyAndSaveTheme('rose', '🌹 Rose', event)">🌹 Rose Pink</a>
+                    <a href="#" onclick="applyAndSaveTheme('midnight', '🌃 Midnight', event)">🌃 Midnight City</a>
+                    <a href="#" onclick="applyAndSaveTheme('coffee', '☕ Coffee', event)">☕ Coffee Bean</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AUTO LIVE SESSION, DATE, TIME & SCHOOL STATUS BAR -->
+    <div class="live-status-bar" id="liveStatusBar">
+        <span class="session-pill" id="liveSessionPill">🎓 सत्र</span>
+        <span class="live-chip"><i class="far fa-clock" style="color:var(--notice-accent);"></i> <span id="liveClockText">--</span></span>
+        <span class="status-pill open" id="liveOfficePill">●</span>
+    </div>
+
+    <main class="container">
+
+        <!-- 1. HERO CARD -->
+        <section class="card">
+            <span class="highlight-badge"><span class="live-dot"></span> <span data-i18n="heroBadge">भर्ती प्रक्रिया चालू है</span></span>
+            <h2 data-i18n="heroTitle">👩‍🏫 गुरुकुल सीनियर सेकेंडरी स्कूल — शिक्षक भर्ती</h2>
+            <p class="card-sub" data-i18n="heroDesc">यदि आप शिक्षण के प्रति समर्पित, योग्य और अनुभवी शिक्षक हैं, तो गुरुकुल परिवार (धनकोली) से जुड़ें। नीचे उपलब्ध पदों में से अपनी योग्यता अनुसार पद चुनें और सीधे ऑनलाइन आवेदन करें।</p>
+        </section>
+
+        <!-- 2. OPEN VACANCIES -->
+        <section class="card">
+            <span class="highlight-badge" data-i18n="vacBadge">Open Positions • उपलब्ध पद</span>
+            <h2 data-i18n="vacTitle">📋 वर्तमान में उपलब्ध शिक्षक व स्टाफ पद</h2>
+            <div class="jobs-grid">
+                <div class="job-card">
+                    <div>
+                        <span class="job-tag">PGT • Class 11th &amp; 12th</span>
+                        <h3 data-i18n="j1Title">व्याख्याता — विज्ञान संकाय (Science)</h3>
+                        <p data-i18n="j1Desc">भौतिक विज्ञान (Physics), रसायन विज्ञान (Chemistry), गणित (Maths), जीव विज्ञान (Biology)</p>
+                        <div class="job-qual" data-i18n="j1Qual">योग्यता: M.Sc. + B.Ed. (अनुभवी को प्राथमिकता)</div>
+                    </div>
+                    <button type="button" class="select-post-btn" onclick="pickPost('PGT Lecturer - Science (11th-12th)')">
+                        <i class="fas fa-arrow-down"></i> <span data-i18n="btnApplyThis">इस पद पर आवेदन करें</span>
+                    </button>
+                </div>
+
+                <div class="job-card">
+                    <div>
+                        <span class="job-tag">PGT • Class 11th &amp; 12th</span>
+                        <h3 data-i18n="j2Title">व्याख्याता — कला संकाय (Arts)</h3>
+                        <p data-i18n="j2Desc">भूगोल (Geography), इतिहास (History), राजनीति विज्ञान (Pol. Science), हिंदी साहित्य</p>
+                        <div class="job-qual" data-i18n="j2Qual">योग्यता: M.A. + B.Ed.</div>
+                    </div>
+                    <button type="button" class="select-post-btn" onclick="pickPost('PGT Lecturer - Arts (11th-12th)')">
+                        <i class="fas fa-arrow-down"></i> <span data-i18n="btnApplyThis">इस पद पर आवेदन करें</span>
+                    </button>
+                </div>
+
+                <div class="job-card">
+                    <div>
+                        <span class="job-tag">TGT • Class 6th to 10th</span>
+                        <h3 data-i18n="j3Title">वरिष्ठ अध्यापक (Secondary / Middle)</h3>
+                        <p data-i18n="j3Desc">गणित, विज्ञान, अंग्रेज़ी, सामाजिक विज्ञान, हिंदी एवं संस्कृत (RBSE बोर्ड अनुभव)</p>
+                        <div class="job-qual" data-i18n="j3Qual">योग्यता: B.Sc. / B.A. + B.Ed.</div>
+                    </div>
+                    <button type="button" class="select-post-btn" onclick="pickPost('TGT Teacher (6th-10th)')">
+                        <i class="fas fa-arrow-down"></i> <span data-i18n="btnApplyThis">इस पद पर आवेदन करें</span>
+                    </button>
+                </div>
+
+                <div class="job-card">
+                    <div>
+                        <span class="job-tag">PRT &amp; Pre-Primary • Nursery to 5th</span>
+                        <h3 data-i18n="j4Title">प्राइमरी व प्री-प्राइमरी शिक्षक (All Subjects)</h3>
+                        <p data-i18n="j4Desc">अंग्रेज़ी व हिंदी माध्यम में नर्सरी से कक्षा 5वीं तक के बच्चों के लिए रचनात्मक शिक्षण</p>
+                        <div class="job-qual" data-i18n="j4Qual">योग्यता: BSTC / D.El.Ed. / NTT / B.Ed.</div>
+                    </div>
+                    <button type="button" class="select-post-btn" onclick="pickPost('Primary / Pre-Primary Teacher (Nursery-5th)')">
+                        <i class="fas fa-arrow-down"></i> <span data-i18n="btnApplyThis">इस पद पर आवेदन करें</span>
+                    </button>
+                </div>
+
+                <div class="job-card" style="grid-column: 1 / -1;">
+                    <div>
+                        <span class="job-tag">Technical &amp; Admin</span>
+                        <h3 data-i18n="j5Title">कंप्यूटर शिक्षक / स्मार्ट क्लास व ऑफिस स्टाफ</h3>
+                        <p data-i18n="j5Desc">कंप्यूटर लैब संचालन, टाइपिंग (हिंदी/अंग्रेज़ी), ऑनलाइन पोर्टल कार्य व स्कूल रिकॉर्ड प्रबंधन</p>
+                        <div class="job-qual" data-i18n="j5Qual">योग्यता: BCA / PGDCA / MCA / RS-CIT + कंप्यूटर दक्षता</div>
+                    </div>
+                    <button type="button" class="select-post-btn" onclick="pickPost('Computer Teacher / Office Staff')">
+                        <i class="fas fa-arrow-down"></i> <span data-i18n="btnApplyThis">इस पद पर आवेदन करें</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SELECTION PROCESS -->
+        <section class="card">
+            <span class="highlight-badge" data-i18n="procBadge">Selection Process • चयन प्रक्रिया</span>
+            <h2 data-i18n="procTitle">⚡ चयन के 3 आसान चरण</h2>
+            <div class="process-grid">
+                <div class="proc-step">
+                    <div class="proc-num">1</div>
+                    <div>
+                        <strong data-i18n="pr1Head">ऑनलाइन आवेदन व बायोडाटा</strong>
+                        <span data-i18n="pr1Sub">नीचे दिया फॉर्म भरें और व्हाट्सएप पर अपना Resume/CV PDF भेजें।</span>
+                    </div>
+                </div>
+                <div class="proc-step">
+                    <div class="proc-num">2</div>
+                    <div>
+                        <strong data-i18n="pr2Head">डेमो क्लास (Demo Lecture)</strong>
+                        <span data-i18n="pr2Sub">शॉर्टलिस्ट अभ्यर्थियों को स्कूल में अपने विषय की डेमो क्लास देनी होगी।</span>
+                    </div>
+                </div>
+                <div class="proc-step">
+                    <div class="proc-num">3</div>
+                    <div>
+                        <strong data-i18n="pr3Head">साक्षात्कार व नियुक्ति</strong>
+                        <span data-i18n="pr3Sub">डायरेक्टर व चेयरमैन के साथ इंटरव्यू के बाद वेतन व जॉइनिंग तय होगी।</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. ONLINE TEACHER APPLICATION FORM -->
+        <section class="card" id="teacherFormCard">
+            <span class="highlight-badge" data-i18n="formBadge">Online Application • शिक्षक आवेदन पत्र</span>
+            <h2 data-i18n="formTitle">📝 शिक्षक भर्ती आवेदन फॉर्म (Apply Now)</h2>
+            <p class="card-sub" data-i18n="formSub">नीचे अपना विवरण भरें — सबमिट करते ही आपका आवेदन स्कूल प्रबंधन के व्हाट्सएप पर खुल जाएगा। वहीं आप अपना Resume/CV (PDF) भी अटैच कर सकते हैं।</p>
+
+            <form id="teacherForm" onsubmit="submitTeacherForm(); return false;">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label" for="tName" data-i18n="lblName">आवेदक का पूरा नाम *</label>
+                        <input type="text" id="tName" class="form-input" data-ph-hi="अपना पूरा नाम लिखें" data-ph-en="Enter Full Name" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="tGuardian" data-i18n="lblGuardian">पिता / पति का नाम *</label>
+                        <input type="text" id="tGuardian" class="form-input" data-ph-hi="पिता या पति का नाम" data-ph-en="Father's / Husband's Name" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="tGender" data-i18n="lblGender">लिंग (Gender) *</label>
+                        <select id="tGender" class="form-input" required>
+                            <option value="Male">पुरुष (Male)</option>
+                            <option value="Female">महिला (Female)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="tDob" data-i18n="lblDob">जन्म तिथि (DOB) *</label>
+                        <input type="date" id="tDob" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="tPost" data-i18n="lblPost">आवेदित पद (Post Applying For) *</label>
+                        <select id="tPost" class="form-input" required>
+                            <option value="">-- पद चुनें / Select Post --</option>
+                            <option value="PGT Lecturer - Science (11th-12th)">PGT Lecturer — Science (11th–12th)</option>
+                            <option value="PGT Lecturer - Arts (11th-12th)">PGT Lecturer — Arts (11th–12th)</option>
+                            <option value="TGT Teacher (6th-10th)">TGT Teacher (6th–10th)</option>
+                            <option value="Primary / Pre-Primary Teacher (Nursery-5th)">Primary / Pre-Primary Teacher (Nursery–5th)</option>
+                            <option value="Computer Teacher / Office Staff">Computer Teacher / Office Staff</option>
+                            <option value="PTI / Sports Coach">PTI / Sports Coach</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="tSubject" data-i18n="lblSubject">मुख्य विषय (Subject Specialization) *</label>
+                        <input type="text" id="tSubject" class="form-input" data-ph-hi="जैसे: Physics, Maths, English, All Primary" data-ph-en="e.g. Physics, Maths, English, All Primary" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="tQual" data-i18n="lblQual">उच्चतम शैक्षणिक योग्यता *</label>
+                        <input type="text" id="tQual" class="form-input" data-ph-hi="जैसे: M.Sc. (Maths) + B.Ed. / BSTC" data-ph-en="e.g. M.Sc. + B.Ed. / B.A. + BSTC" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="tExp" data-i18n="lblExp">शिक्षण अनुभव (Experience) *</label>
+                        <select id="tExp" class="form-input" required>
+                            <option value="Fresher (0 Years)">Fresher (नए आवेदक)</option>
+                            <option value="1-2 Years">1 – 2 वर्ष (Years)</option>
+                            <option value="3-5 Years">3 – 5 वर्ष (Years)</option>
+                            <option value="5+ Years">5+ वर्ष (Senior Experience)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="tMedium" data-i18n="lblMedium">पढ़ाने का माध्यम (Medium) *</label>
+                        <select id="tMedium" class="form-input" required>
+                            <option value="Hindi & English Both">हिन्दी व अंग्रेज़ी दोनों (Both)</option>
+                            <option value="Hindi Medium">केवल हिन्दी माध्यम (Hindi)</option>
+                            <option value="English Medium">केवल अंग्रेज़ी माध्यम (English)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="tSalary" data-i18n="lblSalary">अपेक्षित मासिक वेतन (वैकल्पिक)</label>
+                        <input type="text" id="tSalary" class="form-input" data-ph-hi="जैसे: ₹15,000 / नियमानुसार" data-ph-en="e.g. ₹15,000 / Negotiable">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="tMobile" data-i18n="lblMobile">मोबाइल / व्हाट्सएप नंबर *</label>
+                        <input type="tel" id="tMobile" class="form-input" inputmode="numeric" maxlength="10" pattern="[0-9]10" data-ph-hi="10 अंकों का मोबाइल नंबर" data-ph-en="10 Digit Mobile Number" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="tCity" data-i18n="lblCity">निवास स्थान (गाँव / शहर / जिला) *</label>
+                        <input type="text" id="tCity" class="form-input" data-ph-hi="जैसे: मौलासर, डीडवाना-कुचामन" data-ph-en="e.g. Maulasar, Didwana-Kuchaman" required>
+                    </div>
+                    <div class="form-group full">
+                        <label class="form-label" for="tAbout" data-i18n="lblAbout">अतिरिक्त योग्यता / पिछले स्कूल का अनुभव (वैकल्पिक)</label>
+                        <textarea id="tAbout" class="form-input" data-ph-hi="अपनी बोर्ड क्लास की उपलब्धियाँ, कंप्यूटर ज्ञान या विशेष कौशल लिखें..." data-ph-en="Mention board result highlights, computer skills, or previous school experience..."></textarea>
+                    </div>
+                </div>
+
+                <div class="cv-tip-box" data-i18n="cvTip">
+                    📎 सुझाव: नीचे बटन दबाने पर व्हाट्सएप चैट खुलेगी — संदेश भेजने के तुरंत बाद उसी चैट में अपना Resume / CV (PDF) और डिग्री की फोटो भी अटैच कर दें।
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    <i class="fab fa-whatsapp" style="font-size:20px;"></i>
+                    <span data-i18n="btnSubmit">आवेदन स्लिप बनाएँ व WhatsApp पर भेजें</span>
+                </button>
+            </form>
+
+            <!-- Instant Application Reference Slip -->
+            <div class="slip-box" id="jobSlipBox">
+                <div class="slip-head">
+                    <strong style="font-size:16px; color:var(--heading-color);" data-i18n="slipHeading">✅ आवेदन संदर्भ स्लिप (Application Slip)</strong>
+                    <span class="slip-id" id="jobSlipId">GSSS-JOB-0000</span>
+                </div>
+                <div class="slip-rows" id="jobSlipDetails"></div>
+                <div class="slip-actions">
+                    <button type="button" class="slip-btn wa" id="reopenJobWaBtn"><i class="fab fa-whatsapp"></i> <span data-i18n="btnReopenWa">WhatsApp पर फिर से भेजें</span></button>
+                    <button type="button" class="slip-btn" onclick="window.print()"><i class="fas fa-print"></i> <span data-i18n="btnPrintSlip">स्लिप प्रिंट / PDF सेव करें</span></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. DIRECT MANAGEMENT HR HELPLINE -->
+        <section class="card">
+            <span class="highlight-badge" data-i18n="hrBadge">Direct Management • भर्ती हेल्पलाइन</span>
+            <h2 data-i18n="hrTitle">📞 साक्षात्कार व भर्ती पूछताछ हेतु संपर्क</h2>
+            <p class="card-sub" data-i18n="hrDesc">भाड़ासर रोड, धनकोली (मौलासर), जिला डीडवाना-कुचामन (341516) — डेमो क्लास व इंटरव्यू के समय की जानकारी के लिए संपर्क करें:</p>
+            <div class="hr-desk">
+                <a href="tel:9772564359" class="hr-btn"><i class="fas fa-phone-volume"></i> Director: 9772564359</a>
+                <a href="tel:9887071127" class="hr-btn wa"><i class="fas fa-phone-volume"></i> Chairman: 9887071127</a>
+            </div>
+        </section>
+
+        <div class="page-nav-buttons">
+            <a href="index.html" class="nav-step-btn prev-btn">
+                <i class="fas fa-arrow-left"></i>
+                <span data-i18n="btnBackHome">होम पेज</span>
+            </a>
+            <a href="contact.html" class="nav-step-btn">
+                <span data-i18n="btnGoContact">संपर्क करें</span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </main>
+
+    <footer>
+        <p data-i18n="footerCopy">© Gurukul Senior Secondary School, Dhankoli | All Rights Reserved</p>
+        <p class="footer-sub" data-i18n="footerDev">Developed by Piyush Royal</p>
+    </footer>
+
+    <script>
+        /* --- AUTO SESSION, LIVE CLOCK & SEASONAL TIMING --- */
+        function getGurukulAutoMeta() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = now.getMonth() + 1;
+            const day = now.getDay();
+            const totalMins = now.getHours() * 60 + now.getMinutes();
+
+            const session = year + "-" + String(year + 1).slice(-2);
+            const isSummer = (month >= 4 && month <= 9);
+            const openMins = isSummer ? (7 * 60 + 30) : (9 * 60);
+            const closeMins = isSummer ? (13 * 60 + 30) : (15 * 60);
+            const isOfficeOpen = (day !== 0) && (totalMins >= openMins && totalMins < closeMins);
+
+            const timingHi = isSummer
+                ? "ग्रीष्मकालीन समय (अप्रैल–सितंबर): 07:30 AM – 01:30 PM"
+                : "शीतकालीन समय (अक्टूबर–मार्च): 09:00 AM – 03:00 PM";
+            const timingEn = isSummer
+                ? "Summer Timing (Apr–Sep): 07:30 AM – 01:30 PM"
+                : "Winter Timing (Oct–Mar): 09:00 AM – 03:00 PM";
+            const shortHours = isSummer ? "07:30 AM – 01:30 PM" : "09:00 AM – 03:00 PM";
+            return { now, year, session, isSummer, isOfficeOpen, timingHi, timingEn, shortHours };
+        }
+
+        const GK_META = getGurukulAutoMeta();
+        const AUTO_YEAR = String(GK_META.year);
+        const AUTO_SESSION = GK_META.session;
+
+        function updateLiveStatusBar(lang) {
+            const m = getGurukulAutoMeta();
+            const isEn = (lang === "en");
+            const sessEl = document.getElementById("liveSessionPill");
+            if (sessEl) sessEl.textContent = isEn ? `🎓 Session ${m.session}` : `🎓 सत्र ${m.session}`;
+            const clockEl = document.getElementById("liveClockText");
+            if (clockEl) {
+                try {
+                    const locale = isEn ? "en-IN" : "hi-IN";
+                    const dateStr = m.now.toLocaleDateString(locale, { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+                    const timeStr = m.now.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true });
+                    clockEl.textContent = `${dateStr} • ${timeStr}`;
+                } catch (e) { clockEl.textContent = m.now.toLocaleString(); }
+            }
+            const officeEl = document.getElementById("liveOfficePill");
+            if (officeEl) {
+                officeEl.className = "status-pill " + (m.isOfficeOpen ? "open" : "closed");
+                officeEl.textContent = m.isOfficeOpen
+                    ? (isEn ? `🟢 Office Open (${m.shortHours})` : `🟢 स्कूल ऑफिस खुला है (${m.shortHours})`)
+                    : (isEn ? `🔴 Office Closed (${m.shortHours})` : `🔴 ऑफिस बंद है (${m.shortHours})`);
+            }
+        }
+
+        function startLiveClock() {
+            const getLang = () => (typeof currentLang !== "undefined" ? currentLang : "hi");
+            updateLiveStatusBar(getLang());
+            setInterval(() => updateLiveStatusBar(getLang()), 1000);
+        }
+
+        /* --- 11 AUTO-CHANGING THEMES --- */
+        const themes = {
+            'default':  { bg: '#f1f5f9', text: '#0f172a', textSoft: '#1e293b', card: '#ffffff', softBg: '#f8fafc', quoteBg: '#fef9c3', quoteBorder: '#eab308', badgeBg: '#dbeafe', badgeText: '#1e3a8a', nav: '#111827', header: 'linear-gradient(-45deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3)', btnGrad: 'linear-gradient(45deg, #1e3a8a, #9333ea)', btnText: '#ffffff', btnShadow: 'rgba(30, 58, 138, 0.35)', borderCol: '#cbd5e1', noticeAccent: '#e11d48', headingCol: '#0f172a', iconCol: '#16a34a' },
+            'dark':     { bg: '#0b0f19', text: '#f8fafc', textSoft: '#e2e8f0', card: '#161e2e', softBg: '#1e293b', quoteBg: '#1e293b', quoteBorder: '#38bdf8', badgeBg: '#1e3a8a', badgeText: '#e0f2fe', nav: '#020617', header: 'linear-gradient(-45deg, #0f172a, #1e293b, #0f172a)', btnGrad: 'linear-gradient(45deg, #2563eb, #10b981)', btnText: '#ffffff', btnShadow: 'rgba(37, 99, 235, 0.35)', borderCol: '#334155', noticeAccent: '#10b981', headingCol: '#38bdf8', iconCol: '#34d399' },
+            'neon':     { bg: '#090b10', text: '#e0ffff', textSoft: '#a5f3fc', card: '#131b26', softBg: '#1b2636', quoteBg: '#162032', quoteBorder: '#00f3ff', badgeBg: '#3b0764', badgeText: '#f0abfc', nav: '#000000', header: 'linear-gradient(-45deg, #ff007f, #7928ca, #00f3ff)', btnGrad: 'linear-gradient(45deg, #ff007f, #00f3ff)', btnText: '#ffffff', btnShadow: 'rgba(255, 0, 127, 0.45)', borderCol: '#ff007f', noticeAccent: '#ff007f', headingCol: '#00f3ff', iconCol: '#ff007f' },
+            'ocean':    { bg: '#e0f2f1', text: '#00251f', textSoft: '#003d33', card: '#ffffff', softBg: '#f0fdfa', quoteBg: '#ccfbf1', quoteBorder: '#0d9488', badgeBg: '#ccfbf1', badgeText: '#004d40', nav: '#004d40', header: 'linear-gradient(45deg, #004d40, #00897b, #4db6ac)', btnGrad: 'linear-gradient(45deg, #00695c, #0d9488)', btnText: '#ffffff', btnShadow: 'rgba(0,105,92,0.38)', borderCol: '#99f6e4', noticeAccent: '#00796b', headingCol: '#003d33', iconCol: '#00796b' },
+            'forest':   { bg: '#ecfdf5', text: '#14330a', textSoft: '#1e4610', card: '#ffffff', softBg: '#f0fdf4', quoteBg: '#dcfce7', quoteBorder: '#16a34a', badgeBg: '#dcfce7', badgeText: '#14532d', nav: '#14532d', header: 'linear-gradient(45deg, #1b5e20, #4caf50, #81c784)', btnGrad: 'linear-gradient(45deg, #166534, #22c55e)', btnText: '#ffffff', btnShadow: 'rgba(22,101,52,0.38)', borderCol: '#bbf7d0', noticeAccent: '#15803d', headingCol: '#14532d', iconCol: '#16a34a' },
+            'sunset':   { bg: '#fff7ed', text: '#431407', textSoft: '#7c2d12', card: '#ffffff', softBg: '#ffedd5', quoteBg: '#fed7aa', quoteBorder: '#ea580c', badgeBg: '#ffedd5', badgeText: '#9a3412', nav: '#9a3412', header: 'linear-gradient(45deg, #bf360c, #ff5722, #ffb74d)', btnGrad: 'linear-gradient(45deg, #c2410c, #f97316)', btnText: '#ffffff', btnShadow: 'rgba(194,65,12,0.38)', borderCol: '#fdba74', noticeAccent: '#ea580c', headingCol: '#7c2d12', iconCol: '#ea580c' },
+            'royal':    { bg: '#f5f3ff', text: '#2e1065', textSoft: '#3b0764', card: '#ffffff', softBg: '#f3e8ff', quoteBg: '#ede9fe', quoteBorder: '#7c3aed', badgeBg: '#ede9fe', badgeText: '#4c1d95', nav: '#2e1065', header: 'linear-gradient(45deg, #4a148c, #7b1fa2, #ce93d8)', btnGrad: 'linear-gradient(45deg, #5b21b6, #9333ea)', btnText: '#ffffff', btnShadow: 'rgba(91,33,182,0.38)', borderCol: '#d8b4fe', noticeAccent: '#7c3aed', headingCol: '#3b0764', iconCol: '#7c3aed' },
+            'hacker':   { bg: '#000000', text: '#4ade80', textSoft: '#86efac', card: '#0a0f0a', softBg: '#0f1c0f', quoteBg: '#071a07', quoteBorder: '#22c55e', badgeBg: '#052e16', badgeText: '#4ade80', nav: '#021a02', header: 'linear-gradient(45deg, #001100, #003300, #001100)', btnGrad: 'linear-gradient(45deg, #15803d, #22c55e)', btnText: '#000000', btnShadow: 'rgba(34,197,94,0.4)', borderCol: '#16a34a', noticeAccent: '#22c55e', headingCol: '#4ade80', iconCol: '#22c55e' },
+            'rose':     { bg: '#fff1f2', text: '#4c0519', textSoft: '#881337', card: '#ffffff', softBg: '#ffe4e6', quoteBg: '#ffe4e6', quoteBorder: '#e11d48', badgeBg: '#ffe4e6', badgeText: '#881337', nav: '#881337', header: 'linear-gradient(45deg, #880e4f, #d81b60, #f48fb1)', btnGrad: 'linear-gradient(45deg, #9f1239, #e11d48)', btnText: '#ffffff', btnShadow: 'rgba(159,18,57,0.38)', borderCol: '#fda4af', noticeAccent: '#e11d48', headingCol: '#881337', iconCol: '#e11d48' },
+            'midnight': { bg: '#111827', text: '#f8fafc', textSoft: '#e2e8f0', card: '#1e293b', softBg: '#0f172a', quoteBg: '#0f172a', quoteBorder: '#f43f5e', badgeBg: '#4c0519', badgeText: '#fda4af', nav: '#0f172a', header: 'linear-gradient(45deg, #0f3460, #16213e, #1a1a2e)', btnGrad: 'linear-gradient(45deg, #0f3460, #e94560)', btnText: '#ffffff', btnShadow: 'rgba(233,69,96,0.4)', borderCol: '#334155', noticeAccent: '#f43f5e', headingCol: '#fb7185', iconCol: '#f43f5e' },
+            'coffee':   { bg: '#f5efe6', text: '#26140c', textSoft: '#3e2723', card: '#ffffff', softBg: '#f3ece4', quoteBg: '#e7d8c9', quoteBorder: '#795548', badgeBg: '#e7d8c9', badgeText: '#3e2723', nav: '#3e2723', header: 'linear-gradient(45deg, #3e2723, #5d4037, #bcaaa4)', btnGrad: 'linear-gradient(45deg, #4e342e, #8d6e63)', btnText: '#ffffff', btnShadow: 'rgba(78,52,46,0.38)', borderCol: '#d7ccc8', noticeAccent: '#6d4c41', headingCol: '#3e2723', iconCol: '#6d4c41' }
+        };
+
+        const themeOrder = [
+            { key: 'default',  name: '🟢 Default' },
+            { key: 'dark',     name: '🌙 Dark' },
+            { key: 'neon',     name: '💫 Neon' },
+            { key: 'ocean',    name: '🌊 Ocean' },
+            { key: 'forest',   name: '🌲 Forest' },
+            { key: 'sunset',   name: '🌅 Sunset' },
+            { key: 'royal',    name: '👑 Royal' },
+            { key: 'hacker',   name: '💻 Matrix' },
+            { key: 'rose',     name: '🌹 Rose' },
+            { key: 'midnight', name: '🌃 Midnight' },
+            { key: 'coffee',   name: '☕ Coffee' }
+        ];
+
+        let currentThemeIndex = 0;
+        let autoThemeTimer = null;
+
+        function toggleThemeDropdown() { document.getElementById("themeDropdown").classList.toggle("show"); }
+        function scrollNavRight() { const nav = document.getElementById("mainNavbar"); if (nav) nav.scrollBy({ left: 160, behavior: "smooth" }); }
+
+        document.addEventListener("click", function(event) {
+            if (!event.target.matches('.theme-dropbtn') && !event.target.closest('.theme-dropbtn')) {
+                const dropdowns = document.getElementsByClassName("theme-dropdown-content");
+                for (let i = 0; i < dropdowns.length; i++) dropdowns[i].classList.remove('show');
+            }
+        });
+
+        function applyThemeByIndex(index) {
+            currentThemeIndex = index % themeOrder.length;
+            const item = themeOrder[currentThemeIndex];
+            const labelEl = document.getElementById('selectedThemeText');
+            if (labelEl) labelEl.innerText = item.name;
+            changeTheme(item.key);
+            localStorage.setItem("gkWebThemeName", item.name);
+            localStorage.setItem("gkWebThemeIndex", currentThemeIndex);
+        }
+
+        function startAutoThemeCycle() {
+            if (autoThemeTimer) clearInterval(autoThemeTimer);
+            autoThemeTimer = setInterval(() => applyThemeByIndex(currentThemeIndex + 1), 4000);
+        }
+
+        function applyAndSaveTheme(themeKey, themeName, event) {
+            if (event) event.preventDefault();
+            const foundIndex = themeOrder.findIndex(t => t.key === themeKey);
+            if (foundIndex !== -1) applyThemeByIndex(foundIndex);
+            else { document.getElementById('selectedThemeText').innerText = themeName; changeTheme(themeKey); localStorage.setItem("gkWebThemeName", themeName); }
+            document.getElementById("themeDropdown").classList.remove("show");
+            startAutoThemeCycle();
+        }
+
+        function changeTheme(selected) {
+            const t = themes[selected] || themes['default'];
+            const root = document.documentElement.style;
+            root.setProperty('--bg-color', t.bg);
+            root.setProperty('--text-color', t.text);
+            root.setProperty('--text-soft', t.textSoft);
+            root.setProperty('--card-bg', t.card);
+            root.setProperty('--soft-bg', t.softBg);
+            root.setProperty('--quote-bg', t.quoteBg);
+            root.setProperty('--quote-border', t.quoteBorder);
+            root.setProperty('--badge-bg', t.badgeBg);
+            root.setProperty('--badge-text', t.badgeText);
+            root.setProperty('--nav-bg', t.nav);
+            root.setProperty('--header-bg', t.header);
+            root.setProperty('--btn-grad', t.btnGrad);
+            root.setProperty('--btn-text', t.btnText);
+            root.setProperty('--btn-shadow', t.btnShadow);
+            root.setProperty('--border-color', t.borderCol);
+            root.setProperty('--notice-accent', t.noticeAccent);
+            root.setProperty('--heading-color', t.headingCol);
+            root.setProperty('--icon-color', t.iconCol);
+            localStorage.setItem("gkWebTheme", selected);
+        }
+
+        function initAutoThemes() {
+            const savedIndex = parseInt(localStorage.getItem("gkWebThemeIndex"), 10);
+            currentThemeIndex = isNaN(savedIndex) ? 0 : (savedIndex + 1) % themeOrder.length;
+            applyThemeByIndex(currentThemeIndex);
+            startAutoThemeCycle();
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById("custom-toast");
+            if (!t) return;
+            t.textContent = msg;
+            t.classList.add("show");
+            setTimeout(() => t.classList.remove("show"), 2600);
+        }
+
+        function initSwipeNavigation(prevUrl, nextUrl) {
+            let touchStartX = 0, touchStartY = 0, touchValid = false;
+            const leftPill = document.getElementById("swipeLeftPill");
+            const rightPill = document.getElementById("swipeRightPill");
+            document.addEventListener("touchstart", (e) => {
+                if (e.touches.length !== 1) return;
+                touchStartX = e.touches[0].clientX;
+                touchStartY = e.touches[0].clientY;
+                touchValid = !e.target.closest(".navbar, .officials-strip, .theme-dropdown-content, form, input, select, textarea, button");
+            }, { passive: true });
+            document.addEventListener("touchmove", (e) => {
+                if (!touchValid || e.touches.length !== 1) return;
+                const dx = e.touches[0].clientX - touchStartX, dy = e.touches[0].clientY - touchStartY;
+                if (Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+                    leftPill.classList.toggle("visible", dx > 0);
+                    rightPill.classList.toggle("visible", dx < 0);
+                } else {
+                    leftPill.classList.remove("visible");
+                    rightPill.classList.remove("visible");
+                }
+            }, { passive: true });
+            document.addEventListener("touchend", (e) => {
+                leftPill.classList.remove("visible");
+                rightPill.classList.remove("visible");
+                if (!touchValid || !e.changedTouches || !e.changedTouches.length) return;
+                const dx = e.changedTouches[0].clientX - touchStartX, dy = e.changedTouches[0].clientY - touchStartY;
+                if (Math.abs(dx) >= 85 && Math.abs(dx) > Math.abs(dy) * 1.45) {
+                    window.location.href = (dx < 0) ? nextUrl : prevUrl;
+                }
+                touchValid = false;
+            }, { passive: true });
+        }
+
+        let loaderHidden = false;
+        function hideLoader() {
+            if (loaderHidden) return;
+            loaderHidden = true;
+            const loader = document.getElementById('loader-overlay');
+            if (loader) {
+                loader.classList.add('hide-loader');
+                setTimeout(() => { loader.style.display = 'none'; }, 750);
+            }
+        }
+
+        const translations = {
+            hi: {
+                pageTitle: "शिक्षक भर्ती " + AUTO_SESSION + " | गुरुकुल स्कूल धनकोली",
+                loaderTitle: "गुरुकुल स्कूल धनकोली",
+                loaderSub: "शिक्षक भर्ती पोर्टल " + AUTO_SESSION + " • लोड हो रहा है",
+                schoolTitle: "गुरुकुल स्कूल धनकोली",
+                schoolSubtitle: "भाड़ासर रोड, धनकोली (मौलासर), राजस्थान - 341516",
+                roleDirector: "निदेशक (Director)",
+                roleChairman: "अध्यक्ष (Chairman)",
+                roleTreasurer: "कोषाध्यक्ष (Treasurer)",
+                navHome: "होम",
+                navAbout: "हमारे बारे में",
+                navGallery: "गैलरी",
+                navAdmission: "प्रवेश",
+                navFees: "शुल्क (Fees)",
+                navContact: "संपर्क",
+                navApp: "ऐप डाउनलोड",
+                swipePrevPage: "होम (Home)",
+                swipeNextPage: "संपर्क (Contact)",
+                heroBadge: "सत्र " + AUTO_SESSION + " • भर्ती प्रक्रिया चालू है",
+                heroTitle: "👩‍🏫 गुरुकुल सीनियर सेकेंडरी स्कूल — शिक्षक भर्ती (" + AUTO_SESSION + ")",
+                heroDesc: "यदि आप शिक्षण के प्रति समर्पित, योग्य और अनुभवी शिक्षक हैं, तो गुरुकुल परिवार (धनकोली) से जुड़ें। नीचे उपलब्ध पदों में से अपनी योग्यता अनुसार पद चुनें और सीधे ऑनलाइन आवेदन करें।",
+                vacBadge: "उपलब्ध पद • Open Positions",
+                vacTitle: "📋 वर्तमान में उपलब्ध शिक्षक व स्टाफ पद",
+                j1Title: "व्याख्याता — विज्ञान संकाय (Science)",
+                j1Desc: "भौतिक विज्ञान (Physics), रसायन विज्ञान (Chemistry), गणित (Maths), जीव विज्ञान (Biology)",
+                j1Qual: "योग्यता: M.Sc. + B.Ed. (अनुभवी को प्राथमिकता)",
+                j2Title: "व्याख्याता — कला संकाय (Arts)",
+                j2Desc: "भूगोल (Geography), इतिहास (History), राजनीति विज्ञान (Pol. Science), हिंदी साहित्य",
+                j2Qual: "योग्यता: M.A. + B.Ed.",
+                j3Title: "वरिष्ठ अध्यापक (Secondary / Middle)",
+                j3Desc: "गणित, विज्ञान, अंग्रेज़ी, सामाजिक विज्ञान, हिंदी एवं संस्कृत (RBSE बोर्ड अनुभव)",
+                j3Qual: "योग्यता: B.Sc. / B.A. + B.Ed.",
+                j4Title: "प्राइमरी व प्री-प्राइमरी शिक्षक (All Subjects)",
+                j4Desc: "अंग्रेज़ी व हिंदी माध्यम में नर्सरी से कक्षा 5वीं तक के बच्चों के लिए रचनात्मक शिक्षण",
+                j4Qual: "योग्यता: BSTC / D.El.Ed. / NTT / B.Ed.",
+                j5Title: "कंप्यूटर शिक्षक / स्मार्ट क्लास व ऑफिस स्टाफ",
+                j5Desc: "कंप्यूटर लैब संचालन, टाइपिंग (हिंदी/अंग्रेज़ी), ऑनलाइन पोर्टल कार्य व स्कूल रिकॉर्ड प्रबंधन",
+                j5Qual: "योग्यता: BCA / PGDCA / MCA / RS-CIT + कंप्यूटर दक्षता",
+                btnApplyThis: "इस पद पर आवेदन करें",
+                procBadge: "चयन प्रक्रिया • Selection Process",
+                procTitle: "⚡ चयन के 3 आसान चरण",
+                pr1Head: "ऑनलाइन आवेदन व बायोडाटा",
+                pr1Sub: "नीचे दिया फॉर्म भरें और व्हाट्सएप पर अपना Resume/CV PDF भेजें।",
+                pr2Head: "डेमो क्लास (Demo Lecture)",
+                pr2Sub: "शॉर्टलिस्ट अभ्यर्थियों को स्कूल में अपने विषय की डेमो क्लास देनी होगी।",
+                pr3Head: "साक्षात्कार व नियुक्ति",
+                pr3Sub: "डायरेक्टर व चेयरमैन के साथ इंटरव्यू के बाद वेतन व जॉइनिंग तय होगी।",
+                formBadge: "ऑनलाइन आवेदन • Teacher Apply Form",
+                formTitle: "📝 शिक्षक भर्ती आवेदन फॉर्म (Apply Now)",
+                formSub: "नीचे अपना विवरण भरें — सबमिट करते ही आपका आवेदन स्कूल प्रबंधन के व्हाट्सएप पर खुल जाएगा। वहीं आप अपना Resume/CV (PDF) भी अटैच कर सकते हैं।",
+                lblName: "आवेदक का पूरा नाम *",
+                lblGuardian: "पिता / पति का नाम *",
+                lblGender: "लिंग (Gender) *",
+                lblDob: "जन्म तिथि (DOB) *",
+                lblPost: "आवेदित पद (Post Applying For) *",
+                lblSubject: "मुख्य विषय (Subject Specialization) *",
+                lblQual: "उच्चतम शैक्षणिक योग्यता *",
+                lblExp: "शिक्षण अनुभव (Experience) *",
+                lblMedium: "पढ़ाने का माध्यम (Medium) *",
+                lblSalary: "अपेक्षित मासिक वेतन (वैकल्पिक)",
+                lblMobile: "मोबाइल / व्हाट्सएप नंबर *",
+                lblCity: "निवास स्थान (गाँव / शहर / जिला) *",
+                lblAbout: "अतिरिक्त योग्यता / पिछले स्कूल का अनुभव (वैकल्पिक)",
+                cvTip: "📎 सुझाव: नीचे बटन दबाने पर व्हाट्सएप चैट खुलेगी — संदेश भेजने के तुरंत बाद उसी चैट में अपना Resume / CV (PDF) भी अटैच कर दें।",
+                btnSubmit: "आवेदन स्लिप बनाएँ व WhatsApp पर भेजें",
+                slipHeading: "✅ आवेदन संदर्भ स्लिप (Application Slip)",
+                btnReopenWa: "WhatsApp पर फिर से भेजें",
+                btnPrintSlip: "स्लिप प्रिंट / PDF सेव करें",
+                hrBadge: "सीधा संपर्क • भर्ती हेल्पलाइन",
+                hrTitle: "📞 साक्षात्कार व भर्ती पूछताछ हेतु संपर्क",
+                hrDesc: "भाड़ासर रोड, धनकोली (मौलासर), जिला डीडवाना-कुचामन (341516) — " + GK_META.timingHi,
+                btnBackHome: "होम पेज",
+                btnGoContact: "संपर्क करें",
+                footerCopy: "© " + AUTO_SESSION + " गुरुकुल सीनियर सेकेंडरी स्कूल, धनकोली | सर्वाधिकार सुरक्षित",
+                footerDev: "डेवलपर: पीयूष रॉयल (Piyush Royal)",
+                switchBtnLabel: "English",
+                pillTag: "हिन्दी"
+            },
+            en: {
+                pageTitle: "Teacher Recruitment " + AUTO_SESSION + " | Gurukul School Dhankoli",
+                loaderTitle: "GURUKUL SCHOOL DHANKOLI",
+                loaderSub: "CAREER PORTAL " + AUTO_SESSION + " • LOADING",
+                schoolTitle: "Gurukul School Dhankoli",
+                schoolSubtitle: "Bhadasar Road, Dhankoli (Maulasar), Rajasthan - 341516",
+                roleDirector: "Director",
+                roleChairman: "Chairman",
+                roleTreasurer: "Treasurer",
+                navHome: "HOME",
+                navAbout: "ABOUT US",
+                navGallery: "GALLERY",
+                navAdmission: "ADMISSION",
+                navFees: "FEES",
+                navContact: "CONTACT",
+                navApp: "DOWNLOAD APP",
+                swipePrevPage: "Home Page",
+                swipeNextPage: "Contact Us",
+                heroBadge: "Session " + AUTO_SESSION + " • Hiring Open",
+                heroTitle: "👩‍🏫 Gurukul Senior Secondary School — Teacher Recruitment (" + AUTO_SESSION + ")",
+                heroDesc: "Join the Gurukul faculty team in Dhankoli. We welcome dedicated, qualified, and passionate educators. Select a suitable position below and apply online directly.",
+                vacBadge: "Open Positions • Vacancies",
+                vacTitle: "📋 Current Teaching & Staff Openings",
+                j1Title: "Lecturer (PGT) — Science Stream",
+                j1Desc: "Physics, Chemistry, Mathematics, Biology (Classes 11th & 12th RBSE)",
+                j1Qual: "Qualification: M.Sc. + B.Ed. (Experienced preferred)",
+                j2Title: "Lecturer (PGT) — Arts Stream",
+                j2Desc: "Geography, History, Political Science, Hindi Literature",
+                j2Qual: "Qualification: M.A. + B.Ed.",
+                j3Title: "Senior Teacher (TGT — Classes 6th to 10th)",
+                j3Desc: "Mathematics, Science, English, Social Science, Hindi & Sanskrit",
+                j3Qual: "Qualification: B.Sc. / B.A. + B.Ed.",
+                j4Title: "Primary & Pre-Primary Teacher (All Subjects)",
+                j4Desc: "Creative teaching for Nursery to Class 5th in English & Hindi Medium",
+                j4Qual: "Qualification: BSTC / D.El.Ed. / NTT / B.Ed.",
+                j5Title: "Computer Faculty / Smart Class & Office Staff",
+                j5Desc: "Computer lab instruction, Hindi/English typing, online portals & school administration",
+                j5Qual: "Qualification: BCA / PGDCA / MCA / RS-CIT + Computer Proficiency",
+                btnApplyThis: "Apply for This Post",
+                procBadge: "Selection Process • 3 Simple Steps",
+                procTitle: "⚡ How Hiring Works",
+                pr1Head: "Online Application & CV",
+                pr1Sub: "Submit the form below and attach your Resume/CV PDF on WhatsApp.",
+                pr2Head: "Classroom Demo Lecture",
+                pr2Sub: "Shortlisted candidates present a short demo lecture at the school campus.",
+                pr3Head: "Management Interview & Joining",
+                pr3Sub: "Final discussion on salary and joining with the Director & Chairman.",
+                formBadge: "Online Application • Career Form",
+                formTitle: "📝 Teacher Job Application Form",
+                formSub: "Fill in your details below — submitting opens school management's WhatsApp where you can also attach your Resume PDF.",
+                lblName: "Applicant Full Name *",
+                lblGuardian: "Father's / Husband's Name *",
+                lblGender: "Gender *",
+                lblDob: "Date of Birth *",
+                lblPost: "Post Applying For *",
+                lblSubject: "Primary Subject Specialization *",
+                lblQual: "Highest Qualification *",
+                lblExp: "Teaching Experience *",
+                lblMedium: "Teaching Medium Proficiency *",
+                lblSalary: "Expected Monthly Salary (Optional)",
+                lblMobile: "Mobile / WhatsApp Number *",
+                lblCity: "Current Village / City / District *",
+                lblAbout: "Key Achievements / Previous School Experience (Optional)",
+                cvTip: "📎 Tip: Clicking submit opens WhatsApp — right after sending the message, attach your Resume / CV (PDF) in the same chat.",
+                btnSubmit: "Generate Application Slip & Send on WhatsApp",
+                slipHeading: "✅ Application Reference Slip",
+                btnReopenWa: "Send Again on WhatsApp",
+                btnPrintSlip: "Print / Save Slip as PDF",
+                hrBadge: "Direct Management • Recruitment Desk",
+                hrTitle: "📞 Contact for Interview & Demo Schedule",
+                hrDesc: "Bhadasar Road, Dhankoli (Maulasar), Dist. Didwana-Kuchaman (341516) — " + GK_META.timingEn,
+                btnBackHome: "Home Page",
+                btnGoContact: "Contact Us",
+                footerCopy: "© " + AUTO_SESSION + " Gurukul Senior Secondary School, Dhankoli | All Rights Reserved",
+                footerDev: "Developed by Piyush Royal",
+                switchBtnLabel: "हिन्दी",
+                pillTag: "EN"
+            }
+        };
+
+        let currentLang = localStorage.getItem("gkWebLang") || "hi";
+        let lastJobWaUrl = "";
+
+        function applyLanguage(lang) {
+            currentLang = (lang === "en") ? "en" : "hi";
+            const dict = translations[currentLang];
+            document.documentElement.lang = currentLang;
+            document.title = dict.pageTitle;
+            document.querySelectorAll("[data-i18n]").forEach(el => {
+                const k = el.getAttribute("data-i18n");
+                if (dict[k]) el.textContent = dict[k];
+            });
+            document.querySelectorAll("[data-ph-hi]").forEach(el => {
+                el.placeholder = (currentLang === "hi") ? el.getAttribute("data-ph-hi") : el.getAttribute("data-ph-en");
+            });
+            document.getElementById("langSwitchLabel").textContent = dict.switchBtnLabel;
+            document.getElementById("langPillTag").textContent = dict.pillTag;
+            localStorage.setItem("gkWebLang", currentLang);
+            updateLiveStatusBar(currentLang);
+        }
+
+        function toggleLanguage() { applyLanguage(currentLang === "hi" ? "en" : "hi"); }
+
+        function pickPost(postVal) {
+            const sel = document.getElementById("tPost");
+            if (sel) sel.value = postVal;
+            const formCard = document.getElementById("teacherFormCard");
+            if (formCard) formCard.scrollIntoView({ behavior: "smooth", block: "start" });
+            showToast(currentLang === "hi" ? "✅ पद चुन लिया गया है — नीचे फॉर्म भरें" : "✅ Position selected — fill the form below");
+        }
+
+        function submitTeacherForm() {
+            const name = document.getElementById("tName").value.trim();
+            const guardian = document.getElementById("tGuardian").value.trim();
+            const gender = document.getElementById("tGender").value;
+            const dob = document.getElementById("tDob").value;
+            const post = document.getElementById("tPost").value;
+            const subject = document.getElementById("tSubject").value.trim();
+            const qual = document.getElementById("tQual").value.trim();
+            const exp = document.getElementById("tExp").value;
+            const med = document.getElementById("tMedium").value;
+            const salary = document.getElementById("tSalary").value.trim() || "Negotiable";
+            const mobile = document.getElementById("tMobile").value.trim();
+            const city = document.getElementById("tCity").value.trim();
+            const about = document.getElementById("tAbout").value.trim() || "N/A";
+
+            const randCode = String(Math.floor(1000 + Math.random() * 9000));
+            const appId = `GSSS-JOB-${AUTO_YEAR}-${randCode}`;
+
+            document.getElementById("jobSlipId").textContent = appId;
+            document.getElementById("jobSlipDetails").innerHTML = `
+                <div><strong>Applicant:</strong> ${name} (${gender})</div>
+                <div><strong>Guardian:</strong> ${guardian}</div>
+                <div><strong>Post:</strong> ${post}</div>
+                <div><strong>Subject:</strong> ${subject}</div>
+                <div><strong>Qualification:</strong> ${qual}</div>
+                <div><strong>Experience:</strong> ${exp} • ${med}</div>
+                <div><strong>Expected Salary:</strong> ${salary}</div>
+                <div><strong>Mobile:</strong> ${mobile}</div>
+                <div style="grid-column:1/-1;"><strong>Location:</strong> ${city}</div>
+            `;
+            const slipBox = document.getElementById("jobSlipBox");
+            slipBox.classList.add("show");
+            slipBox.scrollIntoView({ behavior: "smooth", block: "center" });
+
+            const lines = [
+                `👩‍🏫 *TEACHER JOB APPLICATION (${AUTO_SESSION})*`,
+                "🏫 *Gurukul Sr. Sec. School, Dhankoli*",
+                `🆔 *Ref. ID:* ${appId}`,
+                "",
+                `👤 *Name:* ${name} (${gender})`,
+                `👨 *Father/Husband:* ${guardian}`,
+                `🎂 *DOB:* ${dob}`,
+                `💼 *Post:* ${post}`,
+                `📚 *Subject:* ${subject}`,
+                `🎓 *Qualification:* ${qual}`,
+                `⏳ *Experience:* ${exp}`,
+                `🗣️ *Medium:* ${med}`,
+                `💰 *Expected Salary:* ${salary}`,
+                `📞 *Mobile:* ${mobile}`,
+                `📍 *City/Village:* ${city}`,
+                `📝 *Note:* ${about}`,
+                "",
+                "📎 (Attach Resume / CV PDF in this chat)"
+            ];
+
+            lastJobWaUrl = `https://wa.me/919772564359?text=${encodeURIComponent(lines.join("\n"))}`;
+            document.getElementById("reopenJobWaBtn").onclick = () => window.open(lastJobWaUrl, "_blank", "noopener,noreferrer");
+            showToast(currentLang === "hi" ? "✅ आवेदन स्लिप तैयार है!" : "✅ Application slip generated!");
+            window.open(lastJobWaUrl, "_blank", "noopener,noreferrer");
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            startLiveClock();
+            applyLanguage(currentLang);
+            initAutoThemes();
+            initSwipeNavigation("index.html", "contact.html");
+            setTimeout(hideLoader, 2600);
+        });
+        window.addEventListener("load", () => setTimeout(hideLoader, 1500));
+    </script>
+</body>
+</html>
