@@ -90,18 +90,23 @@
         .official-role { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: #fde047; line-height: 1.2; text-shadow: 1px 1px 3px rgba(0,0,0,0.6); }
         .official-name { font-size: 11.5px; font-weight: 700; color: #ffffff; margin-top: 2px; line-height: 1.2; text-shadow: 1px 1px 3px rgba(0,0,0,0.6); }
 
-        /* --- HORIZONTAL SCROLL FIX --- */
-        .navbar-wrapper { background: var(--nav-bg); display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 5px rgba(0,0,0,0.2); position: sticky; top: 0; z-index: 1000; transition: background 0.6s ease; width: 100%; }
-        .navbar { overflow-x: auto; white-space: nowrap; display: flex; align-items: center; flex: 1; scrollbar-width: none; }
+        /* --- MOBILE-FIXED NAVBAR (NO HIDDEN OPTIONS!) --- */
+        .navbar-wrapper { background: var(--nav-bg); display: flex; flex-direction: column; box-shadow: 0 2px 10px rgba(0,0,0,0.22); position: sticky; top: 0; z-index: 1000; transition: background 0.6s ease; width: 100%; }
+        .navbar-row { width: 100%; display: flex; align-items: center; position: relative; }
+        .navbar { overflow-x: auto; white-space: nowrap; display: flex; align-items: center; width: 100%; scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-behavior: smooth; }
         .navbar::-webkit-scrollbar { display: none; }
-        .navbar a { color: white; padding: 15px 18px; display: block; font-size: 14px; font-weight: 600; transition: 0.3s; }
+        .navbar a { color: white; padding: 13px 15px; display: inline-block; font-size: 13.5px; font-weight: 700; transition: 0.3s; flex-shrink: 0; }
         .navbar a:hover { background: rgba(255,255,255,0.1); }
         .navbar a.active { color: #f1c40f; border-bottom: 3px solid #f1c40f; }
         .navbar a.app-link { background: var(--icon-color); color: white; transition: background 0.6s ease; }
+        .nav-scroll-hint { position: absolute; right: 0; top: 0; bottom: 0; width: 34px; background: linear-gradient(90deg, transparent, var(--nav-bg) 70%); border: none; color: #fde047; display: flex; align-items: center; justify-content: flex-end; padding-right: 6px; cursor: pointer; font-size: 13px; }
+
+        .nav-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 12px; border-top: 1px solid rgba(255,255,255,0.12); background: rgba(0, 0, 0, 0.22); width: 100%; }
+        .swipe-mini-hint { color: #fde047; font-size: 11.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; opacity: 0.95; }
 
         /* --- CUSTOM PROFESSIONAL THEME DROPDOWN --- */
-        .custom-theme-dropdown { position: relative; margin-left: 8px; margin-right: 12px; flex-shrink: 0; }
-        .theme-dropbtn { background: var(--btn-grad); color: var(--btn-text); padding: 8px 13px; font-size: 13px; font-weight: bold; border: 1px solid rgba(255,255,255,0.25); border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 8px; box-shadow: 0 2px 10px var(--btn-shadow); transition: all 0.4s; white-space: nowrap; }
+        .custom-theme-dropdown { position: relative; flex-shrink: 0; }
+        .theme-dropbtn { background: var(--btn-grad); color: var(--btn-text); padding: 7px 12px; font-size: 12.5px; font-weight: bold; border: 1px solid rgba(255,255,255,0.25); border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 7px; box-shadow: 0 2px 10px var(--btn-shadow); transition: all 0.4s; white-space: nowrap; }
         .theme-dropbtn:hover { filter: brightness(1.1); transform: translateY(-1px); }
         .theme-dropdown-content { display: none; position: absolute; right: 0; top: 110%; background-color: var(--card-bg); min-width: 200px; box-shadow: 0px 8px 20px rgba(0,0,0,0.3); z-index: 1001; border-radius: 8px; border: 2px solid var(--border-color); overflow: hidden; max-height: 350px; overflow-y: auto; }
         .theme-dropdown-content.show { display: block; animation: dropFade 0.3s ease; }
@@ -112,6 +117,12 @@
         .theme-dropdown-content::-webkit-scrollbar { width: 5px; }
         .theme-dropdown-content::-webkit-scrollbar-track { background: var(--card-bg); }
         .theme-dropdown-content::-webkit-scrollbar-thumb { background: var(--notice-accent); border-radius: 5px; }
+
+        /* --- EDGE SWIPE INDICATOR (LEFT/RIGHT PAGE NAVIGATION) --- */
+        .edge-swipe-pill { position: fixed; top: 50%; transform: translateY(-50%) scale(0.85); z-index: 9500; background: rgba(15, 23, 42, 0.92); color: #fde047; border: 2px solid #fde047; padding: 12px 18px; border-radius: 999px; font-size: 14px; font-weight: 800; display: flex; align-items: center; gap: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.45); opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease; }
+        .edge-swipe-pill.left-edge { left: 16px; }
+        .edge-swipe-pill.right-edge { right: 16px; }
+        .edge-swipe-pill.visible { opacity: 1; transform: translateY(-50%) scale(1); }
 
         /* --- NOTICES --- */
         .notice-board-container { background: var(--notice-accent); padding: 5px; transition: background 0.6s ease; }
@@ -184,8 +195,13 @@
             .official-role { font-size: 11px; }
             .official-name { font-size: 13px; }
 
-            .navbar-wrapper { justify-content: space-between; padding: 0 20px; }
+            .navbar-wrapper { flex-direction: row; justify-content: space-between; padding: 0 20px; }
+            .navbar-row { flex: 1; width: auto; }
             .navbar { justify-content: center; }
+            .navbar a { padding: 15px 18px; font-size: 14px; }
+            .nav-scroll-hint { display: none; }
+            .nav-controls { width: auto; border-top: none; background: transparent; padding: 0 0 0 10px; justify-content: flex-end; }
+            .swipe-mini-hint { display: none; }
             .social-grid { grid-template-columns: repeat(4, 1fr); max-width: 800px; }
             .btn-student-portal, .btn-app-designer { padding: 20px; font-size: 18px; }
             .hero-img { height: 350px; }
@@ -200,6 +216,14 @@
     <div id="loader">
         <div class="globe-emoji">🌐</div>
         <p class="loading-text">GURUKUL LOADING...</p>
+    </div>
+
+    <!-- EDGE SWIPE FEEDBACK PILLS -->
+    <div id="swipeLeftPill" class="edge-swipe-pill left-edge">
+        <i class="fas fa-arrow-left"></i> <span>Contact</span>
+    </div>
+    <div id="swipeRightPill" class="edge-swipe-pill right-edge">
+        <span>About Us</span> <i class="fas fa-arrow-right"></i>
     </div>
 
     <!-- MAIN OFFICIAL HEADER -->
@@ -250,34 +274,43 @@
         </div>
     </div>
 
-    <!-- FIXED NAVBAR WRAPPER -->
+    <!-- FIXED NAVBAR WRAPPER (NO HIDDEN OPTIONS ON MOBILE) -->
     <div class="navbar-wrapper">
-        <div class="navbar">
-            <a href="index.html" class="active">HOME</a>
-            <a href="about.html">ABOUT</a>
-            <a href="gallery.html">GALLERY</a>
-            <a href="admission.html">ADMISSION</a>
-            <a href="contact.html">CONTACT</a>
-            <a href="https://balvikasdhankoli341516-boop.github.io/Gurukul-School-Dhankoli-/" target="_blank" rel="noopener noreferrer" class="app-link">DOWNLOAD APP</a>
-        </div>
-        
-        <!-- Custom Professional Theme Changer -->
-        <div class="custom-theme-dropdown">
-            <button class="theme-dropbtn" onclick="toggleThemeDropdown()">
-                <span id="selectedThemeText">🟢 Default Theme</span> <i class="fas fa-palette"></i>
+        <div class="navbar-row">
+            <div class="navbar" id="mainNavbar">
+                <a href="index.html" class="active">HOME</a>
+                <a href="about.html">ABOUT</a>
+                <a href="gallery.html">GALLERY</a>
+                <a href="admission.html">ADMISSION</a>
+                <a href="contact.html">CONTACT</a>
+                <a href="https://gurukulreciptnoreply-sudo.github.io/Gurukul-app/" target="_blank" rel="noopener noreferrer" class="app-link">DOWNLOAD APP</a>
+            </div>
+            <button type="button" class="nav-scroll-hint" onclick="scrollNavRight()" aria-label="Scroll Menu">
+                <i class="fas fa-chevron-right"></i>
             </button>
-            <div class="theme-dropdown-content" id="themeDropdown">
-                <a href="#" onclick="applyAndSaveTheme('default', '🟢 Default Theme', event)">🟢 Default Theme</a>
-                <a href="#" onclick="applyAndSaveTheme('dark', '🌙 Dark Mode', event)">🌙 Dark Mode</a>
-                <a href="#" onclick="applyAndSaveTheme('neon', '💫 Cyber Neon', event)">💫 Cyber Neon</a>
-                <a href="#" onclick="applyAndSaveTheme('ocean', '🌊 Deep Ocean', event)">🌊 Deep Ocean</a>
-                <a href="#" onclick="applyAndSaveTheme('forest', '🌲 Nature Forest', event)">🌲 Nature Forest</a>
-                <a href="#" onclick="applyAndSaveTheme('sunset', '🌅 Sunset Glow', event)">🌅 Sunset Glow</a>
-                <a href="#" onclick="applyAndSaveTheme('royal', '👑 Royal Purple', event)">👑 Royal Purple</a>
-                <a href="#" onclick="applyAndSaveTheme('hacker', '💻 Hacker Matrix', event)">💻 Hacker Matrix</a>
-                <a href="#" onclick="applyAndSaveTheme('rose', '🌹 Rose Pink', event)">🌹 Rose Pink</a>
-                <a href="#" onclick="applyAndSaveTheme('midnight', '🌃 Midnight City', event)">🌃 Midnight City</a>
-                <a href="#" onclick="applyAndSaveTheme('coffee', '☕ Coffee Bean', event)">☕ Coffee Bean</a>
+        </div>
+
+        <div class="nav-controls">
+            <span class="swipe-mini-hint"><i class="fas fa-arrows-left-right"></i> Swipe Left/Right for Pages</span>
+
+            <!-- Custom Professional Theme Changer -->
+            <div class="custom-theme-dropdown">
+                <button type="button" class="theme-dropbtn" onclick="toggleThemeDropdown()">
+                    <span id="selectedThemeText">🟢 Default Theme</span> <i class="fas fa-palette"></i>
+                </button>
+                <div class="theme-dropdown-content" id="themeDropdown">
+                    <a href="#" onclick="applyAndSaveTheme('default', '🟢 Default Theme', event)">🟢 Default Theme</a>
+                    <a href="#" onclick="applyAndSaveTheme('dark', '🌙 Dark Mode', event)">🌙 Dark Mode</a>
+                    <a href="#" onclick="applyAndSaveTheme('neon', '💫 Cyber Neon', event)">💫 Cyber Neon</a>
+                    <a href="#" onclick="applyAndSaveTheme('ocean', '🌊 Deep Ocean', event)">🌊 Deep Ocean</a>
+                    <a href="#" onclick="applyAndSaveTheme('forest', '🌲 Nature Forest', event)">🌲 Nature Forest</a>
+                    <a href="#" onclick="applyAndSaveTheme('sunset', '🌅 Sunset Glow', event)">🌅 Sunset Glow</a>
+                    <a href="#" onclick="applyAndSaveTheme('royal', '👑 Royal Purple', event)">👑 Royal Purple</a>
+                    <a href="#" onclick="applyAndSaveTheme('hacker', '💻 Hacker Matrix', event)">💻 Hacker Matrix</a>
+                    <a href="#" onclick="applyAndSaveTheme('rose', '🌹 Rose Pink', event)">🌹 Rose Pink</a>
+                    <a href="#" onclick="applyAndSaveTheme('midnight', '🌃 Midnight City', event)">🌃 Midnight City</a>
+                    <a href="#" onclick="applyAndSaveTheme('coffee', '☕ Coffee Bean', event)">☕ Coffee Bean</a>
+                </div>
             </div>
         </div>
     </div>
@@ -307,7 +340,7 @@
         <div class="card" style="text-align:center;">
             <h3 style="border-left: 4px solid var(--text-color); padding-left: 10px; display:inline-block;">📱 Download School App</h3>
             <p style="color:var(--text-color); opacity: 0.85; font-size:14px; margin-bottom: 20px;">हमारा ऑफिशियल स्कूल ऐप डाउनलोड करें!<br>सभी अपडेट, नोटिस और होमवर्क सीधे ऐप में प्राप्त करें।</p>
-            <a href="https://balvikasdhankoli341516-boop.github.io/Gurukul-School-Dhankoli-/" target="_blank" rel="noopener noreferrer" class="btn-app-designer">
+            <a href="https://gurukulreciptnoreply-sudo.github.io/Gurukul-app/" target="_blank" rel="noopener noreferrer" class="btn-app-designer">
                 <i class="fa-brands fa-android" style="margin-right: 10px; font-size: 20px;"></i> DOWNLOAD OFFICIAL APP
             </a>
         </div>
@@ -398,6 +431,11 @@
             document.getElementById("themeDropdown").classList.toggle("show");
         }
 
+        function scrollNavRight() {
+            const nav = document.getElementById("mainNavbar");
+            if (nav) nav.scrollBy({ left: 160, behavior: "smooth" });
+        }
+
         document.addEventListener("click", function(event) {
             if (!event.target.matches('.theme-dropbtn') && !event.target.closest('.theme-dropbtn')) {
                 const dropdowns = document.getElementsByClassName("theme-dropdown-content");
@@ -435,7 +473,6 @@
                 localStorage.setItem("gkWebThemeName", themeName);
             }
             document.getElementById("themeDropdown").classList.remove("show");
-            // Manual selection ke baad 4 second timer fresh restart hoga
             startAutoThemeCycle();
         }
 
@@ -460,7 +497,6 @@
             localStorage.setItem("gkWebTheme", selected);
         }
 
-        // Refresh par turant next theme + har 4 second me auto change
         function initAutoThemes() {
             const savedIndex = parseInt(localStorage.getItem("gkWebThemeIndex"), 10);
             if (isNaN(savedIndex)) {
@@ -471,6 +507,62 @@
             applyThemeByIndex(currentThemeIndex);
             startAutoThemeCycle();
         }
+
+        /* --- FULL-SCREEN LEFT / RIGHT TOUCH SWIPE ---
+           Swipe Left  -> Next Page (about.html)
+           Swipe Right -> Previous Page (contact.html)
+        --------------------------------------------- */
+        let touchStartX = 0;
+        let touchStartY = 0;
+        let touchValidForPageSwipe = false;
+
+        const leftPill = document.getElementById("swipeLeftPill");
+        const rightPill = document.getElementById("swipeRightPill");
+
+        document.addEventListener("touchstart", (e) => {
+            if (e.touches.length !== 1) return;
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+            const insideScrollable = e.target.closest(".navbar, .officials-strip, .theme-dropdown-content, input, select, textarea");
+            touchValidForPageSwipe = !insideScrollable;
+        }, { passive: true });
+
+        document.addEventListener("touchmove", (e) => {
+            if (!touchValidForPageSwipe || e.touches.length !== 1) return;
+            const dx = e.touches[0].clientX - touchStartX;
+            const dy = e.touches[0].clientY - touchStartY;
+
+            if (Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+                if (dx > 0) {
+                    leftPill.classList.add("visible");
+                    rightPill.classList.remove("visible");
+                } else {
+                    rightPill.classList.add("visible");
+                    leftPill.classList.remove("visible");
+                }
+            } else {
+                leftPill.classList.remove("visible");
+                rightPill.classList.remove("visible");
+            }
+        }, { passive: true });
+
+        document.addEventListener("touchend", (e) => {
+            leftPill.classList.remove("visible");
+            rightPill.classList.remove("visible");
+            if (!touchValidForPageSwipe || !e.changedTouches || e.changedTouches.length === 0) return;
+
+            const dx = e.changedTouches[0].clientX - touchStartX;
+            const dy = e.changedTouches[0].clientY - touchStartY;
+
+            if (Math.abs(dx) >= 85 && Math.abs(dx) > Math.abs(dy) * 1.45) {
+                if (dx < 0) {
+                    window.location.href = "about.html";
+                } else {
+                    window.location.href = "contact.html";
+                }
+            }
+            touchValidForPageSwipe = false;
+        }, { passive: true });
 
         let loaderHidden = false;
         function hideLoader() {
@@ -486,7 +578,6 @@
         document.addEventListener("DOMContentLoaded", () => {
             initAutoThemes();
             fetchNotices();
-            // Failsafe: network slow hone par bhi 3.5 sec me loader hat jayega
             setTimeout(hideLoader, 3500);
         });
 
