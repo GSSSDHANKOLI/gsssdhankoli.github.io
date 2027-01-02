@@ -3,127 +3,1299 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact Us - Gurukul School</title>
+    <title>Campus Address &amp; Location - Gurukul School Dhankoli</title>
+    <meta name="description" content="Official Address & Google Maps Route for Gurukul Senior Secondary School, Bhadasar Road, Dhankoli (Maulasar), Didwana-Kuchaman, Rajasthan - 341516.">
+
+    <!-- Premium Bold Editorial & Crisp Devanagari/English Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Noto+Sans+Devanagari:wght@500;600;700;800;900&family=Outfit:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    <script>
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('sw.js');
+      }
+    </script>
+
     <style>
-        /* Rainbow Wave Animation */
-        @keyframes waveAnimation {
+        /* --- DYNAMIC THEME VARIABLES (11 AUTO-CHANGING THEMES) --- */
+        :root {
+            --bg-color: #f1f5f9;
+            --text-color: #0f172a;
+            --text-soft: #1e293b;
+            --card-bg: #ffffff;
+            --soft-bg: #f8fafc;
+            --quote-bg: #fef9c3;
+            --quote-border: #eab308;
+            --badge-bg: #dbeafe;
+            --badge-text: #1e3a8a;
+            --nav-bg: #111827;
+            --header-bg: linear-gradient(-45deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3);
+            --btn-grad: linear-gradient(45deg, #1e3a8a, #9333ea);
+            --btn-text: #ffffff;
+            --btn-shadow: rgba(30, 58, 138, 0.35);
+            --border-color: #cbd5e1;
+            --notice-accent: #e11d48;
+            --heading-color: #0f172a;
+            --icon-color: #16a34a;
+        }
+
+        /* --- GLOBAL & PREMIUM DARK TYPOGRAPHY --- */
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Outfit', 'Noto Sans Devanagari', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-weight: 600;
+            letter-spacing: 0.15px;
+            transition: background-color 0.6s ease, color 0.6s ease;
+            overflow-x: hidden;
+            width: 100%;
+            -webkit-font-smoothing: antialiased;
+        }
+        a { text-decoration: none; }
+
+        /* =========================================================
+           NAVI UPI STYLE OFFICIAL 3D COIN SWIPE SCHOOL LOADER
+        ========================================================= */
+        #loader-overlay {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 50% 42%, #132145 0%, #070d1f 70%, #030712 100%);
+            z-index: 999999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            transition: opacity 0.7s ease, visibility 0.7s ease;
+            overflow: hidden;
+        }
+        #loader-overlay.hide-loader {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .coin-stage {
+            position: relative;
+            width: 170px;
+            height: 170px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            perspective: 1000px;
+        }
+        .pulse-ring {
+            position: absolute;
+            width: 128px;
+            height: 128px;
+            border-radius: 50%;
+            border: 2px solid rgba(250, 204, 21, 0.55);
+            animation: naviPulse 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        }
+        .pulse-ring.ring-2 {
+            animation-delay: 0.6s;
+            border-color: rgba(56, 189, 248, 0.45);
+        }
+        .coin-swipe-track {
+            width: 118px;
+            height: 118px;
+            transform-style: preserve-3d;
+            animation: naviSwipeIn 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .school-coin {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            animation: naviCoinFlip 1.45s cubic-bezier(0.25, 0.9, 0.35, 1) infinite;
+        }
+        .coin-face {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 5px solid #facc15;
+            box-shadow:
+                0 0 0 3px #92400e,
+                0 0 32px rgba(250, 204, 21, 0.48),
+                inset 0 0 18px rgba(255, 255, 255, 0.4);
+        }
+        .coin-front { background: #ffffff; }
+        .coin-front img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+        .coin-back {
+            transform: rotateY(180deg);
+            background: linear-gradient(135deg, #fef08a 0%, #eab308 45%, #a16207 100%);
+            flex-direction: column;
+            color: #1e1b4b;
+        }
+        .coin-back-code { font-family: 'Cinzel', serif; font-size: 26px; font-weight: 800; letter-spacing: 2px; line-height: 1; }
+        .coin-back-sub { font-size: 9px; font-weight: 800; letter-spacing: 1.5px; margin-top: 4px; text-transform: uppercase; }
+        .coin-face::after {
+            content: "";
+            position: absolute;
+            top: -20%;
+            left: -130%;
+            width: 70%;
+            height: 140%;
+            background: linear-gradient(110deg, transparent 0%, rgba(255,255,255,0.75) 50%, transparent 100%);
+            transform: skewX(-22deg);
+            animation: coinShimmer 1.45s ease-in-out infinite;
+        }
+        .loader-brand-title {
+            margin-top: 22px;
+            font-family: 'Cinzel', 'Noto Sans Devanagari', serif;
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            color: #ffffff;
+            text-align: center;
+            text-shadow: 0 2px 12px rgba(0,0,0,0.6);
+        }
+        .loader-brand-sub {
+            margin-top: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2.2px;
+            text-transform: uppercase;
+            color: #fde047;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .loader-progress-wrap {
+            width: 210px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.14);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 18px;
+        }
+        .loader-progress-bar {
+            width: 45%;
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #38bdf8, #facc15, #22c55e);
+            animation: progressSweep 1.2s ease-in-out infinite;
+        }
+
+        @keyframes naviSwipeIn {
+            0% { transform: translateX(-95px) translateY(35px) scale(0.55); opacity: 0; }
+            35% { opacity: 1; }
+            70% { transform: translateX(10px) translateY(-6px) scale(1.06); opacity: 1; }
+            100% { transform: translateX(0) translateY(0) scale(1); opacity: 1; }
+        }
+        @keyframes naviCoinFlip {
+            0% { transform: rotateY(0deg); }
+            50% { transform: rotateY(360deg); }
+            85% { transform: rotateY(720deg); }
+            100% { transform: rotateY(720deg); }
+        }
+        @keyframes naviPulse {
+            0% { transform: scale(0.85); opacity: 0.9; }
+            100% { transform: scale(1.75); opacity: 0; }
+        }
+        @keyframes coinShimmer {
+            0% { left: -130%; }
+            60%, 100% { left: 160%; }
+        }
+        @keyframes progressSweep {
+            0% { transform: translateX(-110%); }
+            100% { transform: translateX(260%); }
+        }
+
+        /* =========================================================
+           OFFICIAL HEADER WITH 3 LEADERSHIP PHOTOS
+        ========================================================= */
+        .main-header {
+            background: var(--header-bg);
+            background-size: 400% 400%;
+            animation: rainbowFlow 8s ease infinite;
+            padding: 18px 14px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.22);
+            transition: background 0.6s ease;
+        }
+        @keyframes rainbowFlow {
             0% { background-position: 0% 50%; }
             50% { background-position: 100% 50%; }
             100% { background-position: 0% 50%; }
         }
+        .header-inner {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+        .header-brand { display: flex; flex-direction: column; align-items: center; }
+        .logo-container img {
+            width: 78px;
+            height: 78px;
+            border-radius: 50%;
+            border: 3px solid #ffffff;
+            background: #ffffff;
+            object-fit: cover;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+        }
+        .logo-container img:hover { transform: scale(1.06); }
+        .school-title {
+            font-family: 'Cinzel', 'Noto Sans Devanagari', serif;
+            font-size: 22px;
+            font-weight: 800;
+            margin-top: 8px;
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.5);
+            letter-spacing: 0.4px;
+        }
+        .school-subtitle {
+            font-size: 12.5px;
+            font-weight: 700;
+            opacity: 0.96;
+            margin-top: 3px;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+        }
 
-        body { font-family: 'Arial', sans-serif; margin: 0; padding: 0; background-color: #ffffff; color: #333; line-height: 1.6; }
+        .officials-strip {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            gap: 10px;
+            width: 100%;
+            max-width: 440px;
+        }
+        .official-card {
+            flex: 1;
+            background: rgba(0, 0, 0, 0.32);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border: 1.5px solid rgba(255, 255, 255, 0.42);
+            border-radius: 12px;
+            padding: 8px 6px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.24);
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+        .official-card:hover { transform: translateY(-3px); background: rgba(0, 0, 0, 0.46); }
+        .official-photo {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: top center;
+            border: 2.5px solid #ffffff;
+            background: #ffffff;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.32);
+            margin-bottom: 6px;
+        }
+        .official-role {
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: #fde047;
+            line-height: 1.2;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.65);
+        }
+        .official-name {
+            font-size: 11.5px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-top: 2px;
+            line-height: 1.2;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.65);
+        }
 
-        .rainbow-header {
-            height: 110px;
-            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
-            background-size: 400% 400%;
-            animation: waveAnimation 10s ease infinite;
+        /* =========================================================
+           MOBILE-FIXED NAVBAR + HI/EN + 11 AUTO THEMES
+        ========================================================= */
+        .navbar-wrapper {
+            background: var(--nav-bg);
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.25);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: background 0.6s ease;
+            width: 100%;
+        }
+        .navbar-row { width: 100%; display: flex; align-items: center; position: relative; }
+        .navbar {
+            overflow-x: auto;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            width: 100%;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+            scroll-behavior: smooth;
+        }
+        .navbar::-webkit-scrollbar { display: none; }
+        .navbar a {
+            color: #ffffff;
+            padding: 13px 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.35px;
+            transition: 0.3s;
+            flex-shrink: 0;
+        }
+        .navbar a:hover { background: rgba(255,255,255,0.12); }
+        .navbar a.active {
+            color: #fde047;
+            border-bottom: 3px solid #fde047;
+            background: rgba(255,255,255,0.06);
+        }
+        .navbar a.app-link {
+            background: var(--icon-color);
+            color: #ffffff;
+            transition: background 0.6s ease;
+        }
+        .nav-scroll-hint {
+            position: absolute;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: 34px;
+            background: linear-gradient(90deg, transparent, var(--nav-bg) 70%);
+            border: none;
+            color: #fde047;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 6px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 7px 12px;
+            border-top: 1px solid rgba(255,255,255,0.12);
+            background: rgba(0, 0, 0, 0.22);
+            width: 100%;
+        }
+
+        .lang-switch-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            border: 1.5px solid rgba(253, 224, 71, 0.75);
+            border-radius: 999px;
+            padding: 5px 11px;
+            font-family: 'Outfit', 'Noto Sans Devanagari', sans-serif;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            white-space: nowrap;
+        }
+        .lang-switch-btn:hover { background: #fde047; color: #0f172a; }
+        .lang-pill-tag {
+            background: #fde047;
+            color: #0f172a;
+            font-size: 10px;
+            font-weight: 900;
+            padding: 2px 6px;
+            border-radius: 999px;
+        }
+        .lang-switch-btn:hover .lang-pill-tag { background: #0f172a; color: #fde047; }
+
+        .custom-theme-dropdown { position: relative; flex-shrink: 0; }
+        .theme-dropbtn {
+            background: var(--btn-grad);
+            color: var(--btn-text);
+            padding: 6px 11px;
+            font-size: 12px;
+            font-weight: 800;
+            border: 1px solid rgba(255,255,255,0.28);
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 2px 10px var(--btn-shadow);
+            transition: all 0.4s;
+            white-space: nowrap;
+        }
+        .theme-dropbtn:hover { filter: brightness(1.1); }
+        .theme-dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 115%;
+            background-color: var(--card-bg);
+            min-width: 195px;
+            box-shadow: 0px 10px 25px rgba(0,0,0,0.32);
+            z-index: 1001;
+            border-radius: 10px;
+            border: 2px solid var(--border-color);
+            overflow: hidden;
+            max-height: 340px;
+            overflow-y: auto;
+        }
+        .theme-dropdown-content.show { display: block; animation: dropFade 0.25s ease; }
+        .theme-dropdown-content a {
+            color: var(--text-color);
+            padding: 11px 15px;
+            display: block;
+            font-weight: 700;
+            font-size: 13.5px;
+            border-bottom: 1px solid var(--border-color);
+            transition: all 0.25s ease;
+        }
+        .theme-dropdown-content a:last-child { border-bottom: none; }
+        .theme-dropdown-content a:hover { background: var(--btn-grad); color: var(--btn-text); padding-left: 20px; }
+        @keyframes dropFade { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* =========================================================
+           EDGE SWIPE INDICATOR + SWIPE BANNER + COMMON CARDS
+        ========================================================= */
+        .edge-swipe-pill {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%) scale(0.85);
+            z-index: 9500;
+            background: rgba(15, 23, 42, 0.92);
+            color: #fde047;
+            border: 2px solid #fde047;
+            padding: 12px 18px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+        .edge-swipe-pill.left-edge { left: 16px; }
+        .edge-swipe-pill.right-edge { right: 16px; }
+        .edge-swipe-pill.visible { opacity: 1; transform: translateY(-50%) scale(1); }
+
+        .swipe-banner {
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-            border-bottom: 3px solid white;
+            gap: 8px;
+            background: var(--card-bg);
+            border: 1.5px dashed var(--border-color);
+            color: var(--text-soft);
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 800;
+            margin: 0 auto 20px;
+            max-width: 560px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            transition: all 0.5s ease;
+        }
+        .swipe-banner i { color: var(--notice-accent); }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 18px;
+            padding: 24px 20px;
+            margin-bottom: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border: 1.5px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+            transition: background 0.6s ease, border-color 0.6s ease, color 0.6s ease;
+        }
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 100%;
+            background: var(--btn-grad);
+            transition: background 0.6s ease;
+        }
+        .highlight-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 800;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 11px;
+            border: 1px solid var(--border-color);
+            transition: all 0.6s ease;
+        }
+        .card h2 {
+            font-family: 'Playfair Display', 'Noto Sans Devanagari', serif;
+            color: var(--heading-color);
+            font-size: 24px;
+            font-weight: 900;
+            margin: 0 0 10px 0;
+            line-height: 1.3;
+            transition: color 0.6s ease;
+        }
+        .card-sub {
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--text-soft);
+            margin: 0 0 18px 0;
+            line-height: 1.65;
         }
 
-        .header-content { display: flex; flex-direction: column; align-items: center; color: white; }
-        .logo-img { width: 60px; height: 60px; border-radius: 50%; border: 2px solid white; background: white; margin-bottom: 5px; }
-        .school-name { font-size: 20px; font-weight: bold; }
+        /* Bottom Prev / Next Page Navigation */
+        .page-nav-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-top: 8px;
+        }
+        .nav-step-btn {
+            background: var(--btn-grad);
+            color: var(--btn-text);
+            padding: 15px 14px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-align: center;
+            box-shadow: 0 6px 18px var(--btn-shadow);
+            transition: transform 0.25s ease, filter 0.25s ease;
+        }
+        .nav-step-btn.prev-btn {
+            background: var(--nav-bg);
+            color: #ffffff;
+            border: 1.5px solid var(--border-color);
+            box-shadow: 0 4px 14px rgba(0,0,0,0.16);
+        }
+        .nav-step-btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
 
-        nav { background: #1a1a1a; display: flex; overflow-x: auto; position: sticky; top: 0; z-index: 1000; }
-        nav a { color: white; padding: 15px 20px; text-decoration: none; font-weight: bold; font-size: 14px; }
-        .active-link { color: #ffcc00; border-bottom: 3px solid #ffcc00; }
+        /* Toast Notification */
+        #custom-toast {
+            visibility: hidden;
+            min-width: 240px;
+            background: #0f172a;
+            color: #fde047;
+            border: 1.5px solid #fde047;
+            text-align: center;
+            border-radius: 999px;
+            padding: 12px 20px;
+            position: fixed;
+            z-index: 100000;
+            left: 50%;
+            bottom: 24px;
+            font-size: 14px;
+            font-weight: 800;
+            transform: translateX(-50%);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+            opacity: 0;
+            transition: opacity 0.35s ease, bottom 0.35s ease;
+        }
+        #custom-toast.show { visibility: visible; opacity: 1; bottom: 40px; }
 
-        .container { padding: 25px; max-width: 800px; margin: auto; }
-        .card { background: white; border-radius: 15px; padding: 25px; margin-bottom: 25px; box-shadow: 0 5px 20px rgba(0,0,0,0.08); border: 1px solid #f0f0f0; }
-        
-        h2 { color: #0056b3; border-left: 5px solid #ffcc00; padding-left: 10px; margin-bottom: 20px; }
-        
-        .contact-item { display: flex; align-items: center; padding: 15px 0; border-bottom: 1px solid #eee; }
-        .icon { font-size: 24px; margin-right: 15px; width: 40px; }
-        
-        .call-btn { background: #007bff; color: white; padding: 12px 20px; border-radius: 8px; text-decoration: none; font-weight: bold; display: inline-block; margin-top: 5px; font-size: 14px; transition: 0.3s; }
-        .call-btn:hover { background: #0056b3; }
-        
-        .map-box { width: 100%; height: 350px; border-radius: 12px; overflow: hidden; border: 1px solid #ddd; margin-top: 10px; }
-        .map-link-btn { display: block; background: #ea4335; color: white; text-align: center; padding: 15px; text-decoration: none; border-radius: 8px; margin-top: 15px; font-weight: bold; }
+        footer {
+            background: var(--nav-bg);
+            color: #ffffff;
+            padding: 36px 20px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 700;
+            margin-top: 26px;
+            transition: background 0.6s ease;
+        }
+        footer p { margin: 0; }
+        .footer-sub { opacity: 0.78; margin-top: 8px; font-size: 12.5px; font-weight: 600; }
 
-        footer { background: #111; color: white; padding: 20px; text-align: center; font-size: 12px; margin-top: 40px; }
+        @media (min-width: 768px) {
+            .main-header { padding: 26px 28px; text-align: left; }
+            .header-inner { flex-direction: row; justify-content: space-between; align-items: center; }
+            .header-brand { flex-direction: row; align-items: center; gap: 16px; }
+            .logo-container img { width: 92px; height: 92px; }
+            .school-title { font-size: 27px; margin-top: 0; }
+            .school-subtitle { font-size: 14px; }
+
+            .officials-strip { width: auto; max-width: none; gap: 14px; }
+            .official-card { width: 124px; flex: none; padding: 10px 8px; }
+            .official-photo { width: 70px; height: 70px; }
+            .official-role { font-size: 11px; }
+            .official-name { font-size: 13px; }
+
+            .navbar-wrapper { flex-direction: row; justify-content: space-between; padding: 0 18px; }
+            .navbar-row { flex: 1; width: auto; }
+            .navbar { justify-content: center; }
+            .navbar a { padding: 15px 16px; font-size: 13.5px; }
+            .nav-scroll-hint { display: none; }
+            .nav-controls { width: auto; border-top: none; background: transparent; padding: 0 0 0 10px; justify-content: flex-end; }
+            .card { padding: 30px 28px; }
+            .card h2 { font-size: 27px; }
+        }
+        .container {
+            padding: 22px 15px 36px;
+            max-width: 900px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        .addr-hero-box {
+            background: var(--quote-bg);
+            border-left: 6px solid var(--quote-border);
+            border-radius: 0 14px 14px 0;
+            padding: 18px 18px;
+            margin-bottom: 16px;
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--text-color);
+            line-height: 1.75;
+        }
+        .btn-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        .action-link {
+            padding: 14px 16px;
+            border-radius: 12px;
+            font-size: 14.5px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            background: var(--btn-grad);
+            color: var(--btn-text);
+            box-shadow: 0 5px 15px var(--btn-shadow);
+            transition: transform 0.25s ease;
+        }
+        .action-link.red { background: linear-gradient(45deg, #dc2626, #ea580c); color: #ffffff; }
+        .action-link.green { background: linear-gradient(45deg, #16a34a, #059669); color: #ffffff; }
+        .action-link.dark { background: var(--nav-bg); color: #fde047; }
+        .action-link:hover { transform: translateY(-2px); }
+
+        .landmark-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+        .landmark-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+            background: var(--soft-bg);
+            border: 1.5px solid var(--border-color);
+            border-radius: 14px;
+            padding: 14px;
+        }
+        .landmark-ico {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--btn-grad);
+            color: var(--btn-text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+        .landmark-item strong { display: block; font-size: 15px; font-weight: 900; color: var(--text-color); margin-bottom: 3px; }
+        .landmark-item span { font-size: 13.5px; font-weight: 700; color: var(--text-soft); line-height: 1.5; }
+
+        .map-box {
+            width: 100%;
+            height: 350px;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 2px solid var(--border-color);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.14);
+        }
+        @media (min-width: 768px) {
+            .btn-row { grid-template-columns: repeat(3, 1fr); }
+            .landmark-grid { grid-template-columns: repeat(2, 1fr); }
+        }
     </style>
 </head>
 <body>
 
-    <div class="rainbow-header">
-        <div class="header-content">
-            <img src="https://i.ibb.co/xtXjCfQ8/1000100274.jpg" class="logo-img" alt="Logo">
-            <div class="school-name">Gurukul School Dhankoli</div>
+    <div id="custom-toast"></div>
+
+    <!-- NAVI UPI STYLE OFFICIAL 3D SCHOOL COIN LOADER -->
+    <div id="loader-overlay" aria-label="Loading">
+        <div class="coin-stage">
+            <div class="pulse-ring"></div>
+            <div class="pulse-ring ring-2"></div>
+            <div class="coin-swipe-track">
+                <div class="school-coin">
+                    <div class="coin-face coin-front">
+                        <img src="https://gsssdhankoli.github.io/Logo.png/logo.png"
+                             onerror="this.onerror=null; this.src='https://i.ibb.co/HTjCh8gd/1000100841.jpg';"
+                             alt="Gurukul School Logo">
+                    </div>
+                    <div class="coin-face coin-back">
+                        <div class="coin-back-code">GSSS</div>
+                        <div class="coin-back-sub">DHANKOLI</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="loader-brand-title" data-i18n="loaderTitle">GURUKUL SCHOOL DHANKOLI</div>
+        <div class="loader-brand-sub">
+            <i class="fas fa-shield-halved"></i>
+            <span data-i18n="loaderSub">CAMPUS LOCATION • LOADING</span>
+        </div>
+        <div class="loader-progress-wrap">
+            <div class="loader-progress-bar"></div>
         </div>
     </div>
 
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="about.html">About Us</a>
-        <a href="gallery.html">Gallery</a>
-        <a href="admission.html">Admission</a>
-        <a href="contact.html" class="active-link">Contact</a>
-    </nav>
+    <!-- EDGE SWIPE FEEDBACK PILLS -->
+    <div id="swipeLeftPill" class="edge-swipe-pill left-edge">
+        <i class="fas fa-arrow-left"></i> <span data-i18n="swipePrevPage">संपर्क (Contact)</span>
+    </div>
+    <div id="swipeRightPill" class="edge-swipe-pill right-edge">
+        <span data-i18n="swipeNextPage">होम (Home)</span> <i class="fas fa-arrow-right"></i>
+    </div>
+
+    <!-- OFFICIAL HEADER WITH 3 LEADERSHIP PHOTOS -->
+    <div class="main-header">
+        <div class="header-inner">
+            <div class="header-brand">
+                <div class="logo-container">
+                    <img src="https://gsssdhankoli.github.io/Logo.png/logo.png"
+                         onerror="this.onerror=null; this.src='https://i.ibb.co/HTjCh8gd/1000100841.jpg';"
+                         alt="School Logo">
+                </div>
+                <div>
+                    <div class="school-title" data-i18n="schoolTitle">Gurukul School Dhankoli</div>
+                    <div class="school-subtitle" data-i18n="schoolSubtitle">Gurukul Senior Secondary School, Dhankoli (Maulasar)</div>
+                </div>
+            </div>
+
+            <!-- 3 Official Leadership Photos -->
+            <div class="officials-strip">
+                <div class="official-card">
+                    <img class="official-photo"
+                         src="https://drive.google.com/thumbnail?id=16vpSxkijxjvgVOM7FVXf471B9zLNhM4u&sz=w400"
+                         onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/16vpSxkijxjvgVOM7FVXf471B9zLNhM4u';"
+                         referrerpolicy="no-referrer"
+                         alt="Director R.C. Royal">
+                    <div class="official-role" data-i18n="roleDirector">Director</div>
+                    <div class="official-name">R.C. Royal</div>
+                </div>
+
+                <div class="official-card">
+                    <img class="official-photo"
+                         src="https://drive.google.com/thumbnail?id=1iiPxkyFOgkrNAG7Df-PdWU9Tc5_FHt-M&sz=w400"
+                         onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1iiPxkyFOgkrNAG7Df-PdWU9Tc5_FHt-M';"
+                         referrerpolicy="no-referrer"
+                         alt="Chairman H.S. Royal">
+                    <div class="official-role" data-i18n="roleChairman">Chairman</div>
+                    <div class="official-name">H.S. Royal</div>
+                </div>
+
+                <div class="official-card">
+                    <img class="official-photo"
+                         src="https://drive.google.com/thumbnail?id=1WvXCqd5jBZq9gBFc3cAozAn6R6X9TS8s&sz=w400"
+                         onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1WvXCqd5jBZq9gBFc3cAozAn6R6X9TS8s';"
+                         referrerpolicy="no-referrer"
+                         alt="Treasurer O.P. Royal">
+                    <div class="official-role" data-i18n="roleTreasurer">Treasurer</div>
+                    <div class="official-name">O.P. Royal</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MOBILE-FIXED NAVBAR + HI/EN + 11 AUTO THEMES -->
+    <div class="navbar-wrapper">
+        <div class="navbar-row">
+            <div class="navbar" id="mainNavbar">
+                <a href="index.html" data-i18n="navHome">HOME</a>
+                <a href="about.html" data-i18n="navAbout">ABOUT US</a>
+                <a href="gallery.html" data-i18n="navGallery">GALLERY</a>
+                <a href="admission.html" data-i18n="navAdmission">ADMISSION</a>
+                <a href="fees.html" data-i18n="navFees">FEES</a>
+                <a href="contact.html" class="active" data-i18n="navContact">CONTACT</a>
+                <a href="https://gurukulreciptnoreply-sudo.github.io/Gurukul-app/" target="_blank" rel="noopener noreferrer" class="app-link" data-i18n="navApp">DOWNLOAD APP</a>
+            </div>
+            <button type="button" class="nav-scroll-hint" onclick="scrollNavRight()" aria-label="Scroll Menu">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+
+        <div class="nav-controls">
+            <div style="display:flex; align-items:center; gap:7px;">
+                <button type="button" class="lang-switch-btn" id="langToggleBtn" onclick="toggleLanguage()" title="Switch Hindi / English">
+                    <i class="fas fa-language"></i>
+                    <span id="langSwitchLabel">English</span>
+                    <span class="lang-pill-tag" id="langPillTag">हिन्दी</span>
+                </button>
+
+            </div>
+
+            <div class="custom-theme-dropdown">
+                <button type="button" class="theme-dropbtn" onclick="toggleThemeDropdown()">
+                    <span id="selectedThemeText">🟢 Default</span> <i class="fas fa-palette"></i>
+                </button>
+                <div class="theme-dropdown-content" id="themeDropdown">
+                    <a href="#" onclick="applyAndSaveTheme('default', '🟢 Default', event)">🟢 Default Theme</a>
+                    <a href="#" onclick="applyAndSaveTheme('dark', '🌙 Dark', event)">🌙 Dark Mode</a>
+                    <a href="#" onclick="applyAndSaveTheme('neon', '💫 Neon', event)">💫 Cyber Neon</a>
+                    <a href="#" onclick="applyAndSaveTheme('ocean', '🌊 Ocean', event)">🌊 Deep Ocean</a>
+                    <a href="#" onclick="applyAndSaveTheme('forest', '🌲 Forest', event)">🌲 Nature Forest</a>
+                    <a href="#" onclick="applyAndSaveTheme('sunset', '🌅 Sunset', event)">🌅 Sunset Glow</a>
+                    <a href="#" onclick="applyAndSaveTheme('royal', '👑 Royal', event)">👑 Royal Purple</a>
+                    <a href="#" onclick="applyAndSaveTheme('hacker', '💻 Matrix', event)">💻 Hacker Matrix</a>
+                    <a href="#" onclick="applyAndSaveTheme('rose', '🌹 Rose', event)">🌹 Rose Pink</a>
+                    <a href="#" onclick="applyAndSaveTheme('midnight', '🌃 Midnight', event)">🌃 Midnight City</a>
+                    <a href="#" onclick="applyAndSaveTheme('coffee', '☕ Coffee', event)">☕ Coffee Bean</a>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <div class="container">
+        <div class="swipe-banner">
+            <i class="fas fa-hand-pointer"></i>
+            <span data-i18n="swipeBannerText">स्क्रीन पर बाएँ / दाएँ स्वाइप करें: संपर्क या होम पेज खोलें</span>
+        </div>
+
+        <!-- 1. Official Campus Address Card -->
         <div class="card">
-            <h2>संपर्क सूत्र</h2>
-            
-            <div class="contact-item">
-                <div class="icon">📍</div>
-                <div>
-                    <b>विद्यालय का पता:</b><br>
-                    गुरुकुल सीनियर सेकेंडरी स्कूल,<br>
-                    भादसाडा रोड, धनकोली (मौलासर),<br>
-                    जिला - डीडवाना-कुचामन, राजस्थान - 341516
-                </div>
+            <span class="highlight-badge" data-i18n="addrBadge">Official Campus Address • विद्यालय पता</span>
+            <h2 data-i18n="addrHeading">📍 गुरुकुल सीनियर सेकेंडरी स्कूल — पता व मार्ग</h2>
+
+            <div class="addr-hero-box" data-i18n-html="fullAddrHtml">
+                <b>गुरुकुल सीनियर सेकेंडरी स्कूल, धनकोली</b><br>
+                भाड़ासर रोड, ग्राम धनकोली (तहसील मौलासर)<br>
+                जिला — डीडवाना-कुचामन, राजस्थान<br>
+                <b>पिन कोड (PIN Code): 341516</b>
             </div>
 
-            <div class="contact-item">
-                <div class="icon">📞</div>
-                <div>
-                    <b>अध्यक्ष (एच. एस. रॉयल):</b><br>
-                    9887071127 <br>
-                    <a href="tel:9887071127" class="call-btn">कॉल करें</a>
-                </div>
+            <div class="btn-row">
+                <a href="https://goo.gl/maps/AeZGCu3WLAFPqCNT8" target="_blank" rel="noopener noreferrer" class="action-link red">
+                    <i class="fas fa-diamond-turn-right"></i> <span data-i18n="btnDir">रास्ता देखें (Maps)</span>
+                </a>
+                <button type="button" class="action-link dark" onclick="copyFullAddress()">
+                    <i class="fas fa-copy"></i> <span data-i18n="btnCopy">पता कॉपी करें</span>
+                </button>
+                <a href="https://wa.me/?text=Gurukul%20Senior%20Secondary%20School%2C%20Bhadasar%20Road%2C%20Dhankoli%20(PIN%20341516)%20Location%3A%20https%3A%2F%2Fgoo.gl%2Fmaps%2FAeZGCu3WLAFPqCNT8" target="_blank" rel="noopener noreferrer" class="action-link green">
+                    <i class="fab fa-whatsapp"></i> <span data-i18n="btnShare">लोकेशन शेयर करें</span>
+                </a>
             </div>
+        </div>
 
-            <div class="contact-item">
-                <div class="icon">📞</div>
-                <div>
-                    <b>सचिव (आर. सी. रॉयल):</b><br>
-                    977256435 <br>
-                    <a href="tel:977256435" class="call-btn">कॉल करें</a>
-                </div>
+        <!-- 2. Interactive Live Google Map -->
+        <div class="card">
+            <span class="highlight-badge" data-i18n="mapBadge">Interactive Map • लाइव नक्शा</span>
+            <h2 data-i18n="mapHeading">🗺️ गूगल मैप पर विद्यालय की लोकेशन</h2>
+            <div class="map-box">
+                <iframe src="https://maps.google.com/maps?q=Gurukul+Senior+Secondary+School+Dhankoli+Rajasthan&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
             </div>
+        </div>
 
-            <div class="contact-item">
-                <div class="icon">⏰</div>
-                <div>
-                    <b>कार्यालय समय:</b><br>
-                    सोमवार से शनिवार: 08:30 AM से 02:30 PM तक
+        <!-- 3. Key Campus & Helpline Info (Fixed 10-Digit Numbers!) -->
+        <div class="card">
+            <span class="highlight-badge" data-i18n="infoBadge">Quick Reach • संपर्क व समय</span>
+            <h2 data-i18n="infoHeading">📌 महत्वपूर्ण जानकारी एवं हेल्पलाइन</h2>
+
+            <div class="landmark-grid">
+                <div class="landmark-item">
+                    <div class="landmark-ico"><i class="fas fa-road"></i></div>
+                    <div>
+                        <strong data-i18n="lm1Head">प्रमुख मार्ग (Landmark)</strong>
+                        <span data-i18n="lm1Desc">भाड़ासर रोड, धनकोली — मुख्य सड़क से जुड़ा हुआ, शांत व सुरक्षित स्कूल परिसर।</span>
+                    </div>
+                </div>
+                <div class="landmark-item">
+                    <div class="landmark-ico"><i class="fas fa-clock"></i></div>
+                    <div>
+                        <strong data-i18n="lm2Head">कार्यालय समय (Office Hours)</strong>
+                        <span data-i18n="lm2Desc">सोमवार से शनिवार: सुबह 08:30 AM से दोपहर 02:30 PM तक।</span>
+                    </div>
+                </div>
+                <div class="landmark-item">
+                    <div class="landmark-ico"><i class="fas fa-user-tie"></i></div>
+                    <div>
+                        <strong data-i18n="lm3Head">निदेशक (Director) — R.C. Royal</strong>
+                        <span><a href="tel:9772564359" style="color:var(--notice-accent); font-weight:900;">📞 +91 97725 64359</a></span>
+                    </div>
+                </div>
+                <div class="landmark-item">
+                    <div class="landmark-ico"><i class="fas fa-user-shield"></i></div>
+                    <div>
+                        <strong data-i18n="lm4Head">अध्यक्ष (Chairman) — H.S. Royal</strong>
+                        <span><a href="tel:9887071127" style="color:var(--notice-accent); font-weight:900;">📞 +91 98870 71127</a></span>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <div class="card">
-            <h2>विद्यालय की लोकेशन</h2>
-            <div class="map-box">
-                <iframe 
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3550.5645!2d74.65!3d27.35!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x396bc75c8897825d%3A0x868c676906a20835!2sGurukul%20School%20Dhankoli!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" 
-                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
-                </iframe>
-            </div>
-            <a href="https://goo.gl/maps/AeZGCu3WLAFPqCNT8" target="_blank" class="map-link-btn">🗺️ Google Maps पर रास्ता देखें</a>
+        <div class="page-nav-buttons">
+            <a href="contact.html" class="nav-step-btn prev-btn">
+                <i class="fas fa-arrow-left"></i>
+                <span data-i18n="btnPrevPage">संपर्क पेज</span>
+            </a>
+            <a href="index.html" class="nav-step-btn">
+                <span data-i18n="btnNextPage">होम पेज</span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
         </div>
     </div>
 
     <footer>
-        © 2026 Gurukul Sr. Sec. School Dhankoli | Bhadasar Road
+        <p data-i18n="footerCopy">© 2026-27 Gurukul Sr. Sec. School Dhankoli | Bhadasar Road (341516)</p>
+        <p class="footer-sub" data-i18n="footerDev">Developed by Piyush Royal</p>
     </footer>
 
+    <script>
+        /* =========================================================
+           11 AUTO-CHANGING THEMES (HIGH-CONTRAST DARK FONTS)
+        ========================================================= */
+        const themes = {
+            'default':  { bg: '#f1f5f9', text: '#0f172a', textSoft: '#1e293b', card: '#ffffff', softBg: '#f8fafc', quoteBg: '#fef9c3', quoteBorder: '#eab308', badgeBg: '#dbeafe', badgeText: '#1e3a8a', nav: '#111827', header: 'linear-gradient(-45deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3)', btnGrad: 'linear-gradient(45deg, #1e3a8a, #9333ea)', btnText: '#ffffff', btnShadow: 'rgba(30, 58, 138, 0.35)', borderCol: '#cbd5e1', noticeAccent: '#e11d48', headingCol: '#0f172a', iconCol: '#16a34a' },
+            'dark':     { bg: '#0b0f19', text: '#f8fafc', textSoft: '#e2e8f0', card: '#161e2e', softBg: '#1e293b', quoteBg: '#1e293b', quoteBorder: '#38bdf8', badgeBg: '#1e3a8a', badgeText: '#e0f2fe', nav: '#020617', header: 'linear-gradient(-45deg, #0f172a, #1e293b, #0f172a)', btnGrad: 'linear-gradient(45deg, #2563eb, #10b981)', btnText: '#ffffff', btnShadow: 'rgba(37, 99, 235, 0.35)', borderCol: '#334155', noticeAccent: '#10b981', headingCol: '#38bdf8', iconCol: '#34d399' },
+            'neon':     { bg: '#090b10', text: '#e0ffff', textSoft: '#a5f3fc', card: '#131b26', softBg: '#1b2636', quoteBg: '#162032', quoteBorder: '#00f3ff', badgeBg: '#3b0764', badgeText: '#f0abfc', nav: '#000000', header: 'linear-gradient(-45deg, #ff007f, #7928ca, #00f3ff)', btnGrad: 'linear-gradient(45deg, #ff007f, #00f3ff)', btnText: '#ffffff', btnShadow: 'rgba(255, 0, 127, 0.45)', borderCol: '#ff007f', noticeAccent: '#ff007f', headingCol: '#00f3ff', iconCol: '#ff007f' },
+            'ocean':    { bg: '#e0f2f1', text: '#00251f', textSoft: '#003d33', card: '#ffffff', softBg: '#f0fdfa', quoteBg: '#ccfbf1', quoteBorder: '#0d9488', badgeBg: '#ccfbf1', badgeText: '#004d40', nav: '#004d40', header: 'linear-gradient(45deg, #004d40, #00897b, #4db6ac)', btnGrad: 'linear-gradient(45deg, #00695c, #0d9488)', btnText: '#ffffff', btnShadow: 'rgba(0,105,92,0.38)', borderCol: '#99f6e4', noticeAccent: '#00796b', headingCol: '#003d33', iconCol: '#00796b' },
+            'forest':   { bg: '#ecfdf5', text: '#14330a', textSoft: '#1e4610', card: '#ffffff', softBg: '#f0fdf4', quoteBg: '#dcfce7', quoteBorder: '#16a34a', badgeBg: '#dcfce7', badgeText: '#14532d', nav: '#14532d', header: 'linear-gradient(45deg, #1b5e20, #4caf50, #81c784)', btnGrad: 'linear-gradient(45deg, #166534, #22c55e)', btnText: '#ffffff', btnShadow: 'rgba(22,101,52,0.38)', borderCol: '#bbf7d0', noticeAccent: '#15803d', headingCol: '#14532d', iconCol: '#16a34a' },
+            'sunset':   { bg: '#fff7ed', text: '#431407', textSoft: '#7c2d12', card: '#ffffff', softBg: '#ffedd5', quoteBg: '#fed7aa', quoteBorder: '#ea580c', badgeBg: '#ffedd5', badgeText: '#9a3412', nav: '#9a3412', header: 'linear-gradient(45deg, #bf360c, #ff5722, #ffb74d)', btnGrad: 'linear-gradient(45deg, #c2410c, #f97316)', btnText: '#ffffff', btnShadow: 'rgba(194,65,12,0.38)', borderCol: '#fdba74', noticeAccent: '#ea580c', headingCol: '#7c2d12', iconCol: '#ea580c' },
+            'royal':    { bg: '#f5f3ff', text: '#2e1065', textSoft: '#3b0764', card: '#ffffff', softBg: '#f3e8ff', quoteBg: '#ede9fe', quoteBorder: '#7c3aed', badgeBg: '#ede9fe', badgeText: '#4c1d95', nav: '#2e1065', header: 'linear-gradient(45deg, #4a148c, #7b1fa2, #ce93d8)', btnGrad: 'linear-gradient(45deg, #5b21b6, #9333ea)', btnText: '#ffffff', btnShadow: 'rgba(91,33,182,0.38)', borderCol: '#d8b4fe', noticeAccent: '#7c3aed', headingCol: '#3b0764', iconCol: '#7c3aed' },
+            'hacker':   { bg: '#000000', text: '#4ade80', textSoft: '#86efac', card: '#0a0f0a', softBg: '#0f1c0f', quoteBg: '#071a07', quoteBorder: '#22c55e', badgeBg: '#052e16', badgeText: '#4ade80', nav: '#021a02', header: 'linear-gradient(45deg, #001100, #003300, #001100)', btnGrad: 'linear-gradient(45deg, #15803d, #22c55e)', btnText: '#000000', btnShadow: 'rgba(34,197,94,0.4)', borderCol: '#16a34a', noticeAccent: '#22c55e', headingCol: '#4ade80', iconCol: '#22c55e' },
+            'rose':     { bg: '#fff1f2', text: '#4c0519', textSoft: '#881337', card: '#ffffff', softBg: '#ffe4e6', quoteBg: '#ffe4e6', quoteBorder: '#e11d48', badgeBg: '#ffe4e6', badgeText: '#881337', nav: '#881337', header: 'linear-gradient(45deg, #880e4f, #d81b60, #f48fb1)', btnGrad: 'linear-gradient(45deg, #9f1239, #e11d48)', btnText: '#ffffff', btnShadow: 'rgba(159,18,57,0.38)', borderCol: '#fda4af', noticeAccent: '#e11d48', headingCol: '#881337', iconCol: '#e11d48' },
+            'midnight': { bg: '#111827', text: '#f8fafc', textSoft: '#e2e8f0', card: '#1e293b', softBg: '#0f172a', quoteBg: '#0f172a', quoteBorder: '#f43f5e', badgeBg: '#4c0519', badgeText: '#fda4af', nav: '#0f172a', header: 'linear-gradient(45deg, #0f3460, #16213e, #1a1a2e)', btnGrad: 'linear-gradient(45deg, #0f3460, #e94560)', btnText: '#ffffff', btnShadow: 'rgba(233,69,96,0.4)', borderCol: '#334155', noticeAccent: '#f43f5e', headingCol: '#fb7185', iconCol: '#f43f5e' },
+            'coffee':   { bg: '#f5efe6', text: '#26140c', textSoft: '#3e2723', card: '#ffffff', softBg: '#f3ece4', quoteBg: '#e7d8c9', quoteBorder: '#795548', badgeBg: '#e7d8c9', badgeText: '#3e2723', nav: '#3e2723', header: 'linear-gradient(45deg, #3e2723, #5d4037, #bcaaa4)', btnGrad: 'linear-gradient(45deg, #4e342e, #8d6e63)', btnText: '#ffffff', btnShadow: 'rgba(78,52,46,0.38)', borderCol: '#d7ccc8', noticeAccent: '#6d4c41', headingCol: '#3e2723', iconCol: '#6d4c41' }
+        };
+
+        const themeOrder = [
+            { key: 'default',  name: '🟢 Default' },
+            { key: 'dark',     name: '🌙 Dark' },
+            { key: 'neon',     name: '💫 Neon' },
+            { key: 'ocean',    name: '🌊 Ocean' },
+            { key: 'forest',   name: '🌲 Forest' },
+            { key: 'sunset',   name: '🌅 Sunset' },
+            { key: 'royal',    name: '👑 Royal' },
+            { key: 'hacker',   name: '💻 Matrix' },
+            { key: 'rose',     name: '🌹 Rose' },
+            { key: 'midnight', name: '🌃 Midnight' },
+            { key: 'coffee',   name: '☕ Coffee' }
+        ];
+
+        let currentThemeIndex = 0;
+        let autoThemeTimer = null;
+
+        function toggleThemeDropdown() {
+            document.getElementById("themeDropdown").classList.toggle("show");
+        }
+
+        function scrollNavRight() {
+            const nav = document.getElementById("mainNavbar");
+            if (nav) nav.scrollBy({ left: 160, behavior: "smooth" });
+        }
+
+        document.addEventListener("click", function(event) {
+            if (!event.target.matches('.theme-dropbtn') && !event.target.closest('.theme-dropbtn')) {
+                const dropdowns = document.getElementsByClassName("theme-dropdown-content");
+                for (let i = 0; i < dropdowns.length; i++) {
+                    dropdowns[i].classList.remove('show');
+                }
+            }
+        });
+
+        function applyThemeByIndex(index) {
+            currentThemeIndex = index % themeOrder.length;
+            const item = themeOrder[currentThemeIndex];
+            const labelEl = document.getElementById('selectedThemeText');
+            if (labelEl) labelEl.innerText = item.name;
+            changeTheme(item.key);
+            localStorage.setItem("gkWebThemeName", item.name);
+            localStorage.setItem("gkWebThemeIndex", currentThemeIndex);
+        }
+
+        function startAutoThemeCycle() {
+            if (autoThemeTimer) clearInterval(autoThemeTimer);
+            autoThemeTimer = setInterval(() => {
+                applyThemeByIndex(currentThemeIndex + 1);
+            }, 4000);
+        }
+
+        function applyAndSaveTheme(themeKey, themeName, event) {
+            if (event) event.preventDefault();
+            const foundIndex = themeOrder.findIndex(t => t.key === themeKey);
+            if (foundIndex !== -1) {
+                applyThemeByIndex(foundIndex);
+            } else {
+                document.getElementById('selectedThemeText').innerText = themeName;
+                changeTheme(themeKey);
+                localStorage.setItem("gkWebThemeName", themeName);
+            }
+            document.getElementById("themeDropdown").classList.remove("show");
+            startAutoThemeCycle();
+        }
+
+        function changeTheme(selected) {
+            const t = themes[selected] || themes['default'];
+            const root = document.documentElement.style;
+            root.setProperty('--bg-color', t.bg);
+            root.setProperty('--text-color', t.text);
+            root.setProperty('--text-soft', t.textSoft);
+            root.setProperty('--card-bg', t.card);
+            root.setProperty('--soft-bg', t.softBg);
+            root.setProperty('--quote-bg', t.quoteBg);
+            root.setProperty('--quote-border', t.quoteBorder);
+            root.setProperty('--badge-bg', t.badgeBg);
+            root.setProperty('--badge-text', t.badgeText);
+            root.setProperty('--nav-bg', t.nav);
+            root.setProperty('--header-bg', t.header);
+            root.setProperty('--btn-grad', t.btnGrad);
+            root.setProperty('--btn-text', t.btnText);
+            root.setProperty('--btn-shadow', t.btnShadow);
+            root.setProperty('--border-color', t.borderCol);
+            root.setProperty('--notice-accent', t.noticeAccent);
+            root.setProperty('--heading-color', t.headingCol);
+            root.setProperty('--icon-color', t.iconCol);
+            localStorage.setItem("gkWebTheme", selected);
+        }
+
+        function initAutoThemes() {
+            const savedIndex = parseInt(localStorage.getItem("gkWebThemeIndex"), 10);
+            if (isNaN(savedIndex)) {
+                currentThemeIndex = 0;
+            } else {
+                currentThemeIndex = (savedIndex + 1) % themeOrder.length;
+            }
+            applyThemeByIndex(currentThemeIndex);
+            startAutoThemeCycle();
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById("custom-toast");
+            if (!t) return;
+            t.textContent = msg;
+            t.classList.add("show");
+            setTimeout(() => t.classList.remove("show"), 2600);
+        }
+
+        function initSwipeNavigation(prevUrl, nextUrl) {
+            let touchStartX = 0;
+            let touchStartY = 0;
+            let touchValid = false;
+            const leftPill = document.getElementById("swipeLeftPill");
+            const rightPill = document.getElementById("swipeRightPill");
+
+            document.addEventListener("touchstart", (e) => {
+                if (e.touches.length !== 1) return;
+                touchStartX = e.touches[0].clientX;
+                touchStartY = e.touches[0].clientY;
+                const blocked = e.target.closest(".navbar, .officials-strip, .theme-dropdown-content, .table-wrap, .filter-row, form, input, select, textarea, button, iframe");
+                touchValid = !blocked;
+            }, { passive: true });
+
+            document.addEventListener("touchmove", (e) => {
+                if (!touchValid || e.touches.length !== 1) return;
+                const dx = e.touches[0].clientX - touchStartX;
+                const dy = e.touches[0].clientY - touchStartY;
+                if (Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+                    if (dx > 0) {
+                        leftPill.classList.add("visible");
+                        rightPill.classList.remove("visible");
+                    } else {
+                        rightPill.classList.add("visible");
+                        leftPill.classList.remove("visible");
+                    }
+                } else {
+                    leftPill.classList.remove("visible");
+                    rightPill.classList.remove("visible");
+                }
+            }, { passive: true });
+
+            document.addEventListener("touchend", (e) => {
+                leftPill.classList.remove("visible");
+                rightPill.classList.remove("visible");
+                if (!touchValid || !e.changedTouches || e.changedTouches.length === 0) return;
+                const dx = e.changedTouches[0].clientX - touchStartX;
+                const dy = e.changedTouches[0].clientY - touchStartY;
+                if (Math.abs(dx) >= 85 && Math.abs(dx) > Math.abs(dy) * 1.45) {
+                    window.location.href = (dx < 0) ? nextUrl : prevUrl;
+                }
+                touchValid = false;
+            }, { passive: true });
+        }
+
+        let loaderHidden = false;
+        function hideLoader() {
+            if (loaderHidden) return;
+            loaderHidden = true;
+            const loader = document.getElementById('loader-overlay');
+            if (loader) {
+                loader.classList.add('hide-loader');
+                setTimeout(() => { loader.style.display = 'none'; }, 750);
+            }
+        }
+
+        const translations = {
+            hi: {
+                pageTitle: "विद्यालय पता एवं लोकेशन - गुरुकुल स्कूल धनकोली",
+                loaderTitle: "गुरुकुल स्कूल धनकोली",
+                loaderSub: "कैंपस लोकेशन • लोड हो रहा है",
+                schoolTitle: "गुरुकुल स्कूल धनकोली",
+                schoolSubtitle: "गुरुकुल सीनियर सेकेंडरी स्कूल, धनकोली (मौलासर)",
+                roleDirector: "निदेशक (Director)",
+                roleChairman: "अध्यक्ष (Chairman)",
+                roleTreasurer: "कोषाध्यक्ष (Treasurer)",
+                navHome: "होम",
+                navAbout: "हमारे बारे में",
+                navGallery: "गैलरी",
+                navAdmission: "प्रवेश",
+                navFees: "शुल्क (Fees)",
+                navContact: "संपर्क",
+                navApp: "ऐप डाउनलोड",
+                swipeBannerText: "स्क्रीन पर बाएँ / दाएँ स्वाइप करें: संपर्क या होम पेज खोलें",
+                swipePrevPage: "संपर्क पेज",
+                swipeNextPage: "होम (Home)",
+                addrBadge: "आधिकारिक विद्यालय पता",
+                addrHeading: "📍 गुरुकुल सीनियर सेकेंडरी स्कूल — पता व मार्ग",
+                fullAddrHtml: "<b>गुरुकुल सीनियर सेकेंडरी स्कूल, धनकोली</b><br>भाड़ासर रोड, ग्राम धनकोली (तहसील मौलासर)<br>जिला — डीडवाना-कुचामन, राजस्थान<br><b>पिन कोड (PIN Code): 341516</b>",
+                btnDir: "रास्ता देखें (Maps)",
+                btnCopy: "पता कॉपी करें",
+                btnShare: "लोकेशन शेयर करें",
+                mapBadge: "लाइव नक्शा • Google Maps",
+                mapHeading: "🗺️ गूगल मैप पर विद्यालय की लोकेशन",
+                infoBadge: "महत्वपूर्ण विवरण • हेल्पलाइन",
+                infoHeading: "📌 महत्वपूर्ण जानकारी एवं हेल्पलाइन",
+                lm1Head: "प्रमुख मार्ग (Landmark)",
+                lm1Desc: "भाड़ासर रोड, धनकोली — मुख्य सड़क से जुड़ा हुआ, शांत व सुरक्षित स्कूल परिसर।",
+                lm2Head: "कार्यालय समय (Office Hours)",
+                lm2Desc: "सोमवार से शनिवार: सुबह 08:30 AM से दोपहर 02:30 PM तक।",
+                lm3Head: "निदेशक (Director) — R.C. Royal",
+                lm4Head: "अध्यक्ष (Chairman) — H.S. Royal",
+                btnPrevPage: "संपर्क पेज",
+                btnNextPage: "होम पेज",
+                footerCopy: "© 2026-27 गुरुकुल सीनियर सेकेंडरी स्कूल धनकोली | भाड़ासर रोड (341516)",
+                footerDev: "डेवलपर: पीयूष रॉयल (Piyush Royal)",
+                switchBtnLabel: "English",
+                pillTag: "हिन्दी",
+                copiedMsg: "✅ पूरा पता कॉपी हो गया!"
+            },
+            en: {
+                pageTitle: "Campus Address & Location - Gurukul School Dhankoli",
+                loaderTitle: "GURUKUL SCHOOL DHANKOLI",
+                loaderSub: "CAMPUS LOCATION • LOADING",
+                schoolTitle: "Gurukul School Dhankoli",
+                schoolSubtitle: "Gurukul Senior Secondary School, Dhankoli (Maulasar)",
+                roleDirector: "Director",
+                roleChairman: "Chairman",
+                roleTreasurer: "Treasurer",
+                navHome: "HOME",
+                navAbout: "ABOUT US",
+                navGallery: "GALLERY",
+                navAdmission: "ADMISSION",
+                navFees: "FEES",
+                navContact: "CONTACT",
+                navApp: "DOWNLOAD APP",
+                swipeBannerText: "Swipe Left / Right on screen to open Contact or Home Page",
+                swipePrevPage: "Contact Us",
+                swipeNextPage: "Home Page",
+                addrBadge: "Official Campus Address",
+                addrHeading: "📍 Gurukul Senior Secondary School — Address & Route",
+                fullAddrHtml: "<b>Gurukul Senior Secondary School, Dhankoli</b><br>Bhadasar Road, Village Dhankoli (Tehsil Maulasar)<br>District — Didwana-Kuchaman, Rajasthan<br><b>PIN Code: 341516</b>",
+                btnDir: "Get Directions",
+                btnCopy: "Copy Address",
+                btnShare: "Share Location",
+                mapBadge: "Interactive Map • Live Pin",
+                mapHeading: "🗺️ Campus Location on Google Maps",
+                infoBadge: "Quick Info • Helpline",
+                infoHeading: "📌 Campus Guide & Direct Helpline",
+                lm1Head: "Main Route / Landmark",
+                lm1Desc: "Bhadasar Road, Dhankoli — directly connected to the main road with a peaceful, safe campus.",
+                lm2Head: "Office Hours",
+                lm2Desc: "Monday to Saturday: 08:30 AM to 02:30 PM.",
+                lm3Head: "Director — Mr. R.C. Royal",
+                lm4Head: "Chairman — Mr. H.S. Royal",
+                btnPrevPage: "Contact Page",
+                btnNextPage: "Home Page",
+                footerCopy: "© 2026-27 Gurukul Sr. Sec. School Dhankoli | Bhadasar Road (341516)",
+                footerDev: "Developed by Piyush Royal",
+                switchBtnLabel: "हिन्दी",
+                pillTag: "EN",
+                copiedMsg: "✅ Full school address copied!"
+            }
+        };
+
+        let currentLang = localStorage.getItem("gkWebLang") || "hi";
+
+        function applyLanguage(lang) {
+            currentLang = (lang === "en") ? "en" : "hi";
+            const dict = translations[currentLang];
+            document.documentElement.lang = currentLang;
+            document.title = dict.pageTitle;
+            document.querySelectorAll("[data-i18n]").forEach(el => {
+                const key = el.getAttribute("data-i18n");
+                if (dict[key]) el.textContent = dict[key];
+            });
+            document.querySelectorAll("[data-i18n-html]").forEach(el => {
+                const key = el.getAttribute("data-i18n-html");
+                if (dict[key]) el.innerHTML = dict[key];
+            });
+            document.getElementById("langSwitchLabel").textContent = dict.switchBtnLabel;
+            document.getElementById("langPillTag").textContent = dict.pillTag;
+            localStorage.setItem("gkWebLang", currentLang);
+        }
+
+        function toggleLanguage() {
+            applyLanguage(currentLang === "hi" ? "en" : "hi");
+        }
+
+        function copyFullAddress() {
+            const addr = "Gurukul Senior Secondary School, Bhadasar Road, Dhankoli (Maulasar), Dist. Didwana-Kuchaman, Rajasthan - 341516";
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(addr).then(() => showToast(translations[currentLang].copiedMsg));
+            } else {
+                showToast(translations[currentLang].copiedMsg);
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            applyLanguage(currentLang);
+            initAutoThemes();
+            initSwipeNavigation("contact.html", "index.html");
+            setTimeout(hideLoader, 2800);
+        });
+        window.addEventListener("load", () => setTimeout(hideLoader, 1500));
+    </script>
 </body>
 </html>
