@@ -1,226 +1,1998 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admission Open - Gurukul School</title>
-    
+    <title>Admission Open 2026-27 - Gurukul School Dhankoli</title>
+    <meta name="description" content="Admission Open at Gurukul Senior Secondary School Dhankoli (Maulasar). Apply online for Nursery to 12th (Science & Arts), check required documents, eligibility, scholarships & RTE admission.">
+
+    <!-- Premium Bold Editorial & Crisp Devanagari/English Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Noto+Sans+Devanagari:wght@500;600;700;800;900&family=Outfit:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    <script>
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('sw.js');
+      }
+    </script>
+
     <style>
-        /* --- 1. COMMON ROYAL THEME --- */
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; background-color: #f4f7f6; color: #333; overflow-x: hidden; }
-
-        /* --- 2. HEADER STYLES --- */
-        @keyframes waveAnimation { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
-        
-        .rainbow-header {
-            height: 150px;
-            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
-            background-size: 400% 400%;
-            animation: waveAnimation 10s ease infinite;
-            display: flex; align-items: center; justify-content: center;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-            border-bottom: 3px solid white;
-            padding: 5px;
+        /* --- DYNAMIC THEME VARIABLES (11 AUTO-CHANGING THEMES) --- */
+        :root {
+            --bg-color: #f1f5f9;
+            --text-color: #0f172a;
+            --text-soft: #1e293b;
+            --card-bg: #ffffff;
+            --soft-bg: #f8fafc;
+            --quote-bg: #fef9c3;
+            --quote-border: #eab308;
+            --badge-bg: #dbeafe;
+            --badge-text: #1e3a8a;
+            --nav-bg: #111827;
+            --header-bg: linear-gradient(-45deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3);
+            --btn-grad: linear-gradient(45deg, #1e3a8a, #9333ea);
+            --btn-text: #ffffff;
+            --btn-shadow: rgba(30, 58, 138, 0.35);
+            --border-color: #cbd5e1;
+            --notice-accent: #e11d48;
+            --heading-color: #0f172a;
+            --icon-color: #16a34a;
         }
 
-        .header-grid { display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: 850px; }
-        .center-section { display: flex; flex-direction: column; align-items: center; color: white; flex-grow: 1; margin: 0 5px; }
-        .main-logo { width: 75px; height: 75px; border-radius: 50%; border: 3px solid white; background: white; margin-bottom: 2px; object-fit: cover; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
-        .school-name { font-size: 18px; font-weight: 800; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); letter-spacing: 0.5px; text-align: center; line-height: 1.2; }
-        
-        .profile-section { display: flex; flex-direction: column; align-items: center; color: white; text-align: center; width: 80px; }
-        .profile-img { width: 55px; height: 55px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.9); object-fit: cover; box-shadow: 0 3px 10px rgba(0,0,0,0.2); background: #f0f0f0; }
-        .profile-title { font-size: 10px; font-weight: bold; margin-top: 3px; background: rgba(0,0,0,0.3); padding: 2px 5px; border-radius: 8px; line-height: 1.1; }
-
-        @media (max-width: 500px) {
-            .profile-section { display: flex !important; transform: scale(0.9); }
-            .main-logo { width: 60px; height: 60px; }
-            .school-name { font-size: 14px; }
-            .rainbow-header { padding: 0 2px; }
+        /* --- GLOBAL & PREMIUM DARK TYPOGRAPHY --- */
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Outfit', 'Noto Sans Devanagari', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-weight: 600;
+            letter-spacing: 0.15px;
+            transition: background-color 0.6s ease, color 0.6s ease;
+            overflow-x: hidden;
+            width: 100%;
+            -webkit-font-smoothing: antialiased;
         }
+        a { text-decoration: none; }
 
-        /* --- 3. NAV --- */
-        nav { background: #1a1a1a; display: flex; overflow-x: auto; white-space: nowrap; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
-        nav a { color: white; padding: 15px 25px; text-decoration: none; font-weight: 600; font-size: 14px; text-transform: uppercase; transition: 0.3s; }
-        .active-link { color: #ffcc00; border-bottom: 3px solid #ffcc00; background: #222; }
-
-        /* --- 4. LOADER --- */
-        #loader-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #fff; z-index: 10000; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: opacity 0.8s ease-out; }
-        .round-loader { width: 70px; height: 70px; border: 5px solid #f3f3f3; border-top: 5px solid #23a6d5; border-right: 5px solid #e73c7e; border-bottom: 5px solid #ee7752; border-radius: 50%; animation: spinRound 0.8s linear infinite; margin-bottom: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
-        @keyframes spinRound { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-        .loading-text { font-size: 15px; font-weight: 800; color: #333; text-align: center; text-transform: uppercase; letter-spacing: 1px; line-height: 1.5; background: linear-gradient(45deg, #23a6d5, #e73c7e); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-
-        /* --- 5. PAGE CONTENT --- */
-        .container { padding: 20px; max-width: 700px; margin: auto; }
-        
-        .card { background: white; border-radius: 16px; padding: 25px; margin-bottom: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 1px solid #fff; }
-
-        /* Form Style */
-        .form-card { border-top: 5px solid #ff9800; }
-        h2 { text-align: center; color: #e65100; font-size: 22px; margin-bottom: 5px; font-weight: 800; }
-        .sub-head { text-align: center; color: #666; font-size: 14px; margin-bottom: 20px; }
-        
-        .form-group { margin-bottom: 15px; }
-        .form-label { display: block; font-weight: bold; margin-bottom: 5px; color: #333; font-size: 14px; }
-        .form-input { width: 100%; padding: 12px; border: 2px solid #eee; border-radius: 8px; font-size: 15px; box-sizing: border-box; transition: 0.3s; }
-        .form-input:focus { border-color: #ff9800; outline: none; background: #fffbf5; }
-        
-        .submit-btn { width: 100%; padding: 15px; background: linear-gradient(90deg, #ff9800, #f57c00); color: white; font-size: 18px; font-weight: bold; border: none; border-radius: 10px; cursor: pointer; box-shadow: 0 5px 15px rgba(255, 152, 0, 0.3); transition: 0.3s; }
-        .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(255, 152, 0, 0.4); }
-
-        /* RTE Card Style */
-        .rte-card { 
-            background: linear-gradient(135deg, #fff5f5 0%, #f0f7ff 100%);
-            border: 2px solid; border-image: linear-gradient(to right, #ee7752, #e73c7e) 1;
+        /* =========================================================
+           NAVI UPI STYLE OFFICIAL 3D COIN SWIPE SCHOOL LOADER
+        ========================================================= */
+        #loader-overlay {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 50% 42%, #132145 0%, #070d1f 70%, #030712 100%);
+            z-index: 999999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            transition: opacity 0.7s ease, visibility 0.7s ease;
+            overflow: hidden;
+        }
+        #loader-overlay.hide-loader {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .coin-stage {
+            position: relative;
+            width: 170px;
+            height: 170px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            perspective: 1000px;
+        }
+        .pulse-ring {
+            position: absolute;
+            width: 128px;
+            height: 128px;
+            border-radius: 50%;
+            border: 2px solid rgba(250, 204, 21, 0.55);
+            animation: naviPulse 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        }
+        .pulse-ring.ring-2 {
+            animation-delay: 0.6s;
+            border-color: rgba(56, 189, 248, 0.45);
+        }
+        .coin-swipe-track {
+            width: 118px;
+            height: 118px;
+            transform-style: preserve-3d;
+            animation: naviSwipeIn 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .school-coin {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            animation: naviCoinFlip 1.45s cubic-bezier(0.25, 0.9, 0.35, 1) infinite;
+        }
+        .coin-face {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 5px solid #facc15;
+            box-shadow:
+                0 0 0 3px #92400e,
+                0 0 32px rgba(250, 204, 21, 0.48),
+                inset 0 0 18px rgba(255, 255, 255, 0.4);
+        }
+        .coin-front { background: #ffffff; }
+        .coin-front img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+        .coin-back {
+            transform: rotateY(180deg);
+            background: linear-gradient(135deg, #fef08a 0%, #eab308 45%, #a16207 100%);
+            flex-direction: column;
+            color: #1e1b4b;
+        }
+        .coin-back-code { font-family: 'Cinzel', serif; font-size: 26px; font-weight: 800; letter-spacing: 2px; line-height: 1; }
+        .coin-back-sub { font-size: 9px; font-weight: 800; letter-spacing: 1.5px; margin-top: 4px; text-transform: uppercase; }
+        .coin-face::after {
+            content: "";
+            position: absolute;
+            top: -20%;
+            left: -130%;
+            width: 70%;
+            height: 140%;
+            background: linear-gradient(110deg, transparent 0%, rgba(255,255,255,0.75) 50%, transparent 100%);
+            transform: skewX(-22deg);
+            animation: coinShimmer 1.45s ease-in-out infinite;
+        }
+        .loader-brand-title {
+            margin-top: 22px;
+            font-family: 'Cinzel', 'Noto Sans Devanagari', serif;
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            color: #ffffff;
             text-align: center;
+            text-shadow: 0 2px 12px rgba(0,0,0,0.6);
         }
-        .rte-title { color: #e73c7e; font-size: 20px; font-weight: 800; margin-bottom: 10px; }
-        .call-btn { display: block; background: linear-gradient(90deg, #e73c7e, #ee7752); color: white; padding: 12px; border-radius: 8px; font-weight: bold; text-decoration: none; margin-top: 15px; box-shadow: 0 4px 10px rgba(231, 60, 126, 0.3); }
+        .loader-brand-sub {
+            margin-top: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2.2px;
+            text-transform: uppercase;
+            color: #fde047;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .loader-progress-wrap {
+            width: 210px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.14);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 18px;
+        }
+        .loader-progress-bar {
+            width: 45%;
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #38bdf8, #facc15, #22c55e);
+            animation: progressSweep 1.2s ease-in-out infinite;
+        }
 
-        /* Documents List Style */
-        .doc-list { list-style: none; padding: 0; margin: 0; }
-        .doc-item { padding: 12px 0; border-bottom: 1px dashed #ddd; display: flex; align-items: center; font-weight: 500; color: #444; }
-        .doc-item:last-child { border-bottom: none; }
-        .doc-item::before { content: "📄"; margin-right: 12px; font-size: 18px; }
+        @keyframes naviSwipeIn {
+            0% { transform: translateX(-95px) translateY(35px) scale(0.55); opacity: 0; }
+            35% { opacity: 1; }
+            70% { transform: translateX(10px) translateY(-6px) scale(1.06); opacity: 1; }
+            100% { transform: translateX(0) translateY(0) scale(1); opacity: 1; }
+        }
+        @keyframes naviCoinFlip {
+            0% { transform: rotateY(0deg); }
+            50% { transform: rotateY(360deg); }
+            85% { transform: rotateY(720deg); }
+            100% { transform: rotateY(720deg); }
+        }
+        @keyframes naviPulse {
+            0% { transform: scale(0.85); opacity: 0.9; }
+            100% { transform: scale(1.75); opacity: 0; }
+        }
+        @keyframes coinShimmer {
+            0% { left: -130%; }
+            60%, 100% { left: 160%; }
+        }
+        @keyframes progressSweep {
+            0% { transform: translateX(-110%); }
+            100% { transform: translateX(260%); }
+        }
 
-        footer { background: #111; color: white; padding: 40px 20px; text-align: center; font-size: 13px; }
+        /* =========================================================
+           OFFICIAL HEADER WITH 3 LEADERSHIP PHOTOS
+        ========================================================= */
+        .main-header {
+            background: var(--header-bg);
+            background-size: 400% 400%;
+            animation: rainbowFlow 8s ease infinite;
+            padding: 18px 14px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.22);
+            transition: background 0.6s ease;
+        }
+        @keyframes rainbowFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .header-inner {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+        .header-brand { display: flex; flex-direction: column; align-items: center; }
+        .logo-container img {
+            width: 78px;
+            height: 78px;
+            border-radius: 50%;
+            border: 3px solid #ffffff;
+            background: #ffffff;
+            object-fit: cover;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+        }
+        .logo-container img:hover { transform: scale(1.06); }
+        .school-title {
+            font-family: 'Cinzel', 'Noto Sans Devanagari', serif;
+            font-size: 22px;
+            font-weight: 800;
+            margin-top: 8px;
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.5);
+            letter-spacing: 0.4px;
+        }
+        .school-subtitle {
+            font-size: 12.5px;
+            font-weight: 700;
+            opacity: 0.96;
+            margin-top: 3px;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+        }
+
+        .officials-strip {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            gap: 10px;
+            width: 100%;
+            max-width: 440px;
+        }
+        .official-card {
+            flex: 1;
+            background: rgba(0, 0, 0, 0.32);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border: 1.5px solid rgba(255, 255, 255, 0.42);
+            border-radius: 12px;
+            padding: 8px 6px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.24);
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+        .official-card:hover { transform: translateY(-3px); background: rgba(0, 0, 0, 0.46); }
+        .official-photo {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: top center;
+            border: 2.5px solid #ffffff;
+            background: #ffffff;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.32);
+            margin-bottom: 6px;
+        }
+        .official-role {
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: #fde047;
+            line-height: 1.2;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.65);
+        }
+        .official-name {
+            font-size: 11.5px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-top: 2px;
+            line-height: 1.2;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.65);
+        }
+
+        /* =========================================================
+           MOBILE-FIXED NAVBAR (NO HIDDEN OPTIONS) + HI/EN + THEME
+        ========================================================= */
+        .navbar-wrapper {
+            background: var(--nav-bg);
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.25);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: background 0.6s ease;
+            width: 100%;
+        }
+        .navbar-row { width: 100%; display: flex; align-items: center; position: relative; }
+        .navbar {
+            overflow-x: auto;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            width: 100%;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+            scroll-behavior: smooth;
+        }
+        .navbar::-webkit-scrollbar { display: none; }
+        .navbar a {
+            color: #ffffff;
+            padding: 13px 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.35px;
+            transition: 0.3s;
+            flex-shrink: 0;
+        }
+        .navbar a:hover { background: rgba(255,255,255,0.12); }
+        .navbar a.active {
+            color: #fde047;
+            border-bottom: 3px solid #fde047;
+            background: rgba(255,255,255,0.06);
+        }
+        .navbar a.app-link {
+            background: var(--icon-color);
+            color: #ffffff;
+            transition: background 0.6s ease;
+        }
+        .nav-scroll-hint {
+            position: absolute;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: 34px;
+            background: linear-gradient(90deg, transparent, var(--nav-bg) 70%);
+            border: none;
+            color: #fde047;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 6px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 7px 12px;
+            border-top: 1px solid rgba(255,255,255,0.12);
+            background: rgba(0, 0, 0, 0.22);
+            width: 100%;
+        }
+
+        .lang-switch-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            border: 1.5px solid rgba(253, 224, 71, 0.75);
+            border-radius: 999px;
+            padding: 5px 11px;
+            font-family: 'Outfit', 'Noto Sans Devanagari', sans-serif;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            white-space: nowrap;
+        }
+        .lang-switch-btn:hover { background: #fde047; color: #0f172a; }
+        .lang-pill-tag {
+            background: #fde047;
+            color: #0f172a;
+            font-size: 10px;
+            font-weight: 900;
+            padding: 2px 6px;
+            border-radius: 999px;
+        }
+        .lang-switch-btn:hover .lang-pill-tag { background: #0f172a; color: #fde047; }
+
+        .custom-theme-dropdown { position: relative; flex-shrink: 0; }
+        .theme-dropbtn {
+            background: var(--btn-grad);
+            color: var(--btn-text);
+            padding: 6px 11px;
+            font-size: 12px;
+            font-weight: 800;
+            border: 1px solid rgba(255,255,255,0.28);
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 2px 10px var(--btn-shadow);
+            transition: all 0.4s;
+            white-space: nowrap;
+        }
+        .theme-dropbtn:hover { filter: brightness(1.1); }
+        .theme-dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 115%;
+            background-color: var(--card-bg);
+            min-width: 195px;
+            box-shadow: 0px 10px 25px rgba(0,0,0,0.32);
+            z-index: 1001;
+            border-radius: 10px;
+            border: 2px solid var(--border-color);
+            overflow: hidden;
+            max-height: 340px;
+            overflow-y: auto;
+        }
+        .theme-dropdown-content.show { display: block; animation: dropFade 0.25s ease; }
+        .theme-dropdown-content a {
+            color: var(--text-color);
+            padding: 11px 15px;
+            display: block;
+            font-weight: 700;
+            font-size: 13.5px;
+            border-bottom: 1px solid var(--border-color);
+            transition: all 0.25s ease;
+        }
+        .theme-dropdown-content a:last-child { border-bottom: none; }
+        .theme-dropdown-content a:hover { background: var(--btn-grad); color: var(--btn-text); padding-left: 20px; }
+        @keyframes dropFade { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* =========================================================
+           EDGE SWIPE INDICATOR + SWIPE BANNER
+        ========================================================= */
+        .edge-swipe-pill {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%) scale(0.85);
+            z-index: 9500;
+            background: rgba(15, 23, 42, 0.92);
+            color: #fde047;
+            border: 2px solid #fde047;
+            padding: 12px 18px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+        .edge-swipe-pill.left-edge { left: 16px; }
+        .edge-swipe-pill.right-edge { right: 16px; }
+        .edge-swipe-pill.visible { opacity: 1; transform: translateY(-50%) scale(1); }
+
+        .swipe-banner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: var(--card-bg);
+            border: 1.5px dashed var(--border-color);
+            color: var(--text-soft);
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 800;
+            margin: 0 auto 20px;
+            max-width: 540px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            transition: all 0.5s ease;
+        }
+        .swipe-banner i { color: var(--notice-accent); }
+
+        /* =========================================================
+           MAIN ADMISSION CONTENT
+        ========================================================= */
+        .container {
+            padding: 22px 15px 36px;
+            max-width: 900px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 18px;
+            padding: 26px 20px;
+            margin-bottom: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border: 1.5px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+            transition: background 0.6s ease, border-color 0.6s ease, color 0.6s ease;
+        }
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 100%;
+            background: var(--btn-grad);
+            transition: background 0.6s ease;
+        }
+
+        .highlight-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 800;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 12px;
+            border: 1px solid var(--border-color);
+            transition: all 0.6s ease;
+        }
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.25);
+            display: inline-block;
+        }
+
+        .card h2 {
+            font-family: 'Playfair Display', 'Noto Sans Devanagari', serif;
+            color: var(--heading-color);
+            font-size: 24px;
+            font-weight: 900;
+            margin: 0 0 10px 0;
+            line-height: 1.3;
+            transition: color 0.6s ease;
+        }
+        .card-sub {
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--text-soft);
+            margin: 0 0 18px 0;
+            line-height: 1.6;
+        }
+
+        /* Hero Admission Strip */
+        .hero-cta-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-top: 16px;
+        }
+        .portal-btn {
+            background: var(--btn-grad);
+            color: var(--btn-text);
+            padding: 14px 18px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            box-shadow: 0 6px 18px var(--btn-shadow);
+            transition: transform 0.25s ease, filter 0.25s ease;
+        }
+        .portal-btn.secondary {
+            background: var(--nav-bg);
+            color: #ffffff;
+            border: 1.5px solid var(--border-color);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.16);
+        }
+        .portal-btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+
+        .quick-highlights {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 16px;
+        }
+        .qh-item {
+            background: var(--soft-bg);
+            border: 1.5px solid var(--border-color);
+            border-radius: 12px;
+            padding: 11px 12px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--text-color);
+            transition: all 0.5s ease;
+        }
+        .qh-item i { color: var(--notice-accent); font-size: 16px; flex-shrink: 0; }
+
+        /* Professional Admission Form */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+        .form-group { margin: 0; }
+        .form-group.full { grid-column: 1 / -1; }
+        .form-label {
+            display: block;
+            font-weight: 800;
+            margin-bottom: 6px;
+            color: var(--text-color);
+            font-size: 13.5px;
+        }
+        .form-input {
+            width: 100%;
+            padding: 12px 13px;
+            border: 1.5px solid var(--border-color);
+            border-radius: 10px;
+            font-family: 'Outfit', 'Noto Sans Devanagari', sans-serif;
+            font-size: 14.5px;
+            font-weight: 700;
+            background: var(--soft-bg);
+            color: var(--text-color);
+            outline: none;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.5s ease;
+        }
+        .form-input:focus {
+            border-color: var(--notice-accent);
+            box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.14);
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 15px 18px;
+            margin-top: 16px;
+            background: linear-gradient(45deg, #16a34a, #059669);
+            color: #ffffff;
+            font-family: 'Outfit', 'Noto Sans Devanagari', sans-serif;
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 6px 20px rgba(22, 163, 74, 0.35);
+            transition: transform 0.25s ease, filter 0.25s ease;
+        }
+        .submit-btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
+
+        /* 4-Step Admission Process */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+        .step-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            background: var(--soft-bg);
+            border: 1.5px solid var(--border-color);
+            border-radius: 14px;
+            padding: 14px 15px;
+            transition: all 0.5s ease;
+        }
+        .step-num {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--btn-grad);
+            color: var(--btn-text);
+            font-size: 16px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 4px 10px var(--btn-shadow);
+        }
+        .step-body h3 {
+            margin: 0 0 4px 0;
+            font-size: 15.5px;
+            font-weight: 900;
+            color: var(--text-color);
+        }
+        .step-body p {
+            margin: 0;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--text-soft);
+            line-height: 1.55;
+        }
+
+        /* Interactive Documents Checklist */
+        .doc-progress-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--quote-bg);
+            border-left: 5px solid var(--quote-border);
+            padding: 10px 14px;
+            border-radius: 0 10px 10px 0;
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--text-color);
+            margin-bottom: 14px;
+        }
+        .doc-checklist {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            gap: 10px;
+        }
+        .doc-check-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            background: var(--soft-bg);
+            border: 1.5px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px 14px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .doc-check-item:hover { border-color: var(--notice-accent); }
+        .doc-check-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: #16a34a;
+            margin-top: 2px;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+        .doc-check-item.checked {
+            border-color: #16a34a;
+            opacity: 0.85;
+        }
+        .doc-title {
+            font-size: 14.5px;
+            font-weight: 900;
+            color: var(--text-color);
+            display: block;
+            line-height: 1.35;
+        }
+        .doc-desc {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--text-soft);
+            display: block;
+            margin-top: 2px;
+        }
+
+        /* Classes & Streams Grid */
+        .streams-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+        .stream-box {
+            background: var(--soft-bg);
+            border: 1.5px solid var(--border-color);
+            border-radius: 14px;
+            padding: 15px;
+            transition: all 0.5s ease;
+        }
+        .stream-tag {
+            display: inline-block;
+            background: var(--notice-accent);
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 999px;
+            margin-bottom: 7px;
+            text-transform: uppercase;
+        }
+        .stream-box h3 {
+            margin: 0 0 5px 0;
+            font-size: 16px;
+            font-weight: 900;
+            color: var(--text-color);
+        }
+        .stream-box p {
+            margin: 0;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--text-soft);
+            line-height: 1.55;
+        }
+
+        /* Scholarship & Fee Concessions */
+        .offer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+        .offer-card {
+            background: var(--soft-bg);
+            border: 1.5px solid var(--border-color);
+            border-left: 5px solid var(--notice-accent);
+            border-radius: 12px;
+            padding: 13px 15px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            transition: all 0.5s ease;
+        }
+        .offer-pct {
+            min-width: 72px;
+            text-align: center;
+            background: var(--btn-grad);
+            color: var(--btn-text);
+            padding: 8px 6px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 900;
+            line-height: 1.15;
+            flex-shrink: 0;
+        }
+        .offer-text strong {
+            display: block;
+            font-size: 14.5px;
+            font-weight: 900;
+            color: var(--text-color);
+        }
+        .offer-text span {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--text-soft);
+        }
+
+        /* RTE & Helpline Desk */
+        .rte-desk {
+            background: var(--quote-bg);
+            border: 2px solid var(--quote-border);
+            border-radius: 16px;
+            padding: 20px 18px;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        .rte-desk h3 {
+            margin: 0 0 8px 0;
+            font-family: 'Playfair Display', 'Noto Sans Devanagari', serif;
+            font-size: 21px;
+            font-weight: 900;
+            color: var(--text-color);
+        }
+        .rte-desk p {
+            margin: 0 0 14px 0;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-soft);
+            line-height: 1.6;
+        }
+        .helpline-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+        .call-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: var(--btn-grad);
+            color: var(--btn-text);
+            padding: 13px 14px;
+            border-radius: 10px;
+            font-size: 14.5px;
+            font-weight: 800;
+            box-shadow: 0 4px 14px var(--btn-shadow);
+            transition: transform 0.25s ease;
+        }
+        .call-btn.wa-call { background: linear-gradient(45deg, #16a34a, #0d9488); color: #ffffff; }
+        .call-btn:hover { transform: translateY(-2px); }
+        .office-hours {
+            margin-top: 14px;
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--text-color);
+        }
+
+        /* Bottom Prev / Next Page Buttons */
+        .page-nav-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-top: 6px;
+        }
+        .nav-step-btn {
+            background: var(--btn-grad);
+            color: var(--btn-text);
+            padding: 15px 14px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-align: center;
+            box-shadow: 0 6px 18px var(--btn-shadow);
+            transition: transform 0.25s ease, filter 0.25s ease;
+        }
+        .nav-step-btn.prev-btn {
+            background: var(--nav-bg);
+            color: #ffffff;
+            border: 1.5px solid var(--border-color);
+            box-shadow: 0 4px 14px rgba(0,0,0,0.16);
+        }
+        .nav-step-btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+
+        footer {
+            background: var(--nav-bg);
+            color: #ffffff;
+            padding: 36px 20px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 700;
+            margin-top: 26px;
+            transition: background 0.6s ease;
+        }
+        footer p { margin: 0; }
+        .footer-sub { opacity: 0.78; margin-top: 8px; font-size: 12.5px; font-weight: 600; }
+
+        /* --- DESKTOP RESPONSIVE --- */
+        @media (min-width: 768px) {
+            .main-header { padding: 26px 28px; text-align: left; }
+            .header-inner { flex-direction: row; justify-content: space-between; align-items: center; }
+            .header-brand { flex-direction: row; align-items: center; gap: 16px; }
+            .logo-container img { width: 92px; height: 92px; }
+            .school-title { font-size: 27px; margin-top: 0; }
+            .school-subtitle { font-size: 14px; }
+
+            .officials-strip { width: auto; max-width: none; gap: 14px; }
+            .official-card { width: 124px; flex: none; padding: 10px 8px; }
+            .official-photo { width: 70px; height: 70px; }
+            .official-role { font-size: 11px; }
+            .official-name { font-size: 13px; }
+
+            .navbar-wrapper { flex-direction: row; justify-content: space-between; padding: 0 18px; }
+            .navbar-row { flex: 1; width: auto; }
+            .navbar { justify-content: center; }
+            .navbar a { padding: 15px 17px; font-size: 13.5px; }
+            .nav-scroll-hint { display: none; }
+            .nav-controls { width: auto; border-top: none; background: transparent; padding: 0 0 0 10px; justify-content: flex-end; }
+
+            .card { padding: 30px 28px; }
+            .card h2 { font-size: 27px; }
+            .hero-cta-grid { grid-template-columns: 1fr 1fr; }
+            .quick-highlights { grid-template-columns: repeat(4, 1fr); }
+            .form-grid { grid-template-columns: 1fr 1fr; }
+            .steps-grid { grid-template-columns: repeat(2, 1fr); }
+            .streams-grid { grid-template-columns: repeat(2, 1fr); }
+            .offer-grid { grid-template-columns: repeat(2, 1fr); }
+            .helpline-grid { grid-template-columns: repeat(3, 1fr); }
+        }
     </style>
 </head>
 <body>
 
-    <div id="loader-overlay">
-        <div class="round-loader"></div>
-        <div class="loading-text">Gurukul Senior Secondary<br>School Dhankoli</div>
+    <!-- NAVI UPI STYLE OFFICIAL 3D SCHOOL COIN LOADER -->
+    <div id="loader-overlay" aria-label="Loading">
+        <div class="coin-stage">
+            <div class="pulse-ring"></div>
+            <div class="pulse-ring ring-2"></div>
+            <div class="coin-swipe-track">
+                <div class="school-coin">
+                    <div class="coin-face coin-front">
+                        <img src="https://gsssdhankoli.github.io/Logo.png/logo.png"
+                             onerror="this.onerror=null; this.src='https://i.ibb.co/HTjCh8gd/1000100841.jpg';"
+                             alt="Gurukul School Logo">
+                    </div>
+                    <div class="coin-face coin-back">
+                        <div class="coin-back-code">GSSS</div>
+                        <div class="coin-back-sub">DHANKOLI</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="loader-brand-title" data-i18n="loaderTitle">GURUKUL SCHOOL DHANKOLI</div>
+        <div class="loader-brand-sub">
+            <i class="fas fa-shield-halved"></i>
+            <span data-i18n="loaderSub">ADMISSION PORTAL • LOADING</span>
+        </div>
+        <div class="loader-progress-wrap">
+            <div class="loader-progress-bar"></div>
+        </div>
     </div>
 
-    <div class="rainbow-header">
-        <div class="header-grid">
-            <div class="profile-section">
-                <img src="https://i.ibb.co/pBrTLLWK/In-Shot-20260121-122132554.png" class="profile-img" alt="H.S. Royal">
-                <span class="profile-title">H.S. Royal<br>(Chairman)</span>
+    <!-- EDGE SWIPE FEEDBACK PILLS -->
+    <div id="swipeLeftPill" class="edge-swipe-pill left-edge">
+        <i class="fas fa-arrow-left"></i> <span data-i18n="swipePrevPage">गैलरी (Gallery)</span>
+    </div>
+    <div id="swipeRightPill" class="edge-swipe-pill right-edge">
+        <span data-i18n="swipeNextPage">संपर्क (Contact)</span> <i class="fas fa-arrow-right"></i>
+    </div>
+
+    <!-- OFFICIAL HEADER WITH 3 LEADERSHIP PHOTOS -->
+    <div class="main-header">
+        <div class="header-inner">
+            <div class="header-brand">
+                <div class="logo-container">
+                    <img src="https://gsssdhankoli.github.io/Logo.png/logo.png"
+                         onerror="this.onerror=null; this.src='https://i.ibb.co/HTjCh8gd/1000100841.jpg';"
+                         alt="School Logo">
+                </div>
+                <div>
+                    <div class="school-title" data-i18n="schoolTitle">Gurukul School Dhankoli</div>
+                    <div class="school-subtitle" data-i18n="schoolSubtitle">Gurukul Senior Secondary School, Dhankoli (Maulasar)</div>
+                </div>
             </div>
-            <div class="center-section">
-                <img src="https://i.ibb.co/HTjCh8gd/1000100841.jpg" class="main-logo" alt="Logo">
-                <div class="school-name">Gurukul School Dhankoli</div>
-            </div>
-            <div class="profile-section">
-                <img src="https://i.ibb.co/4wzZPtN1/In-Shot-20260121-122550089.png" class="profile-img" alt="R.C. Royal">
-                <span class="profile-title">R.C. Royal<br>(Director)</span>
+
+            <!-- 3 Official Leadership Photos -->
+            <div class="officials-strip">
+                <div class="official-card">
+                    <img class="official-photo"
+                         src="https://drive.google.com/thumbnail?id=16vpSxkijxjvgVOM7FVXf471B9zLNhM4u&sz=w400"
+                         onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/16vpSxkijxjvgVOM7FVXf471B9zLNhM4u';"
+                         referrerpolicy="no-referrer"
+                         alt="Director R.C. Royal">
+                    <div class="official-role" data-i18n="roleDirector">Director</div>
+                    <div class="official-name">R.C. Royal</div>
+                </div>
+
+                <div class="official-card">
+                    <img class="official-photo"
+                         src="https://drive.google.com/thumbnail?id=1iiPxkyFOgkrNAG7Df-PdWU9Tc5_FHt-M&sz=w400"
+                         onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1iiPxkyFOgkrNAG7Df-PdWU9Tc5_FHt-M';"
+                         referrerpolicy="no-referrer"
+                         alt="Chairman H.S. Royal">
+                    <div class="official-role" data-i18n="roleChairman">Chairman</div>
+                    <div class="official-name">H.S. Royal</div>
+                </div>
+
+                <div class="official-card">
+                    <img class="official-photo"
+                         src="https://drive.google.com/thumbnail?id=1WvXCqd5jBZq9gBFc3cAozAn6R6X9TS8s&sz=w400"
+                         onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1WvXCqd5jBZq9gBFc3cAozAn6R6X9TS8s';"
+                         referrerpolicy="no-referrer"
+                         alt="Treasurer O.P. Royal">
+                    <div class="official-role" data-i18n="roleTreasurer">Treasurer</div>
+                    <div class="official-name">O.P. Royal</div>
+                </div>
             </div>
         </div>
     </div>
 
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="about.html">About Us</a>
-        <a href="gallery.html">Gallery</a>
-        <a href="admission.html" class="active-link">Admission</a>
-        <a href="contact.html">Contact</a>
-    </nav>
+    <!-- MOBILE-FIXED NAVBAR + HI/EN + 11 AUTO THEMES -->
+    <div class="navbar-wrapper">
+        <div class="navbar-row">
+            <div class="navbar" id="mainNavbar">
+                <a href="index.html" data-i18n="navHome">HOME</a>
+                <a href="about.html" data-i18n="navAbout">ABOUT US</a>
+                <a href="gallery.html" data-i18n="navGallery">GALLERY</a>
+                <a href="admission.html" class="active" data-i18n="navAdmission">ADMISSION</a>
+                <a href="contact.html" data-i18n="navContact">CONTACT</a>
+                <a href="https://gurukulreciptnoreply-sudo.github.io/Gurukul-app/" target="_blank" rel="noopener noreferrer" class="app-link" data-i18n="navApp">DOWNLOAD APP</a>
+            </div>
+            <button type="button" class="nav-scroll-hint" onclick="scrollNavRight()" aria-label="Scroll Menu">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
 
+        <div class="nav-controls">
+            <button type="button" class="lang-switch-btn" id="langToggleBtn" onclick="toggleLanguage()" title="Switch Hindi / English">
+                <i class="fas fa-language"></i>
+                <span id="langSwitchLabel">English</span>
+                <span class="lang-pill-tag" id="langPillTag">हिन्दी</span>
+            </button>
+
+            <div class="custom-theme-dropdown">
+                <button type="button" class="theme-dropbtn" onclick="toggleThemeDropdown()">
+                    <span id="selectedThemeText">🟢 Default</span> <i class="fas fa-palette"></i>
+                </button>
+                <div class="theme-dropdown-content" id="themeDropdown">
+                    <a href="#" onclick="applyAndSaveTheme('default', '🟢 Default', event)">🟢 Default Theme</a>
+                    <a href="#" onclick="applyAndSaveTheme('dark', '🌙 Dark', event)">🌙 Dark Mode</a>
+                    <a href="#" onclick="applyAndSaveTheme('neon', '💫 Neon', event)">💫 Cyber Neon</a>
+                    <a href="#" onclick="applyAndSaveTheme('ocean', '🌊 Ocean', event)">🌊 Deep Ocean</a>
+                    <a href="#" onclick="applyAndSaveTheme('forest', '🌲 Forest', event)">🌲 Nature Forest</a>
+                    <a href="#" onclick="applyAndSaveTheme('sunset', '🌅 Sunset', event)">🌅 Sunset Glow</a>
+                    <a href="#" onclick="applyAndSaveTheme('royal', '👑 Royal', event)">👑 Royal Purple</a>
+                    <a href="#" onclick="applyAndSaveTheme('hacker', '💻 Matrix', event)">💻 Hacker Matrix</a>
+                    <a href="#" onclick="applyAndSaveTheme('rose', '🌹 Rose', event)">🌹 Rose Pink</a>
+                    <a href="#" onclick="applyAndSaveTheme('midnight', '🌃 Midnight', event)">🌃 Midnight City</a>
+                    <a href="#" onclick="applyAndSaveTheme('coffee', '☕ Coffee', event)">☕ Coffee Bean</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
     <div class="container">
-        
-        <div class="card form-card">
-            <h2>📝 Admission Inquiry Form</h2>
-            <p class="sub-head">Fill this form & send directly to our WhatsApp</p>
-            
+
+        <!-- Swipe Hint Pill -->
+        <div class="swipe-banner">
+            <i class="fas fa-hand-pointer"></i>
+            <span data-i18n="swipeBannerText">स्क्रीन पर बाएँ / दाएँ स्वाइप करें: गैलरी या संपर्क पेज खोलें</span>
+        </div>
+
+        <!-- 1. ADMISSION OPEN HERO CARD -->
+        <div class="card">
+            <span class="highlight-badge"><span class="live-dot"></span> <span data-i18n="openBadge">प्रवेश प्रारंभ • सत्र 2026-27</span></span>
+            <h2 data-i18n="heroTitle">🎓 गुरुकुल सीनियर सेकेंडरी स्कूल — प्रवेश 2026-27</h2>
+            <p class="card-sub" data-i18n="heroDesc">नर्सरी से कक्षा 12वीं (विज्ञान एवं कला संकाय) तक RBSE पैटर्न पर आधुनिक शिक्षा, संस्कार, स्मार्ट क्लासरूम और सुरक्षित बस सुविधा के लिए आज ही प्रवेश लें।</p>
+
+            <div class="quick-highlights">
+                <div class="qh-item"><i class="fas fa-award"></i> <span data-i18n="qh1">RBSE मान्यता प्राप्त</span></div>
+                <div class="qh-item"><i class="fas fa-book-open"></i> <span data-i18n="qh2">हिन्दी व अंग्रेज़ी माध्यम</span></div>
+                <div class="qh-item"><i class="fas fa-flask"></i> <span data-i18n="qh3">Science (PCM/PCB) & Arts</span></div>
+                <div class="qh-item"><i class="fas fa-bus"></i> <span data-i18n="qh4">GPS युक्त सुरक्षित बस</span></div>
+            </div>
+
+            <div class="hero-cta-grid">
+                <a href="https://piyushroyal2545-prog.github.io/Gurukul-School-Admission-Form-/" target="_blank" rel="noopener noreferrer" class="portal-btn">
+                    <i class="fas fa-file-signature"></i>
+                    <span data-i18n="btnFullForm">ऑनलाइन एडमिशन पोर्टल खोलें</span>
+                </a>
+                <a href="#inquiryFormCard" class="portal-btn secondary">
+                    <i class="fab fa-whatsapp"></i>
+                    <span data-i18n="btnQuickInquiry">तुरंत व्हाट्सएप पूछताछ करें</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- 2. QUICK WHATSAPP ADMISSION INQUIRY FORM -->
+        <div class="card" id="inquiryFormCard">
+            <span class="highlight-badge" data-i18n="formBadge">Quick Inquiry • तुरंत प्रवेश जानकारी</span>
+            <h2 data-i18n="formTitle">📝 एडमिशन पूछताछ फॉर्म (Admission Inquiry)</h2>
+            <p class="card-sub" data-i18n="formSub">नीचे जानकारी भरें — यह सीधे स्कूल के ऑफिशियल व्हाट्सएप नंबर पर भेजी जाएगी और स्कूल टीम आपसे संपर्क करेगी।</p>
+
             <form onsubmit="sendToWhatsapp(); return false;">
-                <div class="form-group">
-                    <label class="form-label">Student Name (विद्यार्थी का नाम)</label>
-                    <input type="text" id="sName" class="form-input" placeholder="Enter Full Name" required>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label" for="sName" data-i18n="lblStudentName">विद्यार्थी का पूरा नाम *</label>
+                        <input type="text" id="sName" class="form-input" data-placeholder-hi="विद्यार्थी का पूरा नाम लिखें" data-placeholder-en="Enter Student's Full Name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="fName" data-i18n="lblFatherName">पिता का नाम *</label>
+                        <input type="text" id="fName" class="form-input" data-placeholder-hi="पिता का नाम लिखें" data-placeholder-en="Enter Father's Name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="mName" data-i18n="lblMotherName">माता का नाम *</label>
+                        <input type="text" id="mName" class="form-input" data-placeholder-hi="माता का नाम लिखें" data-placeholder-en="Enter Mother's Name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="sDob" data-i18n="lblDob">जन्म तिथि (Date of Birth) *</label>
+                        <input type="date" id="sDob" class="form-input" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="sClass" data-i18n="lblClass">प्रवेश के लिए कक्षा चुनें *</label>
+                        <select id="sClass" class="form-input" required>
+                            <option value="">-- कक्षा चुनें / Select Class --</option>
+                            <option value="Nursery">Nursery (नर्सरी)</option>
+                            <option value="LKG">LKG</option>
+                            <option value="UKG">UKG</option>
+                            <option value="Class 1st">Class 1st (कक्षा 1)</option>
+                            <option value="Class 2nd to 5th">Primary (Class 2nd - 5th)</option>
+                            <option value="Class 6th to 8th">Middle (Class 6th - 8th)</option>
+                            <option value="Class 9th">Class 9th (कक्षा 9)</option>
+                            <option value="Class 10th">Class 10th Board (कक्षा 10)</option>
+                            <option value="11th Science (PCM)">11th Science - Maths (PCM)</option>
+                            <option value="11th Science (PCB)">11th Science - Biology (PCB)</option>
+                            <option value="11th Arts">11th Arts (कला संकाय)</option>
+                            <option value="12th Science (PCM)">12th Science - Maths (PCM)</option>
+                            <option value="12th Science (PCB)">12th Science - Biology (PCB)</option>
+                            <option value="12th Arts">12th Arts (कला संकाय)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="sMedium" data-i18n="lblMedium">माध्यम (Medium) *</label>
+                        <select id="sMedium" class="form-input" required>
+                            <option value="Hindi Medium">Hindi Medium (हिन्दी माध्यम)</option>
+                            <option value="English Medium">English Medium (अंग्रेज़ी माध्यम)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="sBus" data-i18n="lblBus">क्या स्कूल बस सुविधा चाहिए?</label>
+                        <select id="sBus" class="form-input">
+                            <option value="Yes (Bus Required)">हाँ, बस सुविधा चाहिए (Yes)</option>
+                            <option value="No (Self Transport)">नहीं (No)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="sMobile" data-i18n="lblMobile">मोबाइल / व्हाट्सएप नंबर *</label>
+                        <input type="tel" id="sMobile" class="form-input" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" data-placeholder-hi="10 अंकों का मोबाइल नंबर" data-placeholder-en="10 Digit Mobile Number" required>
+                    </div>
+
+                    <div class="form-group full">
+                        <label class="form-label" for="sAddress" data-i18n="lblAddress">पूरा पता / गांव का नाम *</label>
+                        <input type="text" id="sAddress" class="form-input" data-placeholder-hi="गांव / ढाणी / शहर का नाम लिखें" data-placeholder-en="Enter Village / City / Full Address" required>
+                    </div>
                 </div>
 
-                <div class="form-group">
-                    <label class="form-label">Father's Name (पिता का नाम)</label>
-                    <input type="text" id="fName" class="form-input" placeholder="Enter Father's Name" required>
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label">Select Class (कक्षा चुनें)</label>
-                    <select id="sClass" class="form-input" required>
-                        <option value="">-- Choose Class --</option>
-                        <option value="Nursery">Nursery</option>
-                        <option value="LKG/UKG">LKG / UKG</option>
-                        <option value="1st to 5th">Primary (1st - 5th)</option>
-                        <option value="6th to 8th">Middle (6th - 8th)</option>
-                        <option value="9th">9th</option>
-                        <option value="10th">10th</option>
-                        <option value="11th Arts">11th Arts</option>
-                        <option value="11th Science">11th Science</option>
-                        <option value="12th Arts">12th Arts</option>
-                        <option value="12th Science">12th Science</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label">Mobile Number (मोबाइल नंबर)</label>
-                    <input type="tel" id="sMobile" class="form-input" placeholder="10 Digit Mobile Number" pattern="[0-9]{10}" required>
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label">Address (पता)</label>
-                    <input type="text" id="sAddress" class="form-input" placeholder="Village / City Name" required>
-                </div>
-
-                <button type="submit" class="submit-btn">🚀 SEND INQUIRY</button>
+                <button type="submit" class="submit-btn">
+                    <i class="fab fa-whatsapp" style="font-size:20px;"></i>
+                    <span data-i18n="btnSendInquiry">व्हाट्सएप पर एडमिशन फॉर्म भेजें</span>
+                </button>
             </form>
         </div>
 
+        <!-- 3. COMPLETE REQUIRED DOCUMENTS CHECKLIST (INTERACTIVE) -->
         <div class="card">
-            <h2 style="color:#2c3e50;">📂 आवश्यक दस्तावेज़ (Documents)</h2>
-            <ul class="doc-list">
-                <li class="doc-item">जन्म प्रमाण पत्र, मार्कशीट, टी.सी. (TC)</li>
-                <li class="doc-item">आधार कार्ड (छात्र व माता-पिता)</li>
-                <li class="doc-item">पासपोर्ट साइज फोटो, जन-आधार</li>
-                <li class="doc-item">जाति एवं मूल निवास प्रमाण पत्र</li>
+            <span class="highlight-badge" data-i18n="docBadge">Checklist • ज़रूरी कागज़ात</span>
+            <h2 data-i18n="docTitle">📂 एडमिशन के लिए आवश्यक दस्तावेज़ (Documents)</h2>
+            <p class="card-sub" data-i18n="docSub">प्रवेश के समय ये सभी दस्तावेज़ साथ लेकर आएँ। जो कागज़ आपके पास तैयार हैं उन पर टिक (✔) लगाकर चेक कर लें:</p>
+
+            <div class="doc-progress-bar">
+                <span data-i18n="docCheckHint">तैयार दस्तावेज़ चेकलिस्ट:</span>
+                <span id="docCounter">0 / 9</span>
+            </div>
+
+            <ul class="doc-checklist" id="docChecklist">
+                <li class="doc-check-item" onclick="toggleDocCheck(this)">
+                    <input type="checkbox" onclick="event.stopPropagation(); updateDocCount();">
+                    <div>
+                        <span class="doc-title" data-i18n="doc1Title">1. मूल टी.सी. (Original T.C.) एवं पिछली कक्षा की मार्कशीट</span>
+                        <span class="doc-desc" data-i18n="doc1Desc">कक्षा 2 से 12वीं में प्रवेश हेतु अनिवार्य (11वीं/12वीं के लिए 10वीं बोर्ड मार्कशीट ज़रूरी)।</span>
+                    </div>
+                </li>
+                <li class="doc-check-item" onclick="toggleDocCheck(this)">
+                    <input type="checkbox" onclick="event.stopPropagation(); updateDocCount();">
+                    <div>
+                        <span class="doc-title" data-i18n="doc2Title">2. जन्म प्रमाण पत्र (Birth Certificate)</span>
+                        <span class="doc-desc" data-i18n="doc2Desc">नर्सरी, LKG, UKG व कक्षा 1 में नए प्रवेश के लिए नगर पालिका/ग्राम पंचायत द्वारा जारी प्रमाण पत्र।</span>
+                    </div>
+                </li>
+                <li class="doc-check-item" onclick="toggleDocCheck(this)">
+                    <input type="checkbox" onclick="event.stopPropagation(); updateDocCount();">
+                    <div>
+                        <span class="doc-title" data-i18n="doc3Title">3. आधार कार्ड की फोटोकॉपी (विद्यार्थी एवं माता-पिता)</span>
+                        <span class="doc-desc" data-i18n="doc3Desc">पहचान और पोर्टल/UDISE पंजीकरण के लिए छात्र, पिता व माता का आधार कार्ड।</span>
+                    </div>
+                </li>
+                <li class="doc-check-item" onclick="toggleDocCheck(this)">
+                    <input type="checkbox" onclick="event.stopPropagation(); updateDocCount();">
+                    <div>
+                        <span class="doc-title" data-i18n="doc4Title">4. जन-आधार कार्ड (Jan-Aadhaar Card)</span>
+                        <span class="doc-desc" data-i18n="doc4Desc">राजस्थान सरकार की छात्रवृत्ति (Scholarship) व सरकारी योजनाओं के लाभ हेतु आवश्यक।</span>
+                    </div>
+                </li>
+                <li class="doc-check-item" onclick="toggleDocCheck(this)">
+                    <input type="checkbox" onclick="event.stopPropagation(); updateDocCount();">
+                    <div>
+                        <span class="doc-title" data-i18n="doc5Title">5. पासपोर्ट साइज रंगीन फोटो</span>
+                        <span class="doc-desc" data-i18n="doc5Desc">विद्यार्थी के 4 नवीनतम पासपोर्ट फोटो तथा माता-पिता के 2-2 फोटो।</span>
+                    </div>
+                </li>
+                <li class="doc-check-item" onclick="toggleDocCheck(this)">
+                    <input type="checkbox" onclick="event.stopPropagation(); updateDocCount();">
+                    <div>
+                        <span class="doc-title" data-i18n="doc6Title">6. जाति एवं मूल निवास प्रमाण पत्र (Caste & Domicile)</span>
+                        <span class="doc-desc" data-i18n="doc6Desc">SC / ST / OBC / MBC / EWS वर्ग के विद्यार्थियों के लिए (यदि लागू हो)।</span>
+                    </div>
+                </li>
+                <li class="doc-check-item" onclick="toggleDocCheck(this)">
+                    <input type="checkbox" onclick="event.stopPropagation(); updateDocCount();">
+                    <div>
+                        <span class="doc-title" data-i18n="doc7Title">7. आय प्रमाण पत्र (Income Certificate)</span>
+                        <span class="doc-desc" data-i18n="doc7Desc">R.T.E. निःशुल्क प्रवेश या छात्रवृत्ति आवेदन हेतु आवश्यक।</span>
+                    </div>
+                </li>
+                <li class="doc-check-item" onclick="toggleDocCheck(this)">
+                    <input type="checkbox" onclick="event.stopPropagation(); updateDocCount();">
+                    <div>
+                        <span class="doc-title" data-i18n="doc8Title">8. बैंक पासबुक की फोटोकॉपी (छात्र / अभिभावक)</span>
+                        <span class="doc-desc" data-i18n="doc8Desc">सरकारी छात्रवृत्ति और DBT लाभ सीधे खाते में प्राप्त करने के लिए।</span>
+                    </div>
+                </li>
+                <li class="doc-check-item" onclick="toggleDocCheck(this)">
+                    <input type="checkbox" onclick="event.stopPropagation(); updateDocCount();">
+                    <div>
+                        <span class="doc-title" data-i18n="doc9Title">9. माइग्रेशन प्रमाण पत्र (Migration Certificate - यदि अन्य बोर्ड से हों)</span>
+                        <span class="doc-desc" data-i18n="doc9Desc">यदि विद्यार्थी CBSE या राजस्थान के बाहर किसी अन्य बोर्ड से 11वीं/12वीं में प्रवेश ले रहा है।</span>
+                    </div>
+                </li>
             </ul>
         </div>
 
-        <div class="card rte-card">
-            <div class="rte-title">🎓 R.T.E. फ्री एडमिशन सहायता</div>
-            <p style="color:#555; font-size:14px;">सत्र 2026-27 के लिए शिक्षा के अधिकार (RTE) के तहत फ्री एडमिशन की जानकारी के लिए संपर्क करें:</p>
-            <a href="tel:9887071127" class="call-btn">📞  कॉल करें</a>
+        <!-- 4. CLASSES, STREAMS & ELIGIBILITY (RBSE) -->
+        <div class="card">
+            <span class="highlight-badge" data-i18n="streamBadge">Classes & Streams • उपलब्ध कक्षाएँ</span>
+            <h2 data-i18n="streamTitle">📚 उपलब्ध कक्षाएँ, संकाय और आयु नियम</h2>
+            <div class="streams-grid">
+                <div class="stream-box">
+                    <span class="stream-tag" data-i18n="stTag1">Pre-Primary</span>
+                    <h3 data-i18n="stHead1">नर्सरी, LKG एवं UKG</h3>
+                    <p data-i18n="stDesc1">खेल-खेल में शिक्षा, स्मार्ट ऑडियो-विजुअल क्लास और मजबूत नींव। (न्यूनतम आयु: 3+ वर्ष, RBSE/NEP नियम अनुसार)।</p>
+                </div>
+                <div class="stream-box">
+                    <span class="stream-tag" data-i18n="stTag2">Primary & Middle</span>
+                    <h3 data-i18n="stHead2">कक्षा 1 से 8वीं तक</h3>
+                    <p data-i18n="stDesc2">हिन्दी व अंग्रेज़ी माध्यम, कंप्यूटर शिक्षा, नियमित साप्ताहिक टेस्ट और सर्वांगीण विकास। (कक्षा 1 हेतु आयु: 6+ वर्ष)।</p>
+                </div>
+                <div class="stream-box">
+                    <span class="stream-tag" data-i18n="stTag3">Secondary Board</span>
+                    <h3 data-i18n="stHead3">कक्षा 9वीं व 10वीं (बोर्ड स्पेशल)</h3>
+                    <p data-i18n="stDesc3">RBSE 10वीं बोर्ड की विशेष तैयारी, डाउट क्लासेस, मॉडल पेपर अभ्यास और अनुभवी विषय विशेषज्ञ शिक्षक।</p>
+                </div>
+                <div class="stream-box">
+                    <span class="stream-tag" data-i18n="stTag4">Senior Secondary</span>
+                    <h3 data-i18n="stHead4">कक्षा 11वीं व 12वीं (Science & Arts)</h3>
+                    <p data-i18n="stDesc4">विज्ञान संकाय (गणित PCM एवं जीव विज्ञान PCB — आधुनिक प्रैक्टिकल लैब सहित) तथा कला संकाय (Arts) के सभी प्रमुख विषय।</p>
+                </div>
+            </div>
         </div>
 
+        <!-- 5. 4-STEP ADMISSION PROCESS -->
+        <div class="card">
+            <span class="highlight-badge" data-i18n="stepBadge">Easy Process • प्रवेश प्रक्रिया</span>
+            <h2 data-i18n="stepTitle">⚡ प्रवेश कैसे लें? (4 आसान चरण)</h2>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-num">1</div>
+                    <div class="step-body">
+                        <h3 data-i18n="step1Head">ऑनलाइन पूछताछ या स्कूल विज़िट</h3>
+                        <p data-i18n="step1Desc">ऊपर दिया गया फॉर्म भरें या सीधे भाड़ासर रोड, धनकोली स्थित स्कूल कार्यालय में पधारें।</p>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">2</div>
+                    <div class="step-body">
+                        <h3 data-i18n="step2Head">दस्तावेज़ सत्यापन (Verification)</h3>
+                        <p data-i18n="step2Desc">चेकलिस्ट के अनुसार विद्यार्थी की मार्कशीट/TC, जन्म प्रमाण पत्र व अन्य कागज़ात जमा करवाएँ।</p>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">3</div>
+                    <div class="step-body">
+                        <h3 data-i18n="step3Head">कक्षा एवं विषय चयन</h3>
+                        <p data-i18n="step3Desc">माध्यम (हिन्दी/अंग्रेज़ी), संकाय (Science/Arts) और स्कूल बस रूट की जानकारी तय करें।</p>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">4</div>
+                    <div class="step-body">
+                        <h3 data-i18n="step4Head">प्रवेश कन्फर्मेशन व रसीद</h3>
+                        <p data-i18n="step4Desc">प्रवेश शुल्क जमा करके ऑफिशियल रसीद प्राप्त करें — स्कूल ऐप और ग्रुप में आपका नाम जुड़ जाएगा।</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. SCHOLARSHIPS & FEE CONCESSIONS -->
+        <div class="card">
+            <span class="highlight-badge" data-i18n="offerBadge">Scholarships • फीस में विशेष छूट</span>
+            <h2 data-i18n="offerTitle">🏆 छात्रवृत्ति एवं विशेष फीस रियायत</h2>
+            <div class="offer-grid">
+                <div class="offer-card">
+                    <div class="offer-pct">20%<br>OFF</div>
+                    <div class="offer-text">
+                        <strong data-i18n="off1Head">अर्ली एडमिशन ऑफर</strong>
+                        <span data-i18n="off1Desc">प्रथम 300 प्रवेश लेने वाले विद्यार्थियों को ट्यूशन फीस में विशेष छूट।</span>
+                    </div>
+                </div>
+                <div class="offer-card">
+                    <div class="offer-pct">30%<br>OFF</div>
+                    <div class="offer-text">
+                        <strong data-i18n="off2Head">मेरिट छात्रवृत्ति (Merit Scholarship)</strong>
+                        <span data-i18n="off2Desc">कक्षा 10वीं बोर्ड परीक्षा में 90% से अधिक अंक लाने वाले होनहार छात्रों के लिए।</span>
+                    </div>
+                </div>
+                <div class="offer-card">
+                    <div class="offer-pct">25%<br>FREE</div>
+                    <div class="offer-text">
+                        <strong data-i18n="off3Head">R.T.E. निःशुल्क प्रवेश</strong>
+                        <span data-i18n="off3Desc">राजस्थान सरकार के शिक्षा के अधिकार (RTE) के तहत पात्र बच्चों को पूर्णतः निःशुल्क शिक्षा।</span>
+                    </div>
+                </div>
+                <div class="offer-card">
+                    <div class="offer-pct">100%<br>FREE</div>
+                    <div class="offer-text">
+                        <strong data-i18n="off4Head">विशेष सामाजिक सहयोग</strong>
+                        <span data-i18n="off4Desc">असहाय व अनाथ बच्चों के लिए 100% निःशुल्क शिक्षा तथा दिव्यांग बच्चों को 30% छूट।</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7. RTE HELP DESK & ADMISSION HELPLINE -->
+        <div class="rte-desk">
+            <h3 data-i18n="rteTitle">📞 प्रवेश एवं R.T.E. सहायता केंद्र</h3>
+            <p data-i18n="rteDesc">प्रवेश प्रक्रिया, फीस संरचना, बस रूट या R.T.E. फ्री एडमिशन से जुड़ी किसी भी जानकारी के लिए हमारे प्रबंधन से सीधे बात करें:</p>
+            <div class="helpline-grid">
+                <a href="tel:9772564359" class="call-btn">
+                    <i class="fas fa-phone-volume"></i>
+                    <span data-i18n="callDirector">Director: 9772564359</span>
+                </a>
+                <a href="tel:9887071127" class="call-btn">
+                    <i class="fas fa-phone-volume"></i>
+                    <span data-i18n="callChairman">Chairman: 9887071127</span>
+                </a>
+                <a href="https://wa.me/919772564359?text=Namaste%2C%20mujhe%20Gurukul%20School%20Dhankoli%20me%20admission%20ki%20jankari%20chahiye." target="_blank" rel="noopener noreferrer" class="call-btn wa-call">
+                    <i class="fab fa-whatsapp"></i>
+                    <span data-i18n="chatWhatsapp">WhatsApp सहायता</span>
+                </a>
+            </div>
+            <div class="office-hours">
+                <i class="fas fa-clock"></i> <span data-i18n="officeTime">कार्यालय समय: सोमवार से शनिवार, सुबह 8:00 बजे से दोपहर 2:00 बजे तक • भाड़ासर रोड, धनकोली (341516)</span>
+            </div>
+        </div>
+
+        <!-- Bottom Prev / Next Page Navigation -->
+        <div class="page-nav-buttons">
+            <a href="gallery.html" class="nav-step-btn prev-btn">
+                <i class="fas fa-arrow-left"></i>
+                <span data-i18n="btnPrevPage">स्कूल गैलरी</span>
+            </a>
+            <a href="contact.html" class="nav-step-btn">
+                <span data-i18n="btnNextPage">संपर्क करें</span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
     </div>
 
     <footer>
-        © 2026 Gurukul School Dhankoli | Developed by Piyush Royal
+        <p data-i18n="footerCopy">© 2026 Gurukul School Dhankoli | All Rights Reserved</p>
+        <p class="footer-sub" data-i18n="footerDev">Developed by Piyush Royal</p>
     </footer>
 
     <script>
-        // Loader Script
-        window.addEventListener('load', function() {
-            setTimeout(function() {
-                document.getElementById('loader-overlay').style.opacity = '0';
-                setTimeout(function(){ 
-                    document.getElementById('loader-overlay').style.display = 'none';
-                }, 800);
-            }, 800);
+        /* =========================================================
+           1. 11 AUTO-CHANGING THEMES (HIGH-CONTRAST DARK FONTS)
+        ========================================================= */
+        const themes = {
+            'default':  { bg: '#f1f5f9', text: '#0f172a', textSoft: '#1e293b', card: '#ffffff', softBg: '#f8fafc', quoteBg: '#fef9c3', quoteBorder: '#eab308', badgeBg: '#dbeafe', badgeText: '#1e3a8a', nav: '#111827', header: 'linear-gradient(-45deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3)', btnGrad: 'linear-gradient(45deg, #1e3a8a, #9333ea)', btnText: '#ffffff', btnShadow: 'rgba(30, 58, 138, 0.35)', borderCol: '#cbd5e1', noticeAccent: '#e11d48', headingCol: '#0f172a', iconCol: '#16a34a' },
+            'dark':     { bg: '#0b0f19', text: '#f8fafc', textSoft: '#e2e8f0', card: '#161e2e', softBg: '#1e293b', quoteBg: '#1e293b', quoteBorder: '#38bdf8', badgeBg: '#1e3a8a', badgeText: '#e0f2fe', nav: '#020617', header: 'linear-gradient(-45deg, #0f172a, #1e293b, #0f172a)', btnGrad: 'linear-gradient(45deg, #2563eb, #10b981)', btnText: '#ffffff', btnShadow: 'rgba(37, 99, 235, 0.35)', borderCol: '#334155', noticeAccent: '#10b981', headingCol: '#38bdf8', iconCol: '#34d399' },
+            'neon':     { bg: '#090b10', text: '#e0ffff', textSoft: '#a5f3fc', card: '#131b26', softBg: '#1b2636', quoteBg: '#162032', quoteBorder: '#00f3ff', badgeBg: '#3b0764', badgeText: '#f0abfc', nav: '#000000', header: 'linear-gradient(-45deg, #ff007f, #7928ca, #00f3ff)', btnGrad: 'linear-gradient(45deg, #ff007f, #00f3ff)', btnText: '#ffffff', btnShadow: 'rgba(255, 0, 127, 0.45)', borderCol: '#ff007f', noticeAccent: '#ff007f', headingCol: '#00f3ff', iconCol: '#ff007f' },
+            'ocean':    { bg: '#e0f2f1', text: '#00251f', textSoft: '#003d33', card: '#ffffff', softBg: '#f0fdfa', quoteBg: '#ccfbf1', quoteBorder: '#0d9488', badgeBg: '#ccfbf1', badgeText: '#004d40', nav: '#004d40', header: 'linear-gradient(45deg, #004d40, #00897b, #4db6ac)', btnGrad: 'linear-gradient(45deg, #00695c, #0d9488)', btnText: '#ffffff', btnShadow: 'rgba(0,105,92,0.38)', borderCol: '#99f6e4', noticeAccent: '#00796b', headingCol: '#003d33', iconCol: '#00796b' },
+            'forest':   { bg: '#ecfdf5', text: '#14330a', textSoft: '#1e4610', card: '#ffffff', softBg: '#f0fdf4', quoteBg: '#dcfce7', quoteBorder: '#16a34a', badgeBg: '#dcfce7', badgeText: '#14532d', nav: '#14532d', header: 'linear-gradient(45deg, #1b5e20, #4caf50, #81c784)', btnGrad: 'linear-gradient(45deg, #166534, #22c55e)', btnText: '#ffffff', btnShadow: 'rgba(22,101,52,0.38)', borderCol: '#bbf7d0', noticeAccent: '#15803d', headingCol: '#14532d', iconCol: '#16a34a' },
+            'sunset':   { bg: '#fff7ed', text: '#431407', textSoft: '#7c2d12', card: '#ffffff', softBg: '#ffedd5', quoteBg: '#fed7aa', quoteBorder: '#ea580c', badgeBg: '#ffedd5', badgeText: '#9a3412', nav: '#9a3412', header: 'linear-gradient(45deg, #bf360c, #ff5722, #ffb74d)', btnGrad: 'linear-gradient(45deg, #c2410c, #f97316)', btnText: '#ffffff', btnShadow: 'rgba(194,65,12,0.38)', borderCol: '#fdba74', noticeAccent: '#ea580c', headingCol: '#7c2d12', iconCol: '#ea580c' },
+            'royal':    { bg: '#f5f3ff', text: '#2e1065', textSoft: '#3b0764', card: '#ffffff', softBg: '#f3e8ff', quoteBg: '#ede9fe', quoteBorder: '#7c3aed', badgeBg: '#ede9fe', badgeText: '#4c1d95', nav: '#2e1065', header: 'linear-gradient(45deg, #4a148c, #7b1fa2, #ce93d8)', btnGrad: 'linear-gradient(45deg, #5b21b6, #9333ea)', btnText: '#ffffff', btnShadow: 'rgba(91,33,182,0.38)', borderCol: '#d8b4fe', noticeAccent: '#7c3aed', headingCol: '#3b0764', iconCol: '#7c3aed' },
+            'hacker':   { bg: '#000000', text: '#4ade80', textSoft: '#86efac', card: '#0a0f0a', softBg: '#0f1c0f', quoteBg: '#071a07', quoteBorder: '#22c55e', badgeBg: '#052e16', badgeText: '#4ade80', nav: '#021a02', header: 'linear-gradient(45deg, #001100, #003300, #001100)', btnGrad: 'linear-gradient(45deg, #15803d, #22c55e)', btnText: '#000000', btnShadow: 'rgba(34,197,94,0.4)', borderCol: '#16a34a', noticeAccent: '#22c55e', headingCol: '#4ade80', iconCol: '#22c55e' },
+            'rose':     { bg: '#fff1f2', text: '#4c0519', textSoft: '#881337', card: '#ffffff', softBg: '#ffe4e6', quoteBg: '#ffe4e6', quoteBorder: '#e11d48', badgeBg: '#ffe4e6', badgeText: '#881337', nav: '#881337', header: 'linear-gradient(45deg, #880e4f, #d81b60, #f48fb1)', btnGrad: 'linear-gradient(45deg, #9f1239, #e11d48)', btnText: '#ffffff', btnShadow: 'rgba(159,18,57,0.38)', borderCol: '#fda4af', noticeAccent: '#e11d48', headingCol: '#881337', iconCol: '#e11d48' },
+            'midnight': { bg: '#111827', text: '#f8fafc', textSoft: '#e2e8f0', card: '#1e293b', softBg: '#0f172a', quoteBg: '#0f172a', quoteBorder: '#f43f5e', badgeBg: '#4c0519', badgeText: '#fda4af', nav: '#0f172a', header: 'linear-gradient(45deg, #0f3460, #16213e, #1a1a2e)', btnGrad: 'linear-gradient(45deg, #0f3460, #e94560)', btnText: '#ffffff', btnShadow: 'rgba(233,69,96,0.4)', borderCol: '#334155', noticeAccent: '#f43f5e', headingCol: '#fb7185', iconCol: '#f43f5e' },
+            'coffee':   { bg: '#f5efe6', text: '#26140c', textSoft: '#3e2723', card: '#ffffff', softBg: '#f3ece4', quoteBg: '#e7d8c9', quoteBorder: '#795548', badgeBg: '#e7d8c9', badgeText: '#3e2723', nav: '#3e2723', header: 'linear-gradient(45deg, #3e2723, #5d4037, #bcaaa4)', btnGrad: 'linear-gradient(45deg, #4e342e, #8d6e63)', btnText: '#ffffff', btnShadow: 'rgba(78,52,46,0.38)', borderCol: '#d7ccc8', noticeAccent: '#6d4c41', headingCol: '#3e2723', iconCol: '#6d4c41' }
+        };
+
+        const themeOrder = [
+            { key: 'default',  name: '🟢 Default' },
+            { key: 'dark',     name: '🌙 Dark' },
+            { key: 'neon',     name: '💫 Neon' },
+            { key: 'ocean',    name: '🌊 Ocean' },
+            { key: 'forest',   name: '🌲 Forest' },
+            { key: 'sunset',   name: '🌅 Sunset' },
+            { key: 'royal',    name: '👑 Royal' },
+            { key: 'hacker',   name: '💻 Matrix' },
+            { key: 'rose',     name: '🌹 Rose' },
+            { key: 'midnight', name: '🌃 Midnight' },
+            { key: 'coffee',   name: '☕ Coffee' }
+        ];
+
+        let currentThemeIndex = 0;
+        let autoThemeTimer = null;
+
+        function toggleThemeDropdown() {
+            document.getElementById("themeDropdown").classList.toggle("show");
+        }
+
+        function scrollNavRight() {
+            const nav = document.getElementById("mainNavbar");
+            if (nav) nav.scrollBy({ left: 160, behavior: "smooth" });
+        }
+
+        document.addEventListener("click", function(event) {
+            if (!event.target.matches('.theme-dropbtn') && !event.target.closest('.theme-dropbtn')) {
+                const dropdowns = document.getElementsByClassName("theme-dropdown-content");
+                for (let i = 0; i < dropdowns.length; i++) {
+                    dropdowns[i].classList.remove('show');
+                }
+            }
         });
 
-        // WhatsApp Logic
-        function sendToWhatsapp() {
-            var name = document.getElementById("sName").value;
-            var father = document.getElementById("fName").value;
-            var stuClass = document.getElementById("sClass").value;
-            var mobile = document.getElementById("sMobile").value;
-            var address = document.getElementById("sAddress").value;
-
-            // SCHOOL KA NUMBER (Change this if needed)
-            var phoneNumber = "919772564359"; 
-
-            var message = "*🔔 New Admission Inquiry 🔔*%0a%0a" + 
-                          "*👤 Name:* " + name + "%0a" + 
-                          "*👨‍👦 Father:* " + father + "%0a" + 
-                          "*📚 Class:* " + stuClass + "%0a" + 
-                          "*📞 Mobile:* " + mobile + "%0a" + 
-                          "*📍 Address:* " + address;
-
-            var url = "https://wa.me/" + phoneNumber + "?text=" + message;
-            window.open(url, '_blank').focus();
+        function applyThemeByIndex(index) {
+            currentThemeIndex = index % themeOrder.length;
+            const item = themeOrder[currentThemeIndex];
+            const labelEl = document.getElementById('selectedThemeText');
+            if (labelEl) labelEl.innerText = item.name;
+            changeTheme(item.key);
+            localStorage.setItem("gkWebThemeName", item.name);
+            localStorage.setItem("gkWebThemeIndex", currentThemeIndex);
         }
-    </script>
 
+        function startAutoThemeCycle() {
+            if (autoThemeTimer) clearInterval(autoThemeTimer);
+            autoThemeTimer = setInterval(() => {
+                applyThemeByIndex(currentThemeIndex + 1);
+            }, 4000);
+        }
+
+        function applyAndSaveTheme(themeKey, themeName, event) {
+            if (event) event.preventDefault();
+            const foundIndex = themeOrder.findIndex(t => t.key === themeKey);
+            if (foundIndex !== -1) {
+                applyThemeByIndex(foundIndex);
+            } else {
+                document.getElementById('selectedThemeText').innerText = themeName;
+                changeTheme(themeKey);
+                localStorage.setItem("gkWebThemeName", themeName);
+            }
+            document.getElementById("themeDropdown").classList.remove("show");
+            startAutoThemeCycle();
+        }
+
+        function changeTheme(selected) {
+            const t = themes[selected] || themes['default'];
+            const root = document.documentElement.style;
+            root.setProperty('--bg-color', t.bg);
+            root.setProperty('--text-color', t.text);
+            root.setProperty('--text-soft', t.textSoft);
+            root.setProperty('--card-bg', t.card);
+            root.setProperty('--soft-bg', t.softBg);
+            root.setProperty('--quote-bg', t.quoteBg);
+            root.setProperty('--quote-border', t.quoteBorder);
+            root.setProperty('--badge-bg', t.badgeBg);
+            root.setProperty('--badge-text', t.badgeText);
+            root.setProperty('--nav-bg', t.nav);
+            root.setProperty('--header-bg', t.header);
+            root.setProperty('--btn-grad', t.btnGrad);
+            root.setProperty('--btn-text', t.btnText);
+            root.setProperty('--btn-shadow', t.btnShadow);
+            root.setProperty('--border-color', t.borderCol);
+            root.setProperty('--notice-accent', t.noticeAccent);
+            root.setProperty('--heading-color', t.headingCol);
+            root.setProperty('--icon-color', t.iconCol);
+            localStorage.setItem("gkWebTheme", selected);
+        }
+
+        function initAutoThemes() {
+            const savedIndex = parseInt(localStorage.getItem("gkWebThemeIndex"), 10);
+            if (isNaN(savedIndex)) {
+                currentThemeIndex = 0;
+            } else {
+                currentThemeIndex = (savedIndex + 1) % themeOrder.length;
+            }
+            applyThemeByIndex(currentThemeIndex);
+            startAutoThemeCycle();
+        }
+
+        /* =========================================================
+           2. COMPLETE HINDI / ENGLISH SWITCHER
+        ========================================================= */
+        const translations = {
+            hi: {
+                pageTitle: "प्रवेश 2026-27 - गुरुकुल स्कूल धनकोली",
+                loaderTitle: "गुरुकुल स्कूल धनकोली",
+                loaderSub: "प्रवेश पोर्टल • लोड हो रहा है",
+                schoolTitle: "गुरुकुल स्कूल धनकोली",
+                schoolSubtitle: "गुरुकुल सीनियर सेकेंडरी स्कूल, धनकोली (मौलासर)",
+                roleDirector: "निदेशक (Director)",
+                roleChairman: "अध्यक्ष (Chairman)",
+                roleTreasurer: "कोषाध्यक्ष (Treasurer)",
+                navHome: "होम",
+                navAbout: "हमारे बारे में",
+                navGallery: "गैलरी",
+                navAdmission: "प्रवेश",
+                navContact: "संपर्क",
+                navApp: "ऐप डाउनलोड",
+                swipeBannerText: "स्क्रीन पर बाएँ / दाएँ स्वाइप करें: गैलरी या संपर्क पेज खोलें",
+                swipePrevPage: "गैलरी (Gallery)",
+                swipeNextPage: "संपर्क (Contact)",
+                openBadge: "प्रवेश प्रारंभ • सत्र 2026-27",
+                heroTitle: "🎓 गुरुकुल सीनियर सेकेंडरी स्कूल — प्रवेश 2026-27",
+                heroDesc: "नर्सरी से कक्षा 12वीं (विज्ञान एवं कला संकाय) तक RBSE पैटर्न पर आधुनिक शिक्षा, संस्कार, स्मार्ट क्लासरूम और सुरक्षित बस सुविधा के लिए आज ही प्रवेश लें।",
+                qh1: "RBSE मान्यता प्राप्त",
+                qh2: "हिन्दी व अंग्रेज़ी माध्यम",
+                qh3: "Science (PCM/PCB) & Arts",
+                qh4: "GPS युक्त सुरक्षित बस",
+                btnFullForm: "ऑनलाइन एडमिशन पोर्टल खोलें",
+                btnQuickInquiry: "तुरंत व्हाट्सएप पूछताछ करें",
+                formBadge: "Quick Inquiry • तुरंत प्रवेश जानकारी",
+                formTitle: "📝 एडमिशन पूछताछ फॉर्म (Admission Inquiry)",
+                formSub: "नीचे जानकारी भरें — यह सीधे स्कूल के ऑफिशियल व्हाट्सएप नंबर पर भेजी जाएगी और स्कूल टीम आपसे संपर्क करेगी।",
+                lblStudentName: "विद्यार्थी का पूरा नाम *",
+                lblFatherName: "पिता का नाम *",
+                lblMotherName: "माता का नाम *",
+                lblDob: "जन्म तिथि (Date of Birth) *",
+                lblClass: "प्रवेश के लिए कक्षा चुनें *",
+                lblMedium: "माध्यम (Medium) *",
+                lblBus: "क्या स्कूल बस सुविधा चाहिए?",
+                lblMobile: "मोबाइल / व्हाट्सएप नंबर *",
+                lblAddress: "पूरा पता / गांव का नाम *",
+                btnSendInquiry: "व्हाट्सएप पर एडमिशन फॉर्म भेजें",
+                docBadge: "Checklist • ज़रूरी कागज़ात",
+                docTitle: "📂 एडमिशन के लिए आवश्यक दस्तावेज़ (Documents)",
+                docSub: "प्रवेश के समय ये सभी दस्तावेज़ साथ लेकर आएँ। जो कागज़ आपके पास तैयार हैं उन पर टिक (✔) लगाकर चेक कर लें:",
+                docCheckHint: "तैयार दस्तावेज़ चेकलिस्ट:",
+                doc1Title: "1. मूल टी.सी. (Original T.C.) एवं पिछली कक्षा की मार्कशीट",
+                doc1Desc: "कक्षा 2 से 12वीं में प्रवेश हेतु अनिवार्य (11वीं/12वीं के लिए 10वीं बोर्ड मार्कशीट ज़रूरी)।",
+                doc2Title: "2. जन्म प्रमाण पत्र (Birth Certificate)",
+                doc2Desc: "नर्सरी, LKG, UKG व कक्षा 1 में नए प्रवेश के लिए नगर पालिका/ग्राम पंचायत द्वारा जारी प्रमाण पत्र।",
+                doc3Title: "3. आधार कार्ड की फोटोकॉपी (विद्यार्थी एवं माता-पिता)",
+                doc3Desc: "पहचान और पोर्टल/UDISE पंजीकरण के लिए छात्र, पिता व माता का आधार कार्ड।",
+                doc4Title: "4. जन-आधार कार्ड (Jan-Aadhaar Card)",
+                doc4Desc: "राजस्थान सरकार की छात्रवृत्ति (Scholarship) व सरकारी योजनाओं के लाभ हेतु आवश्यक।",
+                doc5Title: "5. पासपोर्ट साइज रंगीन फोटो",
+                doc5Desc: "विद्यार्थी के 4 नवीनतम पासपोर्ट फोटो तथा माता-पिता के 2-2 फोटो।",
+                doc6Title: "6. जाति एवं मूल निवास प्रमाण पत्र (Caste & Domicile)",
+                doc6Desc: "SC / ST / OBC / MBC / EWS वर्ग के विद्यार्थियों के लिए (यदि लागू हो)।",
+                doc7Title: "7. आय प्रमाण पत्र (Income Certificate)",
+                doc7Desc: "R.T.E. निःशुल्क प्रवेश या छात्रवृत्ति आवेदन हेतु आवश्यक।",
+                doc8Title: "8. बैंक पासबुक की फोटोकॉपी (छात्र / अभिभावक)",
+                doc8Desc: "सरकारी छात्रवृत्ति और DBT लाभ सीधे खाते में प्राप्त करने के लिए।",
+                doc9Title: "9. माइग्रेशन प्रमाण पत्र (Migration Certificate - यदि अन्य बोर्ड से हों)",
+                doc9Desc: "यदि विद्यार्थी CBSE या राजस्थान के बाहर किसी अन्य बोर्ड से 11वीं/12वीं में प्रवेश ले रहा है।",
+                streamBadge: "Classes & Streams • उपलब्ध कक्षाएँ",
+                streamTitle: "📚 उपलब्ध कक्षाएँ, संकाय और आयु नियम",
+                stTag1: "Pre-Primary",
+                stHead1: "नर्सरी, LKG एवं UKG",
+                stDesc1: "खेल-खेल में शिक्षा, स्मार्ट ऑडियो-विजुअल क्लास और मजबूत नींव। (न्यूनतम आयु: 3+ वर्ष, RBSE/NEP नियम अनुसार)।",
+                stTag2: "Primary & Middle",
+                stHead2: "कक्षा 1 से 8वीं तक",
+                stDesc2: "हिन्दी व अंग्रेज़ी माध्यम, कंप्यूटर शिक्षा, नियमित साप्ताहिक टेस्ट और सर्वांगीण विकास। (कक्षा 1 हेतु आयु: 6+ वर्ष)।",
+                stTag3: "Secondary Board",
+                stHead3: "कक्षा 9वीं व 10वीं (बोर्ड स्पेशल)",
+                stDesc3: "RBSE 10वीं बोर्ड की विशेष तैयारी, डाउट क्लासेस, मॉडल पेपर अभ्यास और अनुभवी विषय विशेषज्ञ शिक्षक।",
+                stTag4: "Senior Secondary",
+                stHead4: "कक्षा 11वीं व 12वीं (Science & Arts)",
+                stDesc4: "विज्ञान संकाय (गणित PCM एवं जीव विज्ञान PCB — आधुनिक प्रैक्टिकल लैब सहित) तथा कला संकाय (Arts) के सभी प्रमुख विषय।",
+                stepBadge: "Easy Process • प्रवेश प्रक्रिया",
+                stepTitle: "⚡ प्रवेश कैसे लें? (4 आसान चरण)",
+                step1Head: "ऑनलाइन पूछताछ या स्कूल विज़िट",
+                step1Desc: "ऊपर दिया गया फॉर्म भरें या सीधे भाड़ासर रोड, धनकोली स्थित स्कूल कार्यालय में पधारें।",
+                step2Head: "दस्तावेज़ सत्यापन (Verification)",
+                step2Desc: "चेकलिस्ट के अनुसार विद्यार्थी की मार्कशीट/TC, जन्म प्रमाण पत्र व अन्य कागज़ात जमा करवाएँ।",
+                step3Head: "कक्षा एवं विषय चयन",
+                step3Desc: "माध्यम (हिन्दी/अंग्रेज़ी), संकाय (Science/Arts) और स्कूल बस रूट की जानकारी तय करें।",
+                step4Head: "प्रवेश कन्फर्मेशन व रसीद",
+                step4Desc: "प्रवेश शुल्क जमा करके ऑफिशियल रसीद प्राप्त करें — स्कूल ऐप और ग्रुप में आपका नाम जुड़ जाएगा।",
+                offerBadge: "Scholarships • फीस में विशेष छूट",
+                offerTitle: "🏆 छात्रवृत्ति एवं विशेष फीस रियायत",
+                off1Head: "अर्ली एडमिशन ऑफर",
+                off1Desc: "प्रथम 300 प्रवेश लेने वाले विद्यार्थियों को ट्यूशन फीस में विशेष छूट।",
+                off2Head: "मेरिट छात्रवृत्ति (Merit Scholarship)",
+                off2Desc: "कक्षा 10वीं बोर्ड परीक्षा में 90% से अधिक अंक लाने वाले होनहार छात्रों के लिए।",
+                off3Head: "R.T.E. निःशुल्क प्रवेश",
+                off3Desc: "राजस्थान सरकार के शिक्षा के अधिकार (RTE) के तहत पात्र बच्चों को पूर्णतः निःशुल्क शिक्षा।",
+                off4Head: "विशेष सामाजिक सहयोग",
+                off4Desc: "असहाय व अनाथ बच्चों के लिए 100% निःशुल्क शिक्षा तथा दिव्यांग बच्चों को 30% छूट।",
+                rteTitle: "📞 प्रवेश एवं R.T.E. सहायता केंद्र",
+                rteDesc: "प्रवेश प्रक्रिया, फीस संरचना, बस रूट या R.T.E. फ्री एडमिशन से जुड़ी किसी भी जानकारी के लिए हमारे प्रबंधन से सीधे बात करें:",
+                callDirector: "निदेशक: 9772564359",
+                callChairman: "अध्यक्ष: 9887071127",
+                chatWhatsapp: "WhatsApp सहायता",
+                officeTime: "कार्यालय समय: सोमवार से शनिवार, सुबह 8:00 बजे से दोपहर 2:00 बजे तक • भाड़ासर रोड, धनकोली (341516)",
+                btnPrevPage: "स्कूल गैलरी",
+                btnNextPage: "संपर्क करें",
+                footerCopy: "© 2026 गुरुकुल स्कूल धनकोली | सर्वाधिकार सुरक्षित",
+                footerDev: "डेवलपर: पीयूष रॉयल (Piyush Royal)",
+                switchBtnLabel: "English",
+                pillTag: "हिन्दी"
+            },
+            en: {
+                pageTitle: "Admission Open 2026-27 - Gurukul School Dhankoli",
+                loaderTitle: "GURUKUL SCHOOL DHANKOLI",
+                loaderSub: "ADMISSION PORTAL • LOADING",
+                schoolTitle: "Gurukul School Dhankoli",
+                schoolSubtitle: "Gurukul Senior Secondary School, Dhankoli (Maulasar)",
+                roleDirector: "Director",
+                roleChairman: "Chairman",
+                roleTreasurer: "Treasurer",
+                navHome: "HOME",
+                navAbout: "ABOUT US",
+                navGallery: "GALLERY",
+                navAdmission: "ADMISSION",
+                navContact: "CONTACT",
+                navApp: "DOWNLOAD APP",
+                swipeBannerText: "Swipe Left / Right on screen to open Gallery or Contact Page",
+                swipePrevPage: "Gallery",
+                swipeNextPage: "Contact",
+                openBadge: "Admissions Open • Session 2026-27",
+                heroTitle: "🎓 Gurukul Senior Secondary School — Admissions 2026-27",
+                heroDesc: "Enroll now from Nursery to Class 12th (Science & Arts) for RBSE excellence, modern smart classrooms, traditional values, and safe GPS-tracked bus transport.",
+                qh1: "RBSE Affiliated",
+                qh2: "Hindi & English Medium",
+                qh3: "Science (PCM/PCB) & Arts",
+                qh4: "Safe GPS School Bus",
+                btnFullForm: "Open Online Admission Portal",
+                btnQuickInquiry: "Quick WhatsApp Inquiry",
+                formBadge: "Quick Inquiry • Instant Callback",
+                formTitle: "📝 Admission Inquiry Form",
+                formSub: "Fill in the student details below — your inquiry goes directly to the official school WhatsApp for quick assistance.",
+                lblStudentName: "Student Full Name *",
+                lblFatherName: "Father's Name *",
+                lblMotherName: "Mother's Name *",
+                lblDob: "Date of Birth *",
+                lblClass: "Select Class Applying For *",
+                lblMedium: "Preferred Medium *",
+                lblBus: "School Bus Transport Needed?",
+                lblMobile: "Mobile / WhatsApp Number *",
+                lblAddress: "Village / Full Address *",
+                btnSendInquiry: "Send Admission Inquiry on WhatsApp",
+                docBadge: "Checklist • Required Papers",
+                docTitle: "📂 Required Documents for Admission",
+                docSub: "Please bring these documents at the time of admission. Tap items below to check off what you already have ready:",
+                docCheckHint: "Documents Ready Checklist:",
+                doc1Title: "1. Original Transfer Certificate (T.C.) & Previous Marksheet",
+                doc1Desc: "Mandatory for admission in Classes 2nd to 12th (10th Board Marksheet required for 11th & 12th).",
+                doc2Title: "2. Birth Certificate",
+                doc2Desc: "Issued by Municipality / Gram Panchayat — mandatory for fresh admission in Nursery, LKG, UKG & Class 1.",
+                doc3Title: "3. Aadhaar Card Copy (Student & Parents)",
+                doc3Desc: "Photocopy of Student, Father & Mother's Aadhaar card for identity & UDISE registration.",
+                doc4Title: "4. Jan-Aadhaar Card Copy",
+                doc4Desc: "Required for Rajasthan Government scholarships & state student welfare schemes.",
+                doc5Title: "5. Passport-Size Color Photographs",
+                doc5Desc: "4 recent passport-size photos of the student and 2 photos each of both parents.",
+                doc6Title: "6. Caste & Domicile Certificate",
+                doc6Desc: "For SC / ST / OBC / MBC / EWS category students (wherever applicable).",
+                doc7Title: "7. Income Certificate",
+                doc7Desc: "Required for R.T.E. free admission quota or government scholarship applications.",
+                doc8Title: "8. Bank Passbook Copy (Student / Parent)",
+                doc8Desc: "Needed for Direct Benefit Transfer (DBT) of government scholarships.",
+                doc9Title: "9. Migration Certificate (For Other Boards)",
+                doc9Desc: "Required if transferring from CBSE or any other state board into Class 11th or 12th.",
+                streamBadge: "Classes & Streams • Eligibility",
+                streamTitle: "📚 Available Classes, Streams & Age Criteria",
+                stTag1: "Pre-Primary",
+                stHead1: "Nursery, LKG & UKG",
+                stDesc1: "Activity-based foundational learning with audio-visual smart classrooms. (Minimum age: 3+ years as per RBSE/NEP norms).",
+                stTag2: "Primary & Middle",
+                stHead2: "Classes 1st to 8th",
+                stDesc2: "Hindi & English medium, computer education, weekly tests, and holistic growth. (Class 1 age: 6+ years).",
+                stTag3: "Secondary Board",
+                stHead3: "Classes 9th & 10th (Board Special)",
+                stDesc3: "Focused RBSE 10th Board preparation with doubt sessions, model test papers & experienced faculty.",
+                stTag4: "Senior Secondary",
+                stHead4: "Classes 11th & 12th (Science & Arts)",
+                stDesc4: "Science Stream (Mathematics PCM & Biology PCB with modern labs) and Arts Stream with top subject choices.",
+                stepBadge: "Easy Process • 4 Simple Steps",
+                stepTitle: "⚡ How to Take Admission?",
+                step1Head: "Online Inquiry or Campus Visit",
+                step1Desc: "Submit the inquiry form above or visit the school office at Bhadasar Road, Dhankoli.",
+                step2Head: "Document Verification",
+                step2Desc: "Submit original TC, previous marksheet, birth certificate & required ID copies as per checklist.",
+                step3Head: "Class, Medium & Bus Selection",
+                step3Desc: "Confirm medium (Hindi/English), stream (Science/Arts) & school bus route details.",
+                step4Head: "Fee Receipt & Enrollment",
+                step4Desc: "Complete admission formalities, receive official receipt & get added to the School App.",
+                offerBadge: "Scholarships • Fee Concessions",
+                offerTitle: "🏆 Scholarships & Special Fee Concessions",
+                off1Head: "Early Admission Offer",
+                off1Desc: "Special tuition fee discount for the first 300 early enrollments.",
+                off2Head: "Merit Scholarship",
+                off2Desc: "30% concession for meritorious students scoring above 90% in Class 10th Board exams.",
+                off3Head: "R.T.E. Free Admission",
+                off3Desc: "25% seats completely free for eligible children under Rajasthan Right to Education (RTE).",
+                off4Head: "Social Support Initiative",
+                off4Desc: "100% free education for orphans/destitute children and 30% concession for differently-abled students.",
+                rteTitle: "📞 Admission & R.T.E. Help Desk",
+                rteDesc: "Contact our school management directly for fee details, bus routes, or R.T.E. free admission guidance:",
+                callDirector: "Director: 9772564359",
+                callChairman: "Chairman: 9887071127",
+                chatWhatsapp: "WhatsApp Support",
+                officeTime: "Office Hours: Monday to Saturday, 8:00 AM – 2:00 PM • Bhadasar Road, Dhankoli (341516)",
+                btnPrevPage: "School Gallery",
+                btnNextPage: "Contact Us",
+                footerCopy: "© 2026 Gurukul School Dhankoli | All Rights Reserved",
+                footerDev: "Developed by Piyush Royal",
+                switchBtnLabel: "हिन्दी",
+                pillTag: "EN"
+            }
+        };
+
+        let currentLang = localStorage.getItem("gkWebLang") || "hi";
+
+        function applyLanguage(lang) {
+            currentLang = (lang === "en") ? "en" : "hi";
+            const dict = translations[currentLang];
+            document.documentElement.lang = currentLang;
+            document.title = dict.pageTitle;
+
+            document.querySelectorAll("[data-i18n]").forEach(el => {
+                const key = el.getAttribute("data-i18n");
+                if (dict[key]) el.textContent = dict[key];
+            });
+
+            document.querySelectorAll("[data-placeholder-hi]").forEach(input => {
+                input.placeholder = (currentLang === "hi")
+                    ? input.getAttribute("data-placeholder-hi")
+                    : input.getAttribute("data-placeholder-en");
+            });
+
+            const btnLabel = document.getElementById("langSwitchLabel");
+            const pillTag = document.getElementById("langPillTag");
+            if (btnLabel) btnLabel.textContent = dict.switchBtnLabel;
+            if (pillTag) pillTag.textContent = dict.pillTag;
+
+            localStorage.setItem("gkWebLang", currentLang);
+        }
+
+        function toggleLanguage() {
+            applyLanguage(currentLang === "hi" ? "en" : "hi");
+        }
+
+        /* =========================================================
+           3. INTERACTIVE DOCUMENT CHECKLIST COUNTER
+        ========================================================= */
+        function toggleDocCheck(itemEl) {
+            const cb = itemEl.querySelector('input[type="checkbox"]');
+            if (cb) {
+                cb.checked = !cb.checked;
+                updateDocCount();
+            }
+        }
+
+        function updateDocCount() {
+            const items = document.querySelectorAll("#docChecklist .doc-check-item");
+            let done = 0;
+            items.forEach(item => {
+                const cb = item.querySelector('input[type="checkbox"]');
+                if (cb && cb.checked) {
+                    done++;
+                    item.classList.add("checked");
+                } else {
+                    item.classList.remove("checked");
+                }
+            });
+            const counter = document.getElementById("docCounter");
+            if (counter) counter.textContent = `${done} / ${items.length}`;
+        }
+
+        /* =========================================================
+           4. PROFESSIONAL WHATSAPP ADMISSION INQUIRY SUBMIT
+        ========================================================= */
+        function sendToWhatsapp() {
+            const name = document.getElementById("sName").value.trim();
+            const father = document.getElementById("fName").value.trim();
+            const mother = document.getElementById("mName").value.trim();
+            const dob = document.getElementById("sDob").value;
+            const stuClass = document.getElementById("sClass").value;
+            const medium = document.getElementById("sMedium").value;
+            const bus = document.getElementById("sBus").value;
+            const mobile = document.getElementById("sMobile").value.trim();
+            const address = document.getElementById("sAddress").value.trim();
+
+            const phoneNumber = "919772564359";
+
+            const lines = [
+                "🔔 *NEW ADMISSION INQUIRY (2026-27)* 🔔",
+                "🏫 *Gurukul Sr. Sec. School, Dhankoli*",
+                "",
+                `👤 *Student Name:* ${name}`,
+                `👨 *Father's Name:* ${father}`,
+                `👩 *Mother's Name:* ${mother}`,
+                `🎂 *Date of Birth:* ${dob}`,
+                `📚 *Class:* ${stuClass}`,
+                `🗣️ *Medium:* ${medium}`,
+                `🚌 *Bus Facility:* ${bus}`,
+                `📞 *Mobile:* ${mobile}`,
+                `📍 *Address:* ${address}`
+            ];
+
+            const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
+            window.open(url, "_blank", "noopener,noreferrer");
+        }
+
+        /* =========================================================
+           5. FULL-SCREEN LEFT / RIGHT TOUCH SWIPE
+              Swipe Left  -> Next Page (contact.html)
+              Swipe Right -> Previous Page (gallery.html)
+        ========================================================= */
+        let touchStartX = 0;
+        let touchStartY = 0;
+        let touchValidForPageSwipe = false;
+
+        const leftPill = document.getElementById("swipeLeftPill");
+        const rightPill = document.getElementById("swipeRightPill");
+
+        document.addEventListener("touchstart", (e) => {
+            if (e.touches.length !== 1) return;
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+            const insideScrollable = e.target.closest(".navbar, .officials-strip, .theme-dropdown-content, form, input, select, textarea, button");
+            touchValidForPageSwipe = !insideScrollable;
+        }, { passive: true });
+
+        document.addEventListener("touchmove", (e) => {
+            if (!touchValidForPageSwipe || e.touches.length !== 1) return;
+            const dx = e.touches[0].clientX - touchStartX;
+            const dy = e.touches[0].clientY - touchStartY;
+
+            if (Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+                if (dx > 0) {
+                    leftPill.classList.add("visible");
+                    rightPill.classList.remove("visible");
+                } else {
+                    rightPill.classList.add("visible");
+                    leftPill.classList.remove("visible");
+                }
+            } else {
+                leftPill.classList.remove("visible");
+                rightPill.classList.remove("visible");
+            }
+        }, { passive: true });
+
+        document.addEventListener("touchend", (e) => {
+            leftPill.classList.remove("visible");
+            rightPill.classList.remove("visible");
+            if (!touchValidForPageSwipe || !e.changedTouches || e.changedTouches.length === 0) return;
+
+            const dx = e.changedTouches[0].clientX - touchStartX;
+            const dy = e.changedTouches[0].clientY - touchStartY;
+
+            if (Math.abs(dx) >= 85 && Math.abs(dx) > Math.abs(dy) * 1.45) {
+                if (dx < 0) {
+                    window.location.href = "contact.html";
+                } else {
+                    window.location.href = "gallery.html";
+                }
+            }
+            touchValidForPageSwipe = false;
+        }, { passive: true });
+
+        /* =========================================================
+           6. OFFICIAL LOADER DISMISSAL WITH FAILSAFE
+        ========================================================= */
+        let loaderHidden = false;
+        function hideLoader() {
+            if (loaderHidden) return;
+            loaderHidden = true;
+            const loader = document.getElementById('loader-overlay');
+            if (loader) {
+                loader.classList.add('hide-loader');
+                setTimeout(() => { loader.style.display = 'none'; }, 750);
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            applyLanguage(currentLang);
+            initAutoThemes();
+            updateDocCount();
+            setTimeout(hideLoader, 2800);
+        });
+
+        window.addEventListener("load", () => {
+            setTimeout(hideLoader, 1600);
+        });
+    </script>
 </body>
 </html>
