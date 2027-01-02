@@ -206,6 +206,180 @@
             .btn-student-portal, .btn-app-designer { padding: 20px; font-size: 18px; }
             .hero-img { height: 350px; }
         }
+    
+        /* --- AUTO LIVE SESSION, CLOCK & OFFICE STATUS BAR --- */
+        .live-status-bar {
+            background: var(--card-bg);
+            border-bottom: 1.5px solid var(--border-color);
+            padding: 7px 14px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 6px 14px;
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--text-color);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            transition: background 0.6s ease, color 0.6s ease, border-color 0.6s ease;
+        }
+        .live-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+        .session-pill {
+            background: var(--btn-grad);
+            color: var(--btn-text);
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 0.3px;
+        }
+        .status-pill {
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 0.25px;
+        }
+        .status-pill.open { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+        .status-pill.closed { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    
+        /* --- HIDDEN AUTO-ACTIVATING PORTAL SLOTS (REPO FILE DETECTION) --- */
+        #auto-portal-slots-card {
+            display: none;
+            border: 2px solid var(--notice-accent);
+            position: relative;
+            overflow: hidden;
+        }
+        #auto-portal-slots-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--btn-grad);
+        }
+        .slots-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        .slots-heading {
+            margin: 0;
+            font-size: 19px;
+            font-weight: 800;
+            color: var(--heading-color);
+            border-left: 4px solid var(--notice-accent);
+            padding-left: 10px;
+            transition: color 0.6s ease;
+        }
+        .slots-live-tag {
+            background: #dc2626;
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 999px;
+            letter-spacing: 0.5px;
+            animation: blink 1.2s infinite;
+        }
+        .auto-slots-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+        .slot-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 15px;
+            border-radius: 12px;
+            background: var(--bg-color);
+            border: 1.5px solid var(--border-color);
+            color: var(--text-color);
+            transition: transform 0.25s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .slot-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--notice-accent);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+        }
+        .slot-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+        .slot-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 11px;
+            background: var(--btn-grad);
+            color: var(--btn-text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            flex-shrink: 0;
+            box-shadow: 0 3px 10px var(--btn-shadow);
+        }
+        .slot-info {
+            min-width: 0;
+        }
+        .slot-badge {
+            display: inline-block;
+            background: var(--notice-accent);
+            color: #ffffff;
+            font-size: 9.5px;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 999px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 3px;
+        }
+        .slot-title {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--text-color);
+            line-height: 1.3;
+        }
+        .slot-desc {
+            font-size: 12.5px;
+            opacity: 0.85;
+            margin-top: 2px;
+            line-height: 1.35;
+        }
+        .slot-cta {
+            background: var(--btn-grad);
+            color: var(--btn-text);
+            padding: 8px 13px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 800;
+            white-space: nowrap;
+            flex-shrink: 0;
+            box-shadow: 0 3px 10px var(--btn-shadow);
+        }
+        @media (max-width: 480px) {
+            .slot-card {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .slot-cta {
+                text-align: center;
+                padding: 10px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -282,6 +456,7 @@
                 <a href="about.html">ABOUT</a>
                 <a href="gallery.html">GALLERY</a>
                 <a href="admission.html">ADMISSION</a>
+                <a href="fees.html">FEES</a>
                 <a href="contact.html">CONTACT</a>
                 <a href="https://gurukulreciptnoreply-sudo.github.io/Gurukul-app/" target="_blank" rel="noopener noreferrer" class="app-link">DOWNLOAD APP</a>
             </div>
@@ -315,6 +490,13 @@
         </div>
     </div>
 
+    <!-- AUTO LIVE SESSION, DATE, TIME & SCHOOL STATUS BAR -->
+    <div class="live-status-bar" id="liveStatusBar">
+        <span class="session-pill" id="liveSessionPill">🎓 सत्र 2027-28</span>
+        <span class="live-chip"><i class="far fa-clock" style="color:var(--notice-accent);"></i> <span id="liveClockText">--</span></span>
+        <span class="status-pill open" id="liveOfficePill">●</span>
+    </div>
+
     <div class="notice-board-container">
         <div class="notice-board" id="vertical-notices">
             <div class="notice-line">🔔 Loading notices...</div>
@@ -322,6 +504,15 @@
     </div>
 
     <div class="container" id="main-container">
+
+        <!-- AUTO-ACTIVATING HIDDEN PORTAL SLOTS (Repo me file upload karte hi live hoga) -->
+        <div class="card" id="auto-portal-slots-card">
+            <div class="slots-header">
+                <h3 class="slots-heading">🔥 Active Forms &amp; Online Portals</h3>
+                <span class="slots-live-tag">● LIVE NOW</span>
+            </div>
+            <div class="auto-slots-grid" id="auto-portal-slots-grid"></div>
+        </div>
         
         <div class="card">
             <img src="https://i.postimg.cc/zBgfQZcR/1764775527008.jpg" class="hero-img" alt="School">
@@ -371,7 +562,7 @@
     <section class="notice-section">
         <h2 class="notice-title">📢 महत्वपूर्ण सूचना (Notices) 📢</h2>
         <div class="notice-grid">
-            <div class="n-card"><span class="n-badge">LIMITED OFFER</span><span class="n-percent" style="color:#ff9900;">20% छूट</span><div class="n-text">15 मई 2026 तक प्रथम 300 प्रवेश लेने वाले विद्यार्थियों को फीस में विशेष छूट।</div></div>
+            <div class="n-card"><span class="n-badge">LIMITED OFFER</span><span class="n-percent" style="color:#ff9900;">20% छूट</span><div class="n-text">15 मई <span class="auto-year">2027</span> तक प्रथम 300 प्रवेश लेने वाले विद्यार्थियों को फीस में विशेष छूट।</div></div>
             <div class="n-card"><span class="n-badge">MERIT SCHOLARSHIP</span><span class="n-percent" style="color:#38bdf8;">30% छूट</span><div class="n-text">कक्षा 10वीं बोर्ड में 90% से अधिक अंक लाने वाले होनहार बच्चों के लिए।</div></div>
             <div class="n-card"><span class="n-badge">GOVT. SCHEME</span><span class="n-percent" style="color:#22c55e;">25% फ्री</span><div class="n-text">R.T.E. (शिक्षा का अधिकार) के तहत प्रवेश पूर्णतः निःशुल्क (Free)।</div></div>
             <div class="n-card"><span class="n-badge">SUPPORT</span><span class="n-percent" style="color:#a855f7;">30% छूट</span><div class="n-text">दिव्यांग (Differently-abled) बच्चों को फीस में विशेष सहायता।</div></div>
@@ -383,16 +574,89 @@
         <div class="footer-content">
             <p style="margin:0; font-size: 15px;">Follow Us On Social Media:</p>
             <div class="social-grid">
-                <a href="https://t.me/+ES12goFlHcphNjg1" class="social-btn tg">Telegram</a>
-                <a href="https://youtube.com/@g.s.s.s.dhankholi" class="social-btn yt">YouTube</a>
-                <a href="https://www.instagram.com/gurukul_school_dhankoli" class="social-btn ig">Instagram</a>
-                <a href="https://whatsapp.com/channel/0029Vb6qqNx5PO0tC5RMGq0p" class="social-btn wa">WhatsApp</a>
+                <a href="https://t.me/+ES12goFlHcphNjg1" target="_blank" rel="noopener noreferrer" class="social-btn tg">Telegram</a>
+                <a href="https://youtube.com/@g.s.s.s.dhankholi" target="_blank" rel="noopener noreferrer" class="social-btn yt">YouTube</a>
+                <a href="https://www.instagram.com/gurukul_shiksha_samiti_dhankol?dmpr=MTAwNGRubDliMzA3eg==" target="_blank" rel="noopener noreferrer" class="social-btn ig">Instagram</a>
+                <a href="https://whatsapp.com/channel/0029Vb6qqNx5PO0tC5RMGq0p" target="_blank" rel="noopener noreferrer" class="social-btn wa">WhatsApp</a>
             </div>
-            <div class="footer-dev-text">© 2026 Gurukul School Dhankoli<br>Developed by Piyush Royal</div>
+            <div class="footer-dev-text">© <span class="auto-session">2027-28</span> Gurukul School Dhankoli<br>Developed by Piyush Royal</div>
         </div>
     </footer>
 
     <script>
+
+        /* =========================================================
+           AUTO SESSION, COPYRIGHT YEAR, LIVE CLOCK & SEASONAL TIMING
+        ========================================================= */
+        function getGurukulAutoMeta() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = now.getMonth() + 1; // 1-12
+            const day = now.getDay(); // 0=Sun..6=Sat
+            const totalMins = now.getHours() * 60 + now.getMinutes();
+
+            const session = year + "-" + String(year + 1).slice(-2);
+            const isSummer = (month >= 4 && month <= 9); // Apr-Sep Summer, Oct-Mar Winter
+            const openMins = isSummer ? (7 * 60 + 30) : (9 * 60);
+            const closeMins = isSummer ? (13 * 60 + 30) : (15 * 60);
+            const isOfficeOpen = (day !== 0) && (totalMins >= openMins && totalMins < closeMins);
+
+            const timingHi = isSummer
+                ? "ग्रीष्मकालीन समय (अप्रैल–सितंबर): 07:30 AM – 01:30 PM"
+                : "शीतकालीन समय (अक्टूबर–मार्च): 09:00 AM – 03:00 PM";
+            const timingEn = isSummer
+                ? "Summer Timing (Apr–Sep): 07:30 AM – 01:30 PM"
+                : "Winter Timing (Oct–Mar): 09:00 AM – 03:00 PM";
+            const shortHours = isSummer ? "07:30 AM – 01:30 PM" : "09:00 AM – 03:00 PM";
+
+            return { now, year, session, isSummer, isOfficeOpen, timingHi, timingEn, shortHours };
+        }
+
+        const GK_META = getGurukulAutoMeta();
+        const AUTO_YEAR = String(GK_META.year);
+        const AUTO_SESSION = GK_META.session;
+
+        function updateLiveStatusBar(lang) {
+            const m = getGurukulAutoMeta();
+            const isEn = (lang === "en");
+
+            const sessEl = document.getElementById("liveSessionPill");
+            if (sessEl) {
+                sessEl.textContent = isEn ? `🎓 Session ${m.session}` : `🎓 सत्र ${m.session}`;
+            }
+
+            const clockEl = document.getElementById("liveClockText");
+            if (clockEl) {
+                try {
+                    const locale = isEn ? "en-IN" : "hi-IN";
+                    const dateStr = m.now.toLocaleDateString(locale, { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+                    const timeStr = m.now.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true });
+                    clockEl.textContent = `${dateStr} • ${timeStr}`;
+                } catch (e) {
+                    clockEl.textContent = m.now.toLocaleString();
+                }
+            }
+
+            const officeEl = document.getElementById("liveOfficePill");
+            if (officeEl) {
+                officeEl.className = "status-pill " + (m.isOfficeOpen ? "open" : "closed");
+                if (m.isOfficeOpen) {
+                    officeEl.textContent = isEn ? `🟢 Office Open (${m.shortHours})` : `🟢 स्कूल ऑफिस खुला है (${m.shortHours})`;
+                } else {
+                    officeEl.textContent = isEn ? `🔴 Office Closed (${m.shortHours})` : `🔴 ऑफिस बंद है (${m.shortHours})`;
+                }
+            }
+
+            document.querySelectorAll(".auto-year").forEach(el => { el.textContent = String(m.year); });
+            document.querySelectorAll(".auto-session").forEach(el => { el.textContent = m.session; });
+        }
+
+        function startLiveClock() {
+            const getLang = () => (typeof currentLang !== "undefined" ? currentLang : "hi");
+            updateLiveStatusBar(getLang());
+            setInterval(() => updateLiveStatusBar(getLang()), 1000);
+        }
+
         const API_URL = "https://script.google.com/macros/s/AKfycbxhzii2kysOgV-khwl6QsnKxutvzmZGSCusrP2mhLzqHl2y7VhS-2NVq9gh4DfXotvm/exec"; 
 
         const themes = {
@@ -576,8 +840,10 @@
         }
 
         document.addEventListener("DOMContentLoaded", () => {
+            startLiveClock();
             initAutoThemes();
             fetchNotices();
+            detectAndActivateSlots();
             setTimeout(hideLoader, 3500);
         });
 
@@ -615,6 +881,135 @@
                     }
                 });
         }
+    
+        /* =========================================================
+           HIDDEN AUTO-ACTIVATING SLOTS (GITHUB REPO FILE DETECTOR)
+           Bas inme se koi bhi HTML file repo me upload karo — slot
+           apne aap Home Page par active ho jayega. File hatao/rename
+           karo — slot apne aap hide ho jayega!
+        ========================================================= */
+        const AUTO_PORTAL_SLOTS = [
+            {
+                file: "scholarship.html",
+                icon: "fas fa-award",
+                badge: "SCHOLARSHIP LIVE",
+                title: "स्कॉलरशिप परीक्षा फॉर्म (Scholarship Exam)",
+                desc: "ऑनलाइन स्कॉलरशिप परीक्षा के लिए आवेदन करें और नियम देखें।",
+                cta: "APPLY NOW ➔",
+                useFileTitle: false
+            },
+            {
+                file: "teacher-apply.html",
+                icon: "fas fa-chalkboard-user",
+                badge: "VACANCY OPEN",
+                title: "शिक्षक भर्ती आवेदन (Teacher Recruitment)",
+                desc: "गुरुकुल स्कूल में शिक्षक पद के लिए ऑनलाइन आवेदन फॉर्म।",
+                cta: "APPLY JOB ➔",
+                useFileTitle: false
+            },
+            {
+                file: "result.html",
+                icon: "fas fa-square-poll-vertical",
+                badge: "RESULT LIVE",
+                title: "परीक्षा परिणाम / रिजल्ट पोर्टल (Result)",
+                desc: "अपना रोल नंबर डालकर ऑनलाइन रिजल्ट व अंकतालिका देखें।",
+                cta: "CHECK RESULT ➔",
+                useFileTitle: false
+            },
+            {
+                file: "admit-card.html",
+                icon: "fas fa-id-card",
+                badge: "EXAM PORTAL",
+                title: "प्रवेश पत्र व टाइम टेबल (Admit Card)",
+                desc: "परीक्षा प्रवेश पत्र और समय-सारणी यहाँ से डाउनलोड करें।",
+                cta: "DOWNLOAD ➔",
+                useFileTitle: false
+            },
+            {
+                file: "school-portal.html",
+                icon: "fas fa-bullhorn",
+                badge: "SPECIAL PORTAL",
+                title: "विशेष स्कूल पोर्टल (Special Form / Update)",
+                desc: "विद्यालय का नया ऑनलाइन पोर्टल व महत्वपूर्ण जानकारी।",
+                cta: "OPEN NOW ➔",
+                useFileTitle: true
+            }
+        ];
+
+        function escapeSlotHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        async function detectAndActivateSlots() {
+            const card = document.getElementById("auto-portal-slots-card");
+            const grid = document.getElementById("auto-portal-slots-grid");
+            if (!card || !grid) return;
+
+            const checks = AUTO_PORTAL_SLOTS.map(async (slot) => {
+                try {
+                    const res = await fetch("./" + slot.file + "?v=" + Date.now(), {
+                        method: "GET",
+                        cache: "no-store"
+                    });
+                    if (!res.ok) return null;
+
+                    const text = await res.text();
+                    // Safety guard against custom 404 HTML pages
+                    if (!text || text.trim().length < 20 || /<title>\s*404|Page not found/i.test(text)) {
+                        return null;
+                    }
+
+                    let finalTitle = slot.title;
+                    let finalDesc = slot.desc;
+
+                    // Optional override via <meta name="slot-title"> or <meta name="slot-desc">
+                    const metaTitleMatch = text.match(/<meta\s+name=["']slot-title["']\s+content=["']([^"']+)["']/i);
+                    const metaDescMatch = text.match(/<meta\s+name=["']slot-desc["']\s+content=["']([^"']+)["']/i);
+                    if (metaTitleMatch && metaTitleMatch[1].trim()) {
+                        finalTitle = metaTitleMatch[1].trim();
+                    } else if (slot.useFileTitle) {
+                        const titleMatch = text.match(/<title>([^<]+)<\/title>/i);
+                        if (titleMatch && titleMatch[1].trim()) {
+                            finalTitle = titleMatch[1].trim();
+                        }
+                    }
+                    if (metaDescMatch && metaDescMatch[1].trim()) {
+                        finalDesc = metaDescMatch[1].trim();
+                    }
+
+                    return { ...slot, finalTitle, finalDesc };
+                } catch (e) {
+                    return null;
+                }
+            });
+
+            const activeSlots = (await Promise.all(checks)).filter(Boolean);
+            if (activeSlots.length === 0) {
+                card.style.display = "none";
+                return;
+            }
+
+            grid.innerHTML = activeSlots.map((s) => `
+                <a href="${escapeSlotHtml(s.file)}" class="slot-card">
+                    <div class="slot-left">
+                        <div class="slot-icon"><i class="${escapeSlotHtml(s.icon)}"></i></div>
+                        <div class="slot-info">
+                            <span class="slot-badge">${escapeSlotHtml(s.badge)}</span>
+                            <div class="slot-title">${escapeSlotHtml(s.finalTitle)}</div>
+                            <div class="slot-desc">${escapeSlotHtml(s.finalDesc)}</div>
+                        </div>
+                    </div>
+                    <span class="slot-cta">${escapeSlotHtml(s.cta)}</span>
+                </a>
+            `).join("");
+
+            card.style.display = "block";
+        }
+
     </script>
 </body>
 </html>

@@ -1005,6 +1005,47 @@
             .offer-grid { grid-template-columns: repeat(2, 1fr); }
             .helpline-grid { grid-template-columns: repeat(3, 1fr); }
         }
+    
+        /* --- AUTO LIVE SESSION, CLOCK & OFFICE STATUS BAR --- */
+        .live-status-bar {
+            background: var(--card-bg);
+            border-bottom: 1.5px solid var(--border-color);
+            padding: 7px 14px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 6px 14px;
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--text-color);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            transition: background 0.6s ease, color 0.6s ease, border-color 0.6s ease;
+        }
+        .live-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+        .session-pill {
+            background: var(--btn-grad);
+            color: var(--btn-text);
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 0.3px;
+        }
+        .status-pill {
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 0.25px;
+        }
+        .status-pill.open { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+        .status-pill.closed { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
     </style>
 </head>
 <body>
@@ -1043,7 +1084,7 @@
         <i class="fas fa-arrow-left"></i> <span data-i18n="swipePrevPage">गैलरी (Gallery)</span>
     </div>
     <div id="swipeRightPill" class="edge-swipe-pill right-edge">
-        <span data-i18n="swipeNextPage">संपर्क (Contact)</span> <i class="fas fa-arrow-right"></i>
+        <span data-i18n="swipeNextPage">शुल्क (Fees)</span> <i class="fas fa-arrow-right"></i>
     </div>
 
     <!-- OFFICIAL HEADER WITH 3 LEADERSHIP PHOTOS -->
@@ -1104,6 +1145,7 @@
                 <a href="about.html" data-i18n="navAbout">ABOUT US</a>
                 <a href="gallery.html" data-i18n="navGallery">GALLERY</a>
                 <a href="admission.html" class="active" data-i18n="navAdmission">ADMISSION</a>
+                <a href="fees.html" data-i18n="navFees">FEES</a>
                 <a href="contact.html" data-i18n="navContact">CONTACT</a>
                 <a href="https://gurukulreciptnoreply-sudo.github.io/Gurukul-app/" target="_blank" rel="noopener noreferrer" class="app-link" data-i18n="navApp">DOWNLOAD APP</a>
             </div>
@@ -1138,6 +1180,13 @@
                 </div>
             </div>
         </div>
+    </div>
+
+    <!-- AUTO LIVE SESSION, DATE, TIME & SCHOOL STATUS BAR -->
+    <div class="live-status-bar" id="liveStatusBar">
+        <span class="session-pill" id="liveSessionPill">🎓 सत्र 2027-28</span>
+        <span class="live-chip"><i class="far fa-clock" style="color:var(--notice-accent);"></i> <span id="liveClockText">--</span></span>
+        <span class="status-pill open" id="liveOfficePill">●</span>
     </div>
 
     <!-- MAIN CONTENT -->
@@ -1464,7 +1513,7 @@
                 <i class="fas fa-arrow-left"></i>
                 <span data-i18n="btnPrevPage">स्कूल गैलरी</span>
             </a>
-            <a href="contact.html" class="nav-step-btn">
+            <a href="fees.html" class="nav-step-btn">
                 <span data-i18n="btnNextPage">संपर्क करें</span>
                 <i class="fas fa-arrow-right"></i>
             </a>
@@ -1477,6 +1526,79 @@
     </footer>
 
     <script>
+
+        /* =========================================================
+           AUTO SESSION, COPYRIGHT YEAR, LIVE CLOCK & SEASONAL TIMING
+        ========================================================= */
+        function getGurukulAutoMeta() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = now.getMonth() + 1; // 1-12
+            const day = now.getDay(); // 0=Sun..6=Sat
+            const totalMins = now.getHours() * 60 + now.getMinutes();
+
+            const session = year + "-" + String(year + 1).slice(-2);
+            const isSummer = (month >= 4 && month <= 9); // Apr-Sep Summer, Oct-Mar Winter
+            const openMins = isSummer ? (7 * 60 + 30) : (9 * 60);
+            const closeMins = isSummer ? (13 * 60 + 30) : (15 * 60);
+            const isOfficeOpen = (day !== 0) && (totalMins >= openMins && totalMins < closeMins);
+
+            const timingHi = isSummer
+                ? "ग्रीष्मकालीन समय (अप्रैल–सितंबर): 07:30 AM – 01:30 PM"
+                : "शीतकालीन समय (अक्टूबर–मार्च): 09:00 AM – 03:00 PM";
+            const timingEn = isSummer
+                ? "Summer Timing (Apr–Sep): 07:30 AM – 01:30 PM"
+                : "Winter Timing (Oct–Mar): 09:00 AM – 03:00 PM";
+            const shortHours = isSummer ? "07:30 AM – 01:30 PM" : "09:00 AM – 03:00 PM";
+
+            return { now, year, session, isSummer, isOfficeOpen, timingHi, timingEn, shortHours };
+        }
+
+        const GK_META = getGurukulAutoMeta();
+        const AUTO_YEAR = String(GK_META.year);
+        const AUTO_SESSION = GK_META.session;
+
+        function updateLiveStatusBar(lang) {
+            const m = getGurukulAutoMeta();
+            const isEn = (lang === "en");
+
+            const sessEl = document.getElementById("liveSessionPill");
+            if (sessEl) {
+                sessEl.textContent = isEn ? `🎓 Session ${m.session}` : `🎓 सत्र ${m.session}`;
+            }
+
+            const clockEl = document.getElementById("liveClockText");
+            if (clockEl) {
+                try {
+                    const locale = isEn ? "en-IN" : "hi-IN";
+                    const dateStr = m.now.toLocaleDateString(locale, { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+                    const timeStr = m.now.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true });
+                    clockEl.textContent = `${dateStr} • ${timeStr}`;
+                } catch (e) {
+                    clockEl.textContent = m.now.toLocaleString();
+                }
+            }
+
+            const officeEl = document.getElementById("liveOfficePill");
+            if (officeEl) {
+                officeEl.className = "status-pill " + (m.isOfficeOpen ? "open" : "closed");
+                if (m.isOfficeOpen) {
+                    officeEl.textContent = isEn ? `🟢 Office Open (${m.shortHours})` : `🟢 स्कूल ऑफिस खुला है (${m.shortHours})`;
+                } else {
+                    officeEl.textContent = isEn ? `🔴 Office Closed (${m.shortHours})` : `🔴 ऑफिस बंद है (${m.shortHours})`;
+                }
+            }
+
+            document.querySelectorAll(".auto-year").forEach(el => { el.textContent = String(m.year); });
+            document.querySelectorAll(".auto-session").forEach(el => { el.textContent = m.session; });
+        }
+
+        function startLiveClock() {
+            const getLang = () => (typeof currentLang !== "undefined" ? currentLang : "hi");
+            updateLiveStatusBar(getLang());
+            setInterval(() => updateLiveStatusBar(getLang()), 1000);
+        }
+
         /* =========================================================
            1. 11 AUTO-CHANGING THEMES (HIGH-CONTRAST DARK FONTS)
         ========================================================= */
@@ -1600,7 +1722,7 @@
         ========================================================= */
         const translations = {
             hi: {
-                pageTitle: "प्रवेश 2026-27 - गुरुकुल स्कूल धनकोली",
+                pageTitle: "प्रवेश " + AUTO_SESSION + " - गुरुकुल स्कूल धनकोली",
                 loaderTitle: "गुरुकुल स्कूल धनकोली",
                 loaderSub: "प्रवेश पोर्टल • लोड हो रहा है",
                 schoolTitle: "गुरुकुल स्कूल धनकोली",
@@ -1612,13 +1734,14 @@
                 navAbout: "हमारे बारे में",
                 navGallery: "गैलरी",
                 navAdmission: "प्रवेश",
+                navFees: "शुल्क (Fees)",
                 navContact: "संपर्क",
                 navApp: "ऐप डाउनलोड",
-                swipeBannerText: "स्क्रीन पर बाएँ / दाएँ स्वाइप करें: गैलरी या संपर्क पेज खोलें",
+                swipeBannerText: "स्क्रीन पर बाएँ / दाएँ स्वाइप करें: गैलरी या शुल्क संरचना पेज खोलें",
                 swipePrevPage: "गैलरी (Gallery)",
-                swipeNextPage: "संपर्क (Contact)",
-                openBadge: "प्रवेश प्रारंभ • सत्र 2026-27",
-                heroTitle: "🎓 गुरुकुल सीनियर सेकेंडरी स्कूल — प्रवेश 2026-27",
+                swipeNextPage: "शुल्क (Fees)",
+                openBadge: "प्रवेश प्रारंभ • सत्र " + AUTO_SESSION + "",
+                heroTitle: "🎓 गुरुकुल सीनियर सेकेंडरी स्कूल — प्रवेश " + AUTO_SESSION + "",
                 heroDesc: "नर्सरी से कक्षा 12वीं (विज्ञान एवं कला संकाय) तक RBSE पैटर्न पर आधुनिक शिक्षा, संस्कार, स्मार्ट क्लासरूम और सुरक्षित बस सुविधा के लिए आज ही प्रवेश लें।",
                 qh1: "RBSE मान्यता प्राप्त",
                 qh2: "हिन्दी व अंग्रेज़ी माध्यम",
@@ -1700,16 +1823,16 @@
                 callDirector: "निदेशक: 9772564359",
                 callChairman: "अध्यक्ष: 9887071127",
                 chatWhatsapp: "WhatsApp सहायता",
-                officeTime: "कार्यालय समय: सोमवार से शनिवार, सुबह 8:00 बजे से दोपहर 2:00 बजे तक • भाड़ासर रोड, धनकोली (341516)",
+                officeTime: "कार्यालय समय (सोम–शनि): " + GK_META.timingHi + " • भाड़ासर रोड, धनकोली (341516)",
                 btnPrevPage: "स्कूल गैलरी",
-                btnNextPage: "संपर्क करें",
-                footerCopy: "© 2026 गुरुकुल स्कूल धनकोली | सर्वाधिकार सुरक्षित",
+                btnNextPage: "शुल्क संरचना (Fees)",
+                footerCopy: "© " + AUTO_SESSION + " गुरुकुल स्कूल धनकोली | सर्वाधिकार सुरक्षित",
                 footerDev: "डेवलपर: पीयूष रॉयल (Piyush Royal)",
                 switchBtnLabel: "English",
                 pillTag: "हिन्दी"
             },
             en: {
-                pageTitle: "Admission Open 2026-27 - Gurukul School Dhankoli",
+                pageTitle: "Admission Open " + AUTO_SESSION + " - Gurukul School Dhankoli",
                 loaderTitle: "GURUKUL SCHOOL DHANKOLI",
                 loaderSub: "ADMISSION PORTAL • LOADING",
                 schoolTitle: "Gurukul School Dhankoli",
@@ -1721,13 +1844,14 @@
                 navAbout: "ABOUT US",
                 navGallery: "GALLERY",
                 navAdmission: "ADMISSION",
+                navFees: "FEES",
                 navContact: "CONTACT",
                 navApp: "DOWNLOAD APP",
-                swipeBannerText: "Swipe Left / Right on screen to open Gallery or Contact Page",
+                swipeBannerText: "Swipe Left / Right on screen to open Gallery or Fees Page",
                 swipePrevPage: "Gallery",
-                swipeNextPage: "Contact",
-                openBadge: "Admissions Open • Session 2026-27",
-                heroTitle: "🎓 Gurukul Senior Secondary School — Admissions 2026-27",
+                swipeNextPage: "Fees Structure",
+                openBadge: "Admissions Open • Session " + AUTO_SESSION + "",
+                heroTitle: "🎓 Gurukul Senior Secondary School — Admissions " + AUTO_SESSION + "",
                 heroDesc: "Enroll now from Nursery to Class 12th (Science & Arts) for RBSE excellence, modern smart classrooms, traditional values, and safe GPS-tracked bus transport.",
                 qh1: "RBSE Affiliated",
                 qh2: "Hindi & English Medium",
@@ -1809,10 +1933,10 @@
                 callDirector: "Director: 9772564359",
                 callChairman: "Chairman: 9887071127",
                 chatWhatsapp: "WhatsApp Support",
-                officeTime: "Office Hours: Monday to Saturday, 8:00 AM – 2:00 PM • Bhadasar Road, Dhankoli (341516)",
+                officeTime: "Office Hours (Mon–Sat): " + GK_META.timingEn + " • Bhadasar Road, Dhankoli (341516)",
                 btnPrevPage: "School Gallery",
-                btnNextPage: "Contact Us",
-                footerCopy: "© 2026 Gurukul School Dhankoli | All Rights Reserved",
+                btnNextPage: "Fees Structure",
+                footerCopy: "© " + AUTO_SESSION + " Gurukul School Dhankoli | All Rights Reserved",
                 footerDev: "Developed by Piyush Royal",
                 switchBtnLabel: "हिन्दी",
                 pillTag: "EN"
@@ -1844,6 +1968,7 @@
             if (pillTag) pillTag.textContent = dict.pillTag;
 
             localStorage.setItem("gkWebLang", currentLang);
+            updateLiveStatusBar(currentLang);
         }
 
         function toggleLanguage() {
@@ -1894,7 +2019,7 @@
             const phoneNumber = "919772564359";
 
             const lines = [
-                "🔔 *NEW ADMISSION INQUIRY (2026-27)* 🔔",
+                `🔔 *NEW ADMISSION INQUIRY (${AUTO_SESSION})* 🔔`,
                 "🏫 *Gurukul Sr. Sec. School, Dhankoli*",
                 "",
                 `👤 *Student Name:* ${name}`,
@@ -1961,7 +2086,7 @@
 
             if (Math.abs(dx) >= 85 && Math.abs(dx) > Math.abs(dy) * 1.45) {
                 if (dx < 0) {
-                    window.location.href = "contact.html";
+                    window.location.href = "fees.html";
                 } else {
                     window.location.href = "gallery.html";
                 }
@@ -1984,6 +2109,7 @@
         }
 
         document.addEventListener("DOMContentLoaded", () => {
+            startLiveClock();
             applyLanguage(currentLang);
             initAutoThemes();
             updateDocCount();

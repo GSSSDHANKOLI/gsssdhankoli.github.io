@@ -867,6 +867,47 @@
             .page-heading { font-size: 30px; }
             .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(295px, 1fr)); }
         }
+    
+        /* --- AUTO LIVE SESSION, CLOCK & OFFICE STATUS BAR --- */
+        .live-status-bar {
+            background: var(--card-bg);
+            border-bottom: 1.5px solid var(--border-color);
+            padding: 7px 14px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 6px 14px;
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--text-color);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            transition: background 0.6s ease, color 0.6s ease, border-color 0.6s ease;
+        }
+        .live-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+        .session-pill {
+            background: var(--btn-grad);
+            color: var(--btn-text);
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 0.3px;
+        }
+        .status-pill {
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 0.25px;
+        }
+        .status-pill.open { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+        .status-pill.closed { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
     </style>
 </head>
 <body>
@@ -966,6 +1007,7 @@
                 <a href="about.html" data-i18n="navAbout">ABOUT US</a>
                 <a href="gallery.html" class="active" data-i18n="navGallery">GALLERY</a>
                 <a href="admission.html" data-i18n="navAdmission">ADMISSION</a>
+                <a href="fees.html" data-i18n="navFees">FEES</a>
                 <a href="contact.html" data-i18n="navContact">CONTACT</a>
                 <a href="https://gurukulreciptnoreply-sudo.github.io/Gurukul-app/" target="_blank" rel="noopener noreferrer" class="app-link" data-i18n="navApp">DOWNLOAD APP</a>
             </div>
@@ -1000,6 +1042,13 @@
                 </div>
             </div>
         </div>
+    </div>
+
+    <!-- AUTO LIVE SESSION, DATE, TIME & SCHOOL STATUS BAR -->
+    <div class="live-status-bar" id="liveStatusBar">
+        <span class="session-pill" id="liveSessionPill">🎓 सत्र 2027-28</span>
+        <span class="live-chip"><i class="far fa-clock" style="color:var(--notice-accent);"></i> <span id="liveClockText">--</span></span>
+        <span class="status-pill open" id="liveOfficePill">●</span>
     </div>
 
     <!-- MAIN CONTENT (100% PUBLIC - NO UPLOAD OPTION VISIBLE) -->
@@ -1069,6 +1118,79 @@
     </footer>
 
     <script>
+
+        /* =========================================================
+           AUTO SESSION, COPYRIGHT YEAR, LIVE CLOCK & SEASONAL TIMING
+        ========================================================= */
+        function getGurukulAutoMeta() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = now.getMonth() + 1; // 1-12
+            const day = now.getDay(); // 0=Sun..6=Sat
+            const totalMins = now.getHours() * 60 + now.getMinutes();
+
+            const session = year + "-" + String(year + 1).slice(-2);
+            const isSummer = (month >= 4 && month <= 9); // Apr-Sep Summer, Oct-Mar Winter
+            const openMins = isSummer ? (7 * 60 + 30) : (9 * 60);
+            const closeMins = isSummer ? (13 * 60 + 30) : (15 * 60);
+            const isOfficeOpen = (day !== 0) && (totalMins >= openMins && totalMins < closeMins);
+
+            const timingHi = isSummer
+                ? "ग्रीष्मकालीन समय (अप्रैल–सितंबर): 07:30 AM – 01:30 PM"
+                : "शीतकालीन समय (अक्टूबर–मार्च): 09:00 AM – 03:00 PM";
+            const timingEn = isSummer
+                ? "Summer Timing (Apr–Sep): 07:30 AM – 01:30 PM"
+                : "Winter Timing (Oct–Mar): 09:00 AM – 03:00 PM";
+            const shortHours = isSummer ? "07:30 AM – 01:30 PM" : "09:00 AM – 03:00 PM";
+
+            return { now, year, session, isSummer, isOfficeOpen, timingHi, timingEn, shortHours };
+        }
+
+        const GK_META = getGurukulAutoMeta();
+        const AUTO_YEAR = String(GK_META.year);
+        const AUTO_SESSION = GK_META.session;
+
+        function updateLiveStatusBar(lang) {
+            const m = getGurukulAutoMeta();
+            const isEn = (lang === "en");
+
+            const sessEl = document.getElementById("liveSessionPill");
+            if (sessEl) {
+                sessEl.textContent = isEn ? `🎓 Session ${m.session}` : `🎓 सत्र ${m.session}`;
+            }
+
+            const clockEl = document.getElementById("liveClockText");
+            if (clockEl) {
+                try {
+                    const locale = isEn ? "en-IN" : "hi-IN";
+                    const dateStr = m.now.toLocaleDateString(locale, { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+                    const timeStr = m.now.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true });
+                    clockEl.textContent = `${dateStr} • ${timeStr}`;
+                } catch (e) {
+                    clockEl.textContent = m.now.toLocaleString();
+                }
+            }
+
+            const officeEl = document.getElementById("liveOfficePill");
+            if (officeEl) {
+                officeEl.className = "status-pill " + (m.isOfficeOpen ? "open" : "closed");
+                if (m.isOfficeOpen) {
+                    officeEl.textContent = isEn ? `🟢 Office Open (${m.shortHours})` : `🟢 स्कूल ऑफिस खुला है (${m.shortHours})`;
+                } else {
+                    officeEl.textContent = isEn ? `🔴 Office Closed (${m.shortHours})` : `🔴 ऑफिस बंद है (${m.shortHours})`;
+                }
+            }
+
+            document.querySelectorAll(".auto-year").forEach(el => { el.textContent = String(m.year); });
+            document.querySelectorAll(".auto-session").forEach(el => { el.textContent = m.session; });
+        }
+
+        function startLiveClock() {
+            const getLang = () => (typeof currentLang !== "undefined" ? currentLang : "hi");
+            updateLiveStatusBar(getLang());
+            setInterval(() => updateLiveStatusBar(getLang()), 1000);
+        }
+
         /* =========================================================
            1. STARTER PHOTOS (FALLBACK UNTIL gallery-data.json IS LIVE)
         ========================================================= */
@@ -1229,6 +1351,7 @@
                 navAbout: "हमारे बारे में",
                 navGallery: "गैलरी",
                 navAdmission: "प्रवेश",
+                navFees: "शुल्क (Fees)",
                 navContact: "संपर्क",
                 navApp: "ऐप डाउनलोड",
                 swipeBannerText: "स्क्रीन पर बाएँ / दाएँ स्वाइप करें: पिछला या अगला पेज खोलें",
@@ -1246,7 +1369,7 @@
                 btnNextPage: "प्रवेश (Admission)",
                 lbSwipeTip: "⬅ अगली / पिछली फोटो के लिए स्वाइप करें ➔",
                 emptyCategory: "इस श्रेणी में अभी कोई फोटो नहीं है।",
-                footerCopy: "© 2026 गुरुकुल स्कूल धनकोली | सर्वाधिकार सुरक्षित",
+                footerCopy: "© " + AUTO_SESSION + " गुरुकुल स्कूल धनकोली | सर्वाधिकार सुरक्षित",
                 footerDev: "डिज़ाइन: पीयूष रॉयल (Piyush Royal)",
                 switchBtnLabel: "English",
                 pillTag: "हिन्दी"
@@ -1264,6 +1387,7 @@
                 navAbout: "ABOUT US",
                 navGallery: "GALLERY",
                 navAdmission: "ADMISSION",
+                navFees: "FEES",
                 navContact: "CONTACT",
                 navApp: "DOWNLOAD APP",
                 swipeBannerText: "Swipe Left / Right on screen to open Next or Previous Page",
@@ -1281,7 +1405,7 @@
                 btnNextPage: "Admission",
                 lbSwipeTip: "⬅ Swipe Left or Right for Next / Previous Photo ➔",
                 emptyCategory: "No photos in this category yet.",
-                footerCopy: "© 2026 Gurukul School Dhankoli | All Rights Reserved",
+                footerCopy: "© " + AUTO_SESSION + " Gurukul School Dhankoli | All Rights Reserved",
                 footerDev: "Designed by Piyush Royal",
                 switchBtnLabel: "हिन्दी",
                 pillTag: "EN"
@@ -1307,6 +1431,7 @@
             if (pillTag) pillTag.textContent = dict.pillTag;
 
             localStorage.setItem("gkWebLang", currentLang);
+            updateLiveStatusBar(currentLang);
             renderGallery();
         }
 
@@ -1535,6 +1660,7 @@
         }
 
         document.addEventListener("DOMContentLoaded", () => {
+            startLiveClock();
             applyLanguage(currentLang);
             initAutoThemes();
             loadGalleryPhotos();

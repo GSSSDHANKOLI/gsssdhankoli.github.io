@@ -980,6 +980,49 @@
             .card { box-shadow: none !important; border: 1px solid #999 !important; break-inside: avoid; }
             .main-header { background: #0f2557 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         }
+    
+        /* --- AUTO LIVE SESSION, CLOCK & OFFICE STATUS BAR --- */
+        .live-status-bar {
+            background: var(--card-bg);
+            border-bottom: 1.5px solid var(--border-color);
+            padding: 7px 14px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 6px 14px;
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--text-color);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            transition: background 0.6s ease, color 0.6s ease, border-color 0.6s ease;
+        }
+        .live-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+        .session-pill {
+            background: var(--btn-grad);
+            color: var(--btn-text);
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 0.3px;
+        }
+        .status-pill {
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 0.25px;
+        }
+        .status-pill.open { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+        .status-pill.closed { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+        @media print { .live-status-bar { display: none !important; } }
     </style>
 </head>
 <body>
@@ -1119,6 +1162,13 @@
                 </div>
             </div>
         </div>
+    </div>
+
+    <!-- AUTO LIVE SESSION, DATE, TIME & SCHOOL STATUS BAR -->
+    <div class="live-status-bar" id="liveStatusBar">
+        <span class="session-pill" id="liveSessionPill">🎓 सत्र 2027-28</span>
+        <span class="live-chip"><i class="far fa-clock" style="color:var(--notice-accent);"></i> <span id="liveClockText">--</span></span>
+        <span class="status-pill open" id="liveOfficePill">●</span>
     </div>
 
     <main class="container">
@@ -1331,6 +1381,79 @@
     </footer>
 
     <script>
+
+        /* =========================================================
+           AUTO SESSION, COPYRIGHT YEAR, LIVE CLOCK & SEASONAL TIMING
+        ========================================================= */
+        function getGurukulAutoMeta() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = now.getMonth() + 1; // 1-12
+            const day = now.getDay(); // 0=Sun..6=Sat
+            const totalMins = now.getHours() * 60 + now.getMinutes();
+
+            const session = year + "-" + String(year + 1).slice(-2);
+            const isSummer = (month >= 4 && month <= 9); // Apr-Sep Summer, Oct-Mar Winter
+            const openMins = isSummer ? (7 * 60 + 30) : (9 * 60);
+            const closeMins = isSummer ? (13 * 60 + 30) : (15 * 60);
+            const isOfficeOpen = (day !== 0) && (totalMins >= openMins && totalMins < closeMins);
+
+            const timingHi = isSummer
+                ? "ग्रीष्मकालीन समय (अप्रैल–सितंबर): 07:30 AM – 01:30 PM"
+                : "शीतकालीन समय (अक्टूबर–मार्च): 09:00 AM – 03:00 PM";
+            const timingEn = isSummer
+                ? "Summer Timing (Apr–Sep): 07:30 AM – 01:30 PM"
+                : "Winter Timing (Oct–Mar): 09:00 AM – 03:00 PM";
+            const shortHours = isSummer ? "07:30 AM – 01:30 PM" : "09:00 AM – 03:00 PM";
+
+            return { now, year, session, isSummer, isOfficeOpen, timingHi, timingEn, shortHours };
+        }
+
+        const GK_META = getGurukulAutoMeta();
+        const AUTO_YEAR = String(GK_META.year);
+        const AUTO_SESSION = GK_META.session;
+
+        function updateLiveStatusBar(lang) {
+            const m = getGurukulAutoMeta();
+            const isEn = (lang === "en");
+
+            const sessEl = document.getElementById("liveSessionPill");
+            if (sessEl) {
+                sessEl.textContent = isEn ? `🎓 Session ${m.session}` : `🎓 सत्र ${m.session}`;
+            }
+
+            const clockEl = document.getElementById("liveClockText");
+            if (clockEl) {
+                try {
+                    const locale = isEn ? "en-IN" : "hi-IN";
+                    const dateStr = m.now.toLocaleDateString(locale, { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+                    const timeStr = m.now.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true });
+                    clockEl.textContent = `${dateStr} • ${timeStr}`;
+                } catch (e) {
+                    clockEl.textContent = m.now.toLocaleString();
+                }
+            }
+
+            const officeEl = document.getElementById("liveOfficePill");
+            if (officeEl) {
+                officeEl.className = "status-pill " + (m.isOfficeOpen ? "open" : "closed");
+                if (m.isOfficeOpen) {
+                    officeEl.textContent = isEn ? `🟢 Office Open (${m.shortHours})` : `🟢 स्कूल ऑफिस खुला है (${m.shortHours})`;
+                } else {
+                    officeEl.textContent = isEn ? `🔴 Office Closed (${m.shortHours})` : `🔴 ऑफिस बंद है (${m.shortHours})`;
+                }
+            }
+
+            document.querySelectorAll(".auto-year").forEach(el => { el.textContent = String(m.year); });
+            document.querySelectorAll(".auto-session").forEach(el => { el.textContent = m.session; });
+        }
+
+        function startLiveClock() {
+            const getLang = () => (typeof currentLang !== "undefined" ? currentLang : "hi");
+            updateLiveStatusBar(getLang());
+            setInterval(() => updateLiveStatusBar(getLang()), 1000);
+        }
+
         /* =========================================================
            11 AUTO-CHANGING THEMES (HIGH-CONTRAST DARK FONTS)
         ========================================================= */
@@ -1536,9 +1659,9 @@
 
         const translations = {
             hi: {
-                pageTitle: "शुल्क संरचना सत्र 2027-28 | गुरुकुल सीनियर सेकेंडरी स्कूल, धनकोली",
+                pageTitle: "शुल्क संरचना सत्र " + AUTO_SESSION + " | गुरुकुल सीनियर सेकेंडरी स्कूल, धनकोली",
                 loaderTitle: "गुरुकुल स्कूल धनकोली",
-                loaderSub: "शुल्क संरचना 2027-28 • लोड हो रहा है",
+                loaderSub: "शुल्क संरचना " + AUTO_SESSION + " • लोड हो रहा है",
                 schoolTitle: "गुरुकुल स्कूल धनकोली",
                 schoolSubtitle: "भाड़ासर रोड, धनकोली (डीडवाना-कुचामन), राजस्थान - 341516",
                 roleDirector: "निदेशक (Director)",
@@ -1555,8 +1678,8 @@
                 swipeBannerText: "स्क्रीन पर बाएँ / दाएँ स्वाइप करें: प्रवेश या संपर्क पेज खोलें",
                 swipePrevPage: "प्रवेश (Admission)",
                 swipeNextPage: "संपर्क (Contact)",
-                topNotice: "महत्वपूर्ण सूचना: नीचे दर्शाई गई फ़ीस सत्र 2027-28 के लिए 'अधिकतम मानक वार्षिक शुल्क' है। स्कॉलरशिप टेस्ट, भाई-बहन छूट या विशेष योग्यता के आधार पर छात्रवृत्ति/छूट केवल स्कूल ऑफिस से लिखित रसीद पर मान्य होगी।",
-                sec1Badge: "स्मार्ट फ़ीस कैलकुलेटर • सत्र 2027-28",
+                topNotice: "महत्वपूर्ण सूचना: नीचे दर्शाई गई फ़ीस सत्र " + AUTO_SESSION + " के लिए 'अधिकतम मानक वार्षिक शुल्क' है। स्कॉलरशिप टेस्ट, भाई-बहन छूट या विशेष योग्यता के आधार पर छात्रवृत्ति/छूट केवल स्कूल ऑफिस से लिखित रसीद पर मान्य होगी।",
+                sec1Badge: "स्मार्ट फ़ीस कैलकुलेटर • सत्र " + AUTO_SESSION + "",
                 sec1Title: "1. अपनी कक्षा व बस दूरी के अनुसार फ़ीस जानें",
                 sec1Sub: "कक्षा, वाहन दूरी स्लैब और अनुमानित छूट चुनें — आपको वार्षिक फ़ीस और चारों किस्तों का सटीक विवरण तुरंत दिखेगा।",
                 lblClassSel: "कक्षा चुनें (नर्सरी से 12वीं)",
@@ -1574,7 +1697,7 @@
                 btnSendEstWa: "इस फ़ीस की जानकारी WhatsApp पर पूछें",
                 btnGoAdm: "ऑनलाइन एडमिशन के लिए आवेदन करें",
                 sec2Badge: "आधिकारिक तालिका • कक्षा-वार शुल्क",
-                sec2Title: "2. कक्षा-वार अधिकतम वार्षिक ट्यूशन शुल्क (सत्र 2027-28)",
+                sec2Title: "2. कक्षा-वार अधिकतम वार्षिक ट्यूशन शुल्क (सत्र " + AUTO_SESSION + ")",
                 sec2Sub: "यह केवल ट्यूशन व आंतरिक परीक्षा शुल्क है। वाहन (बस/वैन) किराया दूरी के अनुसार अलग से देय है।",
                 fltAll: "सभी कक्षाएँ",
                 fltPre: "प्री-प्राइमरी",
@@ -1606,20 +1729,20 @@
                 rule2: "<strong>अलग देय शुल्क:</strong> बोर्ड परीक्षा फ़ॉर्म शुल्क (RBSE कक्षा 8, 10 व 12), पुस्तकें, स्कूल यूनिफ़ॉर्म एवं परिवहन (बस/वैन) किराया इस ट्यूशन शुल्क में शामिल नहीं हैं।",
                 rule3: "<strong>किस्त जमा करने की अंतिम तिथियाँ:</strong> पहली किस्त (30%) प्रवेश के समय / 15 अप्रैल, दूसरी (25%) 15 जुलाई, तीसरी (25%) 15 अक्टूबर एवं अंतिम किस्त (20%) 15 जनवरी तक जमा करना अनिवार्य है।",
                 rule4: "<strong>मध्य-सत्र में वाहन बंद करना या टीसी (TC):</strong> बीच सत्र में बस सुविधा बंद करने या टीसी लेने की स्थिति में केवल स्कूल प्रबंधन के नियमों के अनुसार देय अवधि तक की फ़ीस क्लियर होने के बाद ही एनओसी/टीसी जारी की जाएगी। जमा की गई फ़ीस वापस (Non-Refundable) नहीं होगी।",
-                rule5: "<strong>अंतिम मान्यता (विवाद-रोधी खंड):</strong> वेबसाइट पर प्रदर्शित शुल्क संरचना सत्र 2027-28 के लिए सूचनात्मक अधिकतम सीमा है। किसी भी टंकण/तकनीकी त्रुटि या स्पष्टीकरण की स्थिति में स्कूल ऑफिस का आधिकारिक शुल्क रजिस्टर और प्रबंधन का निर्णय ही अंतिम व सर्वमान्य होगा।",
+                rule5: "<strong>अंतिम मान्यता (विवाद-रोधी खंड):</strong> वेबसाइट पर प्रदर्शित शुल्क संरचना सत्र " + AUTO_SESSION + " के लिए सूचनात्मक अधिकतम सीमा है। किसी भी टंकण/तकनीकी त्रुटि या स्पष्टीकरण की स्थिति में स्कूल ऑफिस का आधिकारिक शुल्क रजिस्टर और प्रबंधन का निर्णय ही अंतिम व सर्वमान्य होगा।",
                 helpHead: "📞 प्रवेश एवं सटीक फ़ीस / रूट जानकारी हेतु संपर्क करें",
                 helpSub: "डायरेक्टर: R.C. Royal | चेयरमैन: H.S. Royal | भाड़ासर रोड, धनकोली (341516)",
                 btnPrevPage: "प्रवेश (Admission)",
                 btnNextPage: "संपर्क करें",
-                footerCopy: "© 2027-28 गुरुकुल सीनियर सेकेंडरी स्कूल, धनकोली | सर्वाधिकार सुरक्षित",
+                footerCopy: "© " + AUTO_SESSION + " गुरुकुल सीनियर सेकेंडरी स्कूल, धनकोली | सर्वाधिकार सुरक्षित",
                 footerDev: "डेवलपर: पीयूष रॉयल (Piyush Royal)",
                 switchBtnLabel: "English",
                 pillTag: "हिन्दी"
             },
             en: {
-                pageTitle: "Fee Structure Session 2027-28 | Gurukul Senior Secondary School, Dhankoli",
+                pageTitle: "Fee Structure Session " + AUTO_SESSION + " | Gurukul Senior Secondary School, Dhankoli",
                 loaderTitle: "GURUKUL SCHOOL DHANKOLI",
-                loaderSub: "FEE PORTAL 2027-28 • LOADING",
+                loaderSub: "FEE PORTAL " + AUTO_SESSION + " • LOADING",
                 schoolTitle: "Gurukul School Dhankoli",
                 schoolSubtitle: "Bhadasar Road, Dhankoli (Didwana-Kuchaman), Rajasthan - 341516",
                 roleDirector: "Director",
@@ -1636,8 +1759,8 @@
                 swipeBannerText: "Swipe Left / Right on screen to open Admission or Contact Page",
                 swipePrevPage: "Admission",
                 swipeNextPage: "Contact Us",
-                topNotice: "Important Notice: Fees shown below are the 'Maximum Standard Annual Fees' for Session 2027-28. Any scholarship, sibling concession, or merit discount is valid only on an official written receipt from the School Office.",
-                sec1Badge: "Smart Fee Calculator • Session 2027-28",
+                topNotice: "Important Notice: Fees shown below are the 'Maximum Standard Annual Fees' for Session " + AUTO_SESSION + ". Any scholarship, sibling concession, or merit discount is valid only on an official written receipt from the School Office.",
+                sec1Badge: "Smart Fee Calculator • Session " + AUTO_SESSION + "",
                 sec1Title: "1. Check Fee by Class & Bus Distance",
                 sec1Sub: "Select class, transport distance slab, and estimated concession to view annual fee and all 4 instalment amounts instantly.",
                 lblClassSel: "Select Class (Nursery to 12th)",
@@ -1655,7 +1778,7 @@
                 btnSendEstWa: "Ask About This Fee on WhatsApp",
                 btnGoAdm: "Apply for Admission Now",
                 sec2Badge: "Official Schedule • Class-Wise Tuition",
-                sec2Title: "2. Class-Wise Maximum Annual Tuition Fee (Session 2027-28)",
+                sec2Title: "2. Class-Wise Maximum Annual Tuition Fee (Session " + AUTO_SESSION + ")",
                 sec2Sub: "Tuition and internal exam fees only. Transport (Bus/Van) fee is charged separately by distance slab.",
                 fltAll: "All Classes",
                 fltPre: "Pre-Primary",
@@ -1687,12 +1810,12 @@
                 rule2: "<strong>Exclusions:</strong> Board examination form fees (RBSE Classes 8, 10 &amp; 12), books, uniforms, and transport fees are not included in the tuition fee.",
                 rule3: "<strong>Instalment Deadlines:</strong> Q1 (30%) at admission / 15 April, Q2 (25%) by 15 July, Q3 (25%) by 15 October, and Q4 (20%) by 15 January.",
                 rule4: "<strong>Mid-Session Withdrawal / TC:</strong> Fees once paid are non-refundable. In case of mid-session withdrawal or transport discontinuation, dues up to the applicable period must be cleared before NOC/TC issuance.",
-                rule5: "<strong>Final Authority Clause:</strong> The fee structure displayed on this website is an informational maximum schedule for Session 2027-28. In case of any typographical/technical error or clarification, the official School Office Fee Register and Management's decision shall be final and binding.",
+                rule5: "<strong>Final Authority Clause:</strong> The fee structure displayed on this website is an informational maximum schedule for Session " + AUTO_SESSION + ". In case of any typographical/technical error or clarification, the official School Office Fee Register and Management's decision shall be final and binding.",
                 helpHead: "📞 Contact for Admission, Exact Fee & Bus Route Details",
                 helpSub: "Director: R.C. Royal | Chairman: H.S. Royal | Bhadasar Road, Dhankoli (341516)",
                 btnPrevPage: "Admission Page",
                 btnNextPage: "Contact Us",
-                footerCopy: "© 2027-28 Gurukul Senior Secondary School, Dhankoli | All Rights Reserved",
+                footerCopy: "© " + AUTO_SESSION + " Gurukul Senior Secondary School, Dhankoli | All Rights Reserved",
                 footerDev: "Developed by Piyush Royal",
                 switchBtnLabel: "हिन्दी",
                 pillTag: "EN"
@@ -1790,7 +1913,7 @@
             const row = feeData.find(d => d.id === clsId) || feeData[0];
             const totalText = document.getElementById("estTotal").textContent;
             const msg = [
-                "📋 *FEE STRUCTURE INQUIRY (Session 2027-28)*",
+                `📋 *FEE STRUCTURE INQUIRY (Session ${AUTO_SESSION})*`,
                 "🏫 *Gurukul Sr. Sec. School, Dhankoli*",
                 "",
                 `📚 *Class:* ${row.en} (${row.medEn})`,
@@ -1819,6 +1942,7 @@
             document.getElementById("langSwitchLabel").textContent = dict.switchBtnLabel;
             document.getElementById("langPillTag").textContent = dict.pillTag;
             localStorage.setItem("gkWebLang", currentLang);
+            updateLiveStatusBar(currentLang);
             populateSelects();
             renderTable();
             updateEstimator();
@@ -1829,6 +1953,7 @@
         }
 
         document.addEventListener("DOMContentLoaded", () => {
+            startLiveClock();
             applyLanguage(currentLang);
             initAutoThemes();
             initSwipeNavigation("admission.html", "contact.html");
